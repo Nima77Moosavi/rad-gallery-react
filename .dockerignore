@@ -3,10 +3,10 @@ dist
 dist-ssr
 .git
 .github
+# Production env is server-managed; keep it in the build context.
 .env
 .env.local
 .env.*.local
-.env.development
 *.dump
 *.zip
 *.log

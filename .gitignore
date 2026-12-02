@@ -17,8 +17,10 @@ dist-ssr
 *.zip
 
 # Environment files
+# .env and .env.production are local/server-managed. .env.example is the template.
 # VITE_* values are public and embedded in the client bundle.
 .env
+.env.production
 .env.local
 .env.*.local
 
