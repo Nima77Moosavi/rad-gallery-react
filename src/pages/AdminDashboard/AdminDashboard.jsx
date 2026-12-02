@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import styles from "./AdminDashboard.module.css";
+import { API_URL } from "../../config";
 
 const AdminDashboard = () => {
   const [collections, setCollections] = useState([]);
@@ -9,7 +10,7 @@ const AdminDashboard = () => {
 
   useEffect(() => {
     // Fetch collections from the backend API
-    fetch("http://127.0.0.1:8000/api/store/collections/")
+    fetch(`${API_URL}api/store/collections/`)
       .then((response) => response.json())
       .then((data) => setCollections(data));
   }, []);
@@ -18,7 +19,7 @@ const AdminDashboard = () => {
     setSelectedCollection(collectionId);
     // Fetch products based on the selected collection
     fetch(
-      `http://127.0.0.1:8000/api/store/collections/${collectionId}/products/`
+      `${API_URL}api/store/collections/${collectionId}/products/`
     )
       .then((response) => response.json())
       .then((data) => setProducts(data));

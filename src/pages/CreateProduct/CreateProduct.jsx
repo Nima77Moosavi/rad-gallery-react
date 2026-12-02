@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import styles from "./CreateProduct.module.css";
+import { API_URL } from "../../config";
 
 const CreateProduct = () => {
   const [title, setTitle] = useState("");
@@ -14,7 +15,7 @@ const CreateProduct = () => {
   // ✅ Fetch all collections
   useEffect(() => {
     axios
-      .get("http://127.0.0.1:8000/api/store/collections/")
+      .get(`${API_URL}api/store/collections/`)
       .then((res) => setCollections(res.data))
       .catch((error) => console.error("Error fetching collections:", error));
   }, []);
@@ -24,7 +25,7 @@ const CreateProduct = () => {
     if (selectedCollection) {
       axios
         .get(
-          `http://127.0.0.1:8000/api/store/attributes/?collection=${selectedCollection}`
+          `${API_URL}api/store/attributes/?collection=${selectedCollection}`
         )
         .then((res) => setAttributes(res.data))
         .catch((error) => console.error("Error fetching attributes:", error));
@@ -61,7 +62,7 @@ const CreateProduct = () => {
       productFormData.append("collection", selectedCollection);
 
       const productResponse = await axios.post(
-        "http://127.0.0.1:8000/api/store/products/",
+        `${API_URL}api/store/products/`,
         productFormData,
         { headers: { "Content-Type": "multipart/form-data" } }
       );
@@ -76,7 +77,7 @@ const CreateProduct = () => {
         imageFormData.append("product", product.id); // Attach product ID to the image upload
 
         await axios.post(
-          "http://127.0.0.1:8000/api/store/product-images/",
+          `${API_URL}api/store/product-images/`,
           imageFormData,
           { headers: { "Content-Type": "multipart/form-data" } }
         );

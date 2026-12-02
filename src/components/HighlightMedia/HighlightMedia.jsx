@@ -5,6 +5,7 @@ import styles from "./HighlightMedia.module.css";
 import { IoClose } from "react-icons/io5";
 import { GrFormNext, GrFormPrevious } from "react-icons/gr";
 import PuffLoader from "react-spinners/PuffLoader";
+import { API_URL } from "../../config";
 
 const HighlightMedia = () => {
   const { id } = useParams();
@@ -21,7 +22,7 @@ const HighlightMedia = () => {
     const fetchHighlightMedia = async () => {
       try {
         const response = await fetch(
-          `https://api.rad-gallery-isf.ir/api/highlights/highlights/${id}/`
+          `${API_URL}api/highlights/highlights/${id}/`
         );
         if (!response.ok) throw new Error("Network response was not ok");
         const data = await response.json();
@@ -49,7 +50,7 @@ const HighlightMedia = () => {
     const fetchAllHighlightMedia = async () => {
       try {
         const response = await fetch(
-          `https://api.rad-gallery-isf.ir/api/highlights/highlights/`
+          `${API_URL}api/highlights/highlights/`
         );
         if (!response.ok) throw new Error("Network response was not ok");
         const data = await response.json();

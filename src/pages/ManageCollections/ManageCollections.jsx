@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import styles from "./ManageCollections.module.css";
+import { API_URL } from "../../config";
 
 const ManageCollections = () => {
   const [collections, setCollections] = useState([]);
 
   useEffect(() => {
     // Fetch collections from the backend API
-    fetch("http://127.0.0.1:8000/api/store/collections/")
+    fetch(`${API_URL}api/store/collections/`)
       .then((response) => response.json())
       .then((data) => setCollections(data));
   }, []);

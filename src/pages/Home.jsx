@@ -13,6 +13,7 @@ import FooterMenu from "../components/FooterMenu/FooterMenu";
 import Banner from "../components/Banner/Banner";
 import BannerSlider from "../components/BannerSlider/BannerSlider";
 import FeaturesLine from "../components/FeaturesLine/FeaturesLine";
+import { API_URL } from "../config";
 
 const Home = () => {
   const [latestProducts, setLatestProducts] = useState([]);
@@ -20,7 +21,7 @@ const Home = () => {
   useEffect(() => {
     const fetchLatestProducts = async () => {
       const response = await axios.get(
-        "https://api.rad-gallery-isf.ir/api/store/products/"
+        `${API_URL}api/store/products/`
       );
       setLatestProducts(response.data);
     };

@@ -7,6 +7,7 @@ import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import SubCollections from "./SubCollections";
 import Filters from "./Filters";
+import { API_URL } from "../../config";
 
 const MadarKodak = () => {
   const collectionId = 6; // ID ست مادر و کودک
@@ -26,7 +27,7 @@ const MadarKodak = () => {
         
         // دریافت تمام دسته‌بندی‌ها
         const collectionsRes = await fetch(
-          "https://api.rad-gallery-isf.ir/api/store/collections/"
+          `${API_URL}api/store/collections/`
         );
         const collectionsData = await collectionsRes.json();
         const allCollections = Array.isArray(collectionsData.results) 
@@ -37,7 +38,7 @@ const MadarKodak = () => {
 
         // دریافت تمام محصولات
         const productsRes = await fetch(
-          "https://api.rad-gallery-isf.ir/api/store/products/"
+          `${API_URL}api/store/products/`
         );
         const productsData = await productsRes.json();
         const allProducts = Array.isArray(productsData.results) 

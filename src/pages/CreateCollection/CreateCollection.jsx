@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import styles from "./CreateCollection.module.css";
+import { API_URL } from "../../config";
 
 const CreateCollection = () => {
   const [title, setTitle] = useState("");
@@ -16,7 +17,7 @@ const CreateCollection = () => {
     if (image) formData.append("image", image);
 
     // Send the data to the backend API
-    fetch("http://127.0.0.1:8000/api/store/collections/", {
+    fetch(`${API_URL}api/store/collections/`, {
       method: "POST",
       body: formData,
     })

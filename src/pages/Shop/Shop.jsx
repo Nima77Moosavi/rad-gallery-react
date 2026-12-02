@@ -5,6 +5,7 @@ import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import styles from "./Shop.module.css";
+import { API_URL } from "../../config";
 
 const Shop = () => {
   const [products, setProducts] = useState([]);
@@ -61,7 +62,7 @@ const Shop = () => {
       try {
         const query = buildQueryString();
         const response = await fetch(
-          `https://api.rad-gallery-isf.ir/api/store/products/${query}`
+          `${API_URL}api/store/products/${query}`
         );
 
         if (!response.ok) {
@@ -97,7 +98,7 @@ const Shop = () => {
     const fetchCollections = async () => {
       try {
         const response = await fetch(
-          "https://api.rad-gallery-isf.ir/api/store/collections/"
+          `${API_URL}api/store/collections/`
         );
         if (!response.ok) throw new Error("مشکل در دریافت مجموعه‌ها");
         const data = await response.json();

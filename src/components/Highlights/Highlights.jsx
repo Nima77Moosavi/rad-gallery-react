@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import HighlightCard from "../HighlightCard/HighlightCard";
 import HighlightCardSkeleton from "../HighlightCard/HighlightCard.Skeleton";
 import styles from "./Highlights.module.css";
+import { API_URL } from "../../config";
 
 const Highlights = () => {
   const [highlights, setHighlights] = useState([]);
@@ -12,7 +13,7 @@ const Highlights = () => {
     const fetchHighlights = async () => {
       try {
         const res = await fetch(
-          "https://api.rad-gallery-isf.ir/api/highlights/highlights/"
+          `${API_URL}api/highlights/highlights/`
         );
         if (!res.ok) throw new Error("Network response was not ok");
         const data = await res.json();

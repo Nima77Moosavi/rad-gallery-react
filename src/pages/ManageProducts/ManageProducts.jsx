@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import styles from "./ManageProducts.module.css";
+import { API_URL } from "../../config";
 
 const ManageProducts = () => {
   const [products, setProducts] = useState([]);
@@ -8,7 +9,7 @@ const ManageProducts = () => {
 
   useEffect(() => {
     // Fetch products for the selected collection
-    fetch(`http://127.0.0.1:8000/api/store/products/`)
+    fetch(`${API_URL}api/store/products/`)
       .then((response) => response.json())
       .then((data) => setProducts(data));
   }, [collectionId]);

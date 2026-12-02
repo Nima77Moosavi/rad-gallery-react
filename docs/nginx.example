@@ -1,3 +1,7 @@
+# Reference only. This host-level nginx configuration is NOT used by
+# docker-compose.prod.yml. Traefik terminates TLS and owns ports 80/443.
+# Do not install this alongside Traefik.
+
 # ----------------------------
 # FRONTEND: rad-gallery-isf.ir
 # ----------------------------

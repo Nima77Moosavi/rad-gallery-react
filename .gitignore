@@ -12,6 +12,16 @@ dist
 dist-ssr
 *.local
 
+# Local build artifacts and database dumps
+*.dump
+*.zip
+
+# Environment files
+# VITE_* values are public and embedded in the client bundle.
+.env
+.env.local
+.env.*.local
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -7,6 +7,7 @@ import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import SubCollections from "./SubCollections";
 import Filters from "./Filters";
+import { API_URL } from "../../config";
 
 const Nojavan = () => {
   const collectionId = 3;
@@ -26,7 +27,7 @@ const Nojavan = () => {
       setError(null);
       
       const collectionsRes = await fetch(
-        `https://api.rad-gallery-isf.ir/api/store/collections/`
+        `${API_URL}api/store/collections/`
       );
       if (!collectionsRes.ok) throw new Error("Failed to fetch collections");
       
@@ -56,7 +57,7 @@ const Nojavan = () => {
 
       const productPromises = collectionIdsToFetch.map(async (id) => {
         const res = await fetch(
-          `https://api.rad-gallery-isf.ir/api/store/products/?collection_id=${id}`
+          `${API_URL}api/store/products/?collection_id=${id}`
         );
         if (!res.ok) throw new Error(`Failed to fetch products for collection ${id}`);
         const data = await res.json();

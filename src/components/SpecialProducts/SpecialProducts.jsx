@@ -5,6 +5,7 @@ import { GrFormPrevious, GrFormNext } from "react-icons/gr";
 import ProductCard from "../ProductCard/ProductCard";
 import ProductCardSkeleton from "../ProductCard/ProductCard.Skeleton"; // import اسکلتون
 import styles from "./SpecialProducts.module.css";
+import { API_URL } from "../../config";
 
 const SpecialProducts = () => {
   const [products, setProducts] = useState([]);
@@ -16,7 +17,7 @@ const SpecialProducts = () => {
     async function fetchProducts() {
       try {
         const res = await fetch(
-          "https://api.rad-gallery-isf.ir/api/store/products/"
+          `${API_URL}api/store/products/`
         );
         if (!res.ok) throw new Error("Network error");
         const { results } = await res.json();

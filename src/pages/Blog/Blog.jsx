@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import styles from "./Blog.module.css";
 import axios from "axios";
-import { BASE_URL, API_URL } from "../../config"; // Optional: if you’re using a constants file
+import { API_URL } from "../../config";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 

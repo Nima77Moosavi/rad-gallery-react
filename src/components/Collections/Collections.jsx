@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import styles from "./Collections.module.css";
 import CollectionCard from "../CollectionCard/CollectionCard";
 import CollectionCardSkeleton from "../CollectionCard/CollectionCard.Skeleton.jsx";
+import { API_URL } from "../../config";
 
 const Collections = () => {
   const [collections, setCollections] = useState([]);
@@ -13,7 +14,7 @@ const Collections = () => {
     const fetchCollections = async () => {
       try {
         const response = await fetch(
-          "https://api.rad-gallery-isf.ir/api/store/collections/"
+          `${API_URL}api/store/collections/`
         );
         if (!response.ok) {
           throw new Error("مشکل در دریافت اطلاعات");
