@@ -1,10 +1,40 @@
 :root {
-  --primary-color: #b98972;    
-  --secondary-color:#e7d5c9;  
+  --primary-color: #b98972;
+  --secondary-color: #e7d5c9;
   --text-color: #5a4a42;
   --bg-color: #f8f1e9;
   --green-color: #499c7f;
   --light-color: #f8f1e9;
+
+  /* رنگ‌های پایه و سطوح */
+  --white-color: #ffffff;
+  --surface-color: #ffffff;
+  --surface-soft-color: #f5f8f6;
+  --surface-green-start: #f4f9f6;
+  --surface-green-end: #eef5f0;
+
+  /* رنگ‌های متن */
+  --heading-color: #2f2f2f;
+  --strong-text-color: #2c2c2c;
+  --medium-text-color: #333333;
+  --body-text-color: #3d3d3d;
+  --dark-text-color: #444444;
+  --cta-text-color: #555555;
+  --soft-text-color: #5f5f5f;
+  --muted-text-color: #777777;
+  --light-text-color: #8a8a8a;
+  --faint-text-color: #999999;
+
+  /* حاشیه‌ها */
+  --border-color: #e0e0e0;
+  --border-light-color: #eeeeee;
+  --border-green-color: #dbe9e1;
+  --subtle-line-color: rgba(0, 0, 0, 0.06);
+
+  /* سایه‌ها */
+  --shadow-soft: rgba(0, 0, 0, 0.05);
+  --shadow-card: rgba(0, 0, 0, 0.07);
+  --shadow-hover: rgba(0, 0, 0, 0.1);
 }
 /* :root {
   --primary-color: #83c5be;    

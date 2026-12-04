@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="تصویرسازی لباس و حجاب نوجوان دختر">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf7ef" />
+      <stop offset="1" stop-color="#efe5d4" />
+    </linearGradient>
+    <linearGradient id="hijab" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3d7869" />
+      <stop offset="1" stop-color="#224a40" />
+    </linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#528a78" />
+      <stop offset="1" stop-color="#2f5d50" />
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e7c98a" />
+      <stop offset="1" stop-color="#d4ad5f" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)" />
+
+  <!-- پس‌زمینه تزئینی -->
+  <circle cx="1010" cy="120" r="235" fill="#e4ece3" />
+  <circle cx="118" cy="620" r="280" fill="#f0e3cf" />
+  <path d="M0 0h360c0 150-96 250-250 250H0z" fill="#e1eae1" opacity="0.75" />
+  <circle cx="985" cy="140" r="86" fill="url(#sun)" opacity="0.85" />
+
+  <!-- ساقه و برگ‌ها -->
+  <g fill="none" stroke="#7c9f8c" stroke-width="7" stroke-linecap="round">
+    <path d="M160 640c40-120 90-220 170-300" />
+    <path d="M330 340c40-40 80-70 130-85" />
+    <path d="M1010 640c-20-100-60-180-130-240" />
+  </g>
+  <g fill="#8fae9c">
+    <path d="M180 500c-58-8-96-52-96-108 54 4 96 46 96 108z" />
+    <path d="M235 435c-10-58 20-108 72-130 8 54-22 106-72 130z" />
+    <path d="M300 370c-40-38-48-92-20-140 42 32 52 88 20 140z" />
+    <path d="M955 470c54-14 88-62 84-118-52 10-90 56-84 118z" />
+    <path d="M905 555c-56-4-98-44-104-100 52 0 98 40 104 100z" />
+  </g>
+  <g fill="#d4ad5f" opacity="0.8">
+    <circle cx="360" cy="250" r="9" />
+    <circle cx="420" cy="205" r="6" />
+    <circle cx="880" cy="210" r="8" />
+    <circle cx="930" cy="265" r="5" />
+    <circle cx="170" cy="330" r="7" />
+  </g>
+
+  <!-- سایه -->
+  <ellipse cx="760" cy="655" rx="285" ry="32" fill="#d9ccb6" opacity="0.55" />
+
+  <!-- بدن و لباس -->
+  <path d="M520 675c0-128 108-232 240-232s240 104 240 232z" fill="url(#dress)" />
+  <path d="M640 470c40 34 90 52 120 52s80-18 120-52" fill="none" stroke="#244c41" stroke-width="6" opacity="0.35" />
+
+  <!-- حجاب -->
+  <path d="M760 118c-108 0-190 84-190 200 0 122 64 216 136 262h108c72-46 136-140 136-262 0-116-82-200-190-200z" fill="url(#hijab)" />
+
+  <!-- چین‌های حجاب -->
+  <g fill="none" stroke="#173a31" stroke-width="6" stroke-linecap="round" opacity="0.35">
+    <path d="M632 300c22 96 64 168 126 214" />
+    <path d="M888 288c-12 104-48 184-106 230" />
+    <path d="M700 190c-34 46-50 102-48 164" />
+    <path d="M820 190c34 46 50 102 48 164" />
+  </g>
+  <g fill="#e7c98a" opacity="0.55">
+    <circle cx="680" cy="245" r="7" />
+    <circle cx="842" cy="260" r="6" />
+    <circle cx="700" cy="470" r="5" />
+    <circle cx="828" cy="455" r="6" />
+    <circle cx="760" cy="205" r="5" />
+  </g>
+
+  <!-- صورت -->
+  <ellipse cx="760" cy="322" rx="82" ry="103" fill="#f0d3b8" />
+  <path d="M678 322c0-60 36-104 82-104s82 44 82 104c-14-44-44-68-82-68s-68 24-82 68z" fill="#2a5549" />
+
+  <!-- چشم‌ها و لبخند -->
+  <g fill="#3a2c22">
+    <ellipse cx="732" cy="330" rx="6" ry="7" />
+    <ellipse cx="788" cy="330" rx="6" ry="7" />
+  </g>
+  <path d="M736 368c14 12 34 12 48 0" fill="none" stroke="#b0745c" stroke-width="5" stroke-linecap="round" />
+
+  <!-- شال روی شانه -->
+  <path d="M600 500c50 34 96 50 160 50 64 0 110-16 160-50 14 22 22 46 22 72-56 40-114 60-182 60s-126-20-182-60c0-26 8-50 22-72z" fill="#6c9b88" opacity="0.75" />
+
+  <!-- تزئینات کوچک -->
+  <g fill="none" stroke="#c9a24a" stroke-width="5" stroke-linecap="round" opacity="0.8">
+    <path d="M430 560c18-14 36-14 54 0" />
+    <path d="M448 590c18-14 36-14 54 0" />
+    <path d="M1050 420c-16-12-32-12-48 0" />
+  </g>
+</svg>

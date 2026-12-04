@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /user-panel/
+Disallow: /login
+
+Sitemap: https://rad-gallery-isf.ir/sitemap.xml

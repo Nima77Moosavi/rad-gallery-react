@@ -47,6 +47,37 @@ p {
 .acricles p {
   cursor: pointer;
 }
+
+.articleList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.articleList li {
+  margin-bottom: 4px;
+}
+
+.acricles {
+  height: auto;
+  min-height: 100px;
+}
+
+.articleLink {
+  display: block;
+  max-width: 100%;
+  color: var(--text-color);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 2px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.articleLink:hover {
+  color: var(--primary-color);
+}
 /* .contactUs,
 .socials {
   height: 150px;
@@ -96,6 +127,10 @@ p {
   p {
     font-size: 16px;
   }
+
+  .articleLink {
+    font-size: 16px;
+  }
 }
 
 /* ریسپانسیو برای موبایل */
@@ -117,6 +152,10 @@ p {
   }
 
   p {
+    font-size: 14px;
+  }
+
+  .articleLink {
     font-size: 14px;
   }
 }
