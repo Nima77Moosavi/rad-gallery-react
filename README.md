@@ -27,7 +27,9 @@ npm run preview
 - API base URL: `VITE_API_URL` (see below)
 
 Pushing to `production` triggers the deployment workflow. The Docker image is
-built on the server from the multi-stage `Dockerfile`.
+built on the GitHub Actions runner and pushed to GitHub Container Registry
+(`ghcr.io/nima77moosavi/rad-gallery-frontend`). The server only pulls the image
+and starts the container; it does not run the Node/Vite build.
 
 ## API URL configuration
 

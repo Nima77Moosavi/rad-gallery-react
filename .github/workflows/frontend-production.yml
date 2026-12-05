@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 concurrency:
   group: rad-frontend-production
@@ -24,6 +25,27 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push frontend image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          build-args: |
+            VITE_API_URL=https://api.rad-gallery-isf.ir/
+          tags: |
+            ghcr.io/nima77moosavi/rad-gallery-frontend:production
+            ghcr.io/nima77moosavi/rad-gallery-frontend:${{ github.sha }}
 
       - name: Configure SSH
         env:
@@ -52,21 +74,14 @@ jobs:
             "$SSH_USER@$SSH_HOST" \
             "mkdir -p '$APP_DIR'"
 
-      - name: Copy frontend files
+      - name: Copy Compose file
         run: |
           set -Eeuo pipefail
 
-          rsync -az --delete \
-            --exclude='.git' \
-            --exclude='.github' \
-            --exclude='node_modules' \
-            --exclude='dist' \
-            --exclude='.env' \
-            --exclude='.env.*' \
-            --exclude='.DS_Store' \
+          rsync -az \
             -e "ssh -i ~/.ssh/deploy_key -p 22" \
-            ./ \
-            "$SSH_USER@$SSH_HOST:$APP_DIR/"
+            docker-compose.prod.yml \
+            "$SSH_USER@$SSH_HOST:$APP_DIR/docker-compose.prod.yml"
 
       - name: Deploy frontend
         run: |
@@ -87,23 +102,18 @@ jobs:
           echo "Checking deployment files..."
 
           test -f docker-compose.prod.yml
-          test -f Dockerfile
 
           echo "Validating Docker Compose configuration..."
 
           "${compose[@]}" config > /dev/null
 
-          echo "Building frontend image..."
+          echo "Pulling frontend image..."
 
-          "${compose[@]}" build frontend
-
-          echo "Stopping previous frontend container..."
-
-          "${compose[@]}" down --remove-orphans
+          "${compose[@]}" pull frontend
 
           echo "Starting frontend container..."
 
-          "${compose[@]}" up -d frontend
+          "${compose[@]}" up -d --no-build frontend
 
           echo "Waiting for frontend to start..."
 
