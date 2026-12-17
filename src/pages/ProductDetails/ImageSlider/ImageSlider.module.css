@@ -1,112 +1,367 @@
 .sliderContainer {
-    position: relative;
-    width: 70%;
-    max-width: 600px;
-    margin:40px auto;
-    overflow: hidden;
-    border-radius: 20px;
-    background-color: var(--light-color);
+  position: relative;
+  width: 70%;
+  max-width: 600px;
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: var(--light-color);
+}
+
+.sliderImage {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 5;
+  display: block;
+  object-fit: contain;
+}
+
+.clickableImage {
+  cursor: zoom-in;
+}
+
+.zoomHint {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--lightbox-control-bg);
+  color: var(--lightbox-text-color);
+  font-size: 18px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.prevButton,
+.nextButton {
+  width: 34px;
+  height: 34px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: var(--green-color);
+  color: var(--light-color);
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 2;
+  transition: background-color 0.3s ease;
+}
+
+.prevButton:hover,
+.nextButton:hover {
+  background-color: rgba(2, 48, 71, 0.8);
+}
+
+.prevButton {
+  right: 10px;
+}
+
+.nextButton {
+  left: 10px;
+}
+
+.thumbnailContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.thumbnail {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border 0.3s ease;
+}
+
+.thumbnail:hover {
+  border: 2px solid var(--muted-text-color);
+}
+
+.activeThumbnail {
+  border: 2px solid var(--medium-text-color);
+}
+
+/* ------------------------------
+   نمایش تمام‌صفحه تصویر محصول
+   ------------------------------ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  direction: rtl;
+  background: var(--lightbox-overlay);
+  overflow: hidden;
+  user-select: none;
+}
+
+.lightboxStage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 70px 80px 55px;
+  overflow: hidden;
+}
+
+.lightboxImage {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  transform-origin: center center;
+  transition: transform 0.18s ease;
+  will-change: transform;
+  touch-action: none;
+  cursor: zoom-in;
+}
+
+.zoomedImage {
+  cursor: grab;
+}
+
+.draggingImage {
+  cursor: grabbing;
+  transition: none;
+}
+
+.closeButton,
+.lightboxNav {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--lightbox-control-bg);
+  color: var(--lightbox-text-color);
+  cursor: pointer;
+  z-index: 3;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.closeButton:hover,
+.lightboxNav:hover {
+  background: var(--lightbox-control-bg-hover);
+}
+
+.closeButton {
+  top: 18px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  font-size: 26px;
+}
+
+.lightboxNav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  font-size: 30px;
+}
+
+.lightboxNav:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+.lightboxPrev {
+  right: 18px;
+}
+
+.lightboxNext {
+  left: 18px;
+}
+
+.lightboxToolbar {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--lightbox-control-bg);
+  backdrop-filter: blur(6px);
+  z-index: 3;
+}
+
+.lightboxToolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--lightbox-text-color);
+  font-size: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.lightboxToolbar button:hover:not(:disabled) {
+  background: var(--lightbox-control-bg-hover);
+}
+
+.lightboxToolbar button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.lightboxToolbar span {
+  min-width: 48px;
+  text-align: center;
+  color: var(--lightbox-text-color);
+  font-size: 0.9rem;
+  direction: ltr;
+}
+
+.lightboxHint {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 92vw;
+  padding: 6px 14px;
+  border-radius: 14px;
+  background: var(--lightbox-control-bg);
+  color: var(--lightbox-text-color);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  text-align: center;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* استایل‌های رسپانسیو */
+@media (max-width: 1024px) {
+  .sliderContainer {
+    width: 90%;
+    margin: 24px auto;
   }
-  
-  .sliderImage {
-    width: 100%;
-    height: 500px;
-    display: block;
-    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .sliderContainer {
+    width: 90%;
+    margin: 20px auto;
   }
-  
+
+  .prevButton,
+  .nextButton {
+    width: 32px;
+    height: 32px;
+    font-size: 22px;
+  }
+
+  .prevButton {
+    right: 8px;
+  }
+
+  .nextButton {
+    left: 8px;
+  }
+
+  .lightboxStage {
+    padding: 66px 10px 58px;
+  }
+
+  .lightboxNav {
+    width: 38px;
+    height: 38px;
+    font-size: 24px;
+  }
+
+  .lightboxPrev {
+    right: 8px;
+  }
+
+  .lightboxNext {
+    left: 8px;
+  }
+
+  .closeButton {
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    font-size: 22px;
+  }
+
+  .lightboxToolbar {
+    top: 12px;
+    gap: 4px;
+    padding: 4px 8px;
+  }
+
+  .lightboxToolbar button {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sliderContainer {
+    width: calc(100% - 24px);
+    margin: 16px auto;
+    border-radius: 16px;
+  }
+
   .prevButton,
   .nextButton {
     width: 30px;
     height: 30px;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: var(--green-color);
-  color: var(--light-color);
-    border: none;
-    font-size: 28px;
-    cursor: pointer;
-    border-radius: 50%;
-    z-index: 2;
-    transition: background-color 0.3s ease;
+    font-size: 20px;
   }
-  
-  .prevButton:hover,
-  .nextButton:hover {
-    background-color: rgba(2, 48, 71, 0.8);
-  }
-  
+
   .prevButton {
-    right: 10px;
+    right: 6px;
   }
-  
+
   .nextButton {
-    left: 10px;
+    left: 6px;
   }
-  
+
   .thumbnailContainer {
-    display: flex;
-    justify-content: center;
-    margin-top: 10px;
-    gap: 8px;
-    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 0 6px 8px;
   }
-  
+
   .thumbnail {
-    width: 60px;
-    height: 60px;
-    object-fit: cover;
-    border: 2px solid transparent;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: border 0.3s ease;
+    width: 48px;
+    height: 48px;
   }
-  
-  .thumbnail:hover {
-    border: 2px solid #888;
+
+  .zoomHint {
+    top: 10px;
+    left: 10px;
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
   }
-  
-  .activeThumbnail {
-    border: 2px solid #000;
+
+  .lightboxHint {
+    font-size: 0.7rem;
+    bottom: 12px;
+    padding: 5px 10px;
   }
-  
-  /* استایل‌های رسپانسیو */
-  @media (max-width: 768px) {
-    .sliderContainer {
-      width: 70%;
-    }
-    
-    .prevButton,
-    .nextButton {
-      width: 25px;
-      height: 25px;
-      font-size: 20px;
-    }
-    
-    .prevButton {
-      right: 2px;
-    }
-  
-    .nextButton {
-      left: 2px;
-    }
-  }
-  
-  @media (max-width: 480px) {
-    .sliderContainer {
-      width: 90%;
-    }
-    
-    .prevButton,
-    .nextButton {
-      width: 20px;
-      height: 20px;
-      font-size: 18px;
-    }
-    
-    .sliderImage {
-      width: 85%;
-      margin: 0 auto;
-    }
-  }
+}

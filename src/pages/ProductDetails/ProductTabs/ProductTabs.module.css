@@ -1,178 +1,282 @@
-/* ProductTabs.module.css - Exact copy of previous styles */
 .descriptionSection p {
   white-space: pre-line;
 }
+
 .rightContainer {
-    width: 70%;
-    border-radius: 20px;
-    background-color: var(--light-color);
-    margin-right: 2%;
-  }
-  
-  .tabContainer {
-    overflow-x: auto;
-    white-space: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  border-radius: 20px;
+  background-color: var(--light-color);
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.tabContainer {
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  white-space: nowrap;
+  width: 100%;
+  text-align: right;
+  padding: 0 1rem;
+  direction: rtl;
+  background-color: var(--light-color);
+  position: sticky;
+  top: 60px;
+  z-index: 1000;
+  scroll-snap-type: x mandatory;
+  border-radius: 20px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabContainer::-webkit-scrollbar {
+  display: none;
+}
+
+.tabContainer button {
+  width: max-content;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  color: var(--text-color);
+  background: none;
+  border: none;
+  padding: 0.8rem 2.5rem;
+  cursor: pointer;
+  font-size: 1.5rem;
+  border-radius: 0;
+  border-bottom: 1px solid #3333333a;
+  margin: 0;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.tabContainer button .icons {
+  color: #333333d7;
+  font-size: 1.2rem;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+.tabContainer .active {
+  color: #023047;
+  border-bottom: #023047 solid 3px;
+}
+
+.tabContainer button:hover {
+  background-color: unset;
+}
+
+.specsSection,
+.descriptionSection,
+.dimensionsSection,
+.maintenanceSection,
+.reviewsContainer {
+  width: 90%;
+  text-align: right;
+  direction: rtl;
+  margin: 0 5%;
+  border-bottom: #3333333a solid 1px;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.specsSection h2,
+.descriptionSection h2,
+.dimensionsSection h2,
+.maintenanceSection h2,
+.reviewsContainer h2 {
+  font-size: 1.3rem;
+  margin: 1rem;
+  text-align: right;
+  color: var(--text-color);
+  line-height: 1.7;
+}
+
+.specsSection h2 .icons,
+.descriptionSection h2 .icons,
+.dimensionsSection h2 .icons,
+.maintenanceSection h2 .icons,
+.reviewsContainer h2 .icons {
+  color: #333333f1;
+  font-size: 1.2rem;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+.specsSection p,
+.descriptionSection p,
+.dimensionsSection p,
+.maintenanceSection p,
+.reviewsContainer p {
+  color: #5c5c5c;
+  padding-right: 1rem;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.dimensionsSection,
+.maintenanceSection {
+  min-height: 150px;
+}
+
+.reviewsWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.reviewCard {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.reviewText {
+  font-size: 1rem;
+  color: #333;
+  line-height: 1.9;
+}
+
+.reviewAuthor {
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 0.5rem;
+}
+
+.showMoreButton {
+  width: max-content;
+  max-width: 100%;
+  background-color: var(--green-color);
+  color: var(--light-color);
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: background-color 0.3s;
+  margin-bottom: 15px;
+}
+
+.showMoreButton:hover {
+  background-color: #023047d9;
+}
+
+/* تبلت و موبایل: ستون جزئیات تمام عرض شود */
+@media (max-width: 1024px) {
+  .rightContainer {
     width: 100%;
-    text-align: right;
-    padding: 0 1rem;
-    direction: rtl;
-    background-color: var(--light-color);
-    position: sticky;
-    top: 60px;
-    z-index: 1000;
-    scroll-snap-type: x mandatory;
-    border-radius: 20px;
+    max-width: 960px;
+    margin: 0 auto;
   }
-  
+}
+
+@media (max-width: 768px) {
   .tabContainer button {
-    width: max-content;
-    flex: 0 0 auto;
-    scroll-snap-align: start;
-    color: var(--text-color
-    );
-    background: none;
-    border: none;
-    padding: 0.8rem 2.5rem;
-    cursor: pointer;
-    font-size: 1.5rem;
-    border-radius: 0%;
-    border-bottom: 1px solid #3333333a;
-    margin: 0;
-    white-space: nowrap;
+    padding: 0.7rem 1.4rem;
+    font-size: 1.15rem;
   }
-  
+
   .tabContainer button .icons {
-    color: #333333d7;
-    font-size: 1.2rem;
-    margin-left: 5px;
-    vertical-align: middle;
+    font-size: 1rem;
   }
-  
-  .tabContainer .active {
-    color: #023047;
-    border-bottom: #023047 solid 3px;
+
+  .specsSection h2,
+  .descriptionSection h2,
+  .dimensionsSection h2,
+  .maintenanceSection h2,
+  .reviewsContainer h2 {
+    font-size: 1.15rem;
   }
-  
-  .tabContainer button:hover {
-    background-color: unset;
+}
+
+@media (max-width: 600px) {
+  .rightContainer {
+    border-radius: 16px;
   }
-  
+
+  .tabContainer {
+    padding: 0 0.35rem;
+    border-radius: 16px;
+    top: 60px;
+  }
+
+  .tabContainer button {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  .tabContainer button .icons {
+    font-size: 0.95rem;
+    margin-left: 3px;
+  }
+
   .specsSection,
   .descriptionSection,
   .dimensionsSection,
   .maintenanceSection,
   .reviewsContainer {
-    width: 90%;
-    text-align: right;
-    direction: rtl;
-    margin: 0 5%;
-    border-bottom: #3333333a solid 1px;
+    width: 92%;
+    margin: 0 4%;
   }
-  
+
   .specsSection h2,
   .descriptionSection h2,
-  .dimensionsSection h2, 
+  .dimensionsSection h2,
   .maintenanceSection h2,
   .reviewsContainer h2 {
-    font-size: 1.3rem;
-    margin: 1rem;
-    text-align: right;
-    color: var(--text-color);
+    font-size: 1.05rem;
+    margin: 0.85rem 0.25rem;
   }
-  
+
   .specsSection h2 .icons,
   .descriptionSection h2 .icons,
-  .dimensionsSection h2 .icons, 
+  .dimensionsSection h2 .icons,
   .maintenanceSection h2 .icons,
   .reviewsContainer h2 .icons {
-    color: #333333f1;
-    font-size: 1.2rem;
-    margin-left: 5px;
-    vertical-align: middle;
+    font-size: 1rem;
+    margin-left: 3px;
   }
-  
+
   .specsSection p,
   .descriptionSection p,
-  .dimensionsSection p, 
+  .dimensionsSection p,
   .maintenanceSection p,
   .reviewsContainer p {
-    color: #5c5c5c;
-    padding-right: 1rem;
-  }
-  
-  .dimensionsSection, 
-  .maintenanceSection {
-    min-height: 150px;
-  }
-  
-  .reviewsWrapper {
-    margin-top: 1rem;
-  }
-  
-  .reviewCard {
-    background-color: #ffffff;
-    padding: 1rem;
-    margin-bottom: 1rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  }
-  
-  .reviewText {
-    font-size: 1rem;
-    color: #333;
-  }
-  
-  .reviewAuthor {
     font-size: 0.9rem;
-    color: #555;
-    margin-top: 0.5rem;
+    line-height: 1.9;
+    padding-right: 0.35rem;
   }
-  
-  .showMoreButton {
-    width: max-content;
-    background-color: var(--green-color);
-  color: var(--light-color);
-    padding: 0.5rem 1rem;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+
+  .dimensionsSection,
+  .maintenanceSection {
+    min-height: 110px;
+  }
+
+  .reviewCard {
+    padding: 0.8rem;
+  }
+
+  .reviewText {
+    font-size: 0.9rem;
+  }
+
+  .reviewAuthor {
     font-size: 0.8rem;
-    transition: background-color 0.3s;
-    margin-bottom: 15px;
   }
-  
-  .showMoreButton:hover {
-    background-color: #023047d9;
+}
+
+@media (max-width: 380px) {
+  .tabContainer button {
+    padding: 0.55rem 0.65rem;
+    font-size: 0.88rem;
   }
-  
-  /* Responsive styles - exact copy */
-  @media (max-width: 768px) {
-    .container {
-      width: 100%;
-      margin-right: 0;
-      padding-right: 10px;
-    }
-    
-    .reviewCard {
-      flex: 0 0 33.3333%;
-      min-width: 33.3333%;
-    }
-  }
-  
-  @media (max-width: 480px) {
-    .rightContainer {
-      width: 90%;
-      margin: 0 auto;
-      position: relative;
-      /* top: -80px; */
-    }
-    
-    .tabContainer button {
-      padding: 0.5rem 0.5rem;
-    }
-    
-    .reviewCard {
-      flex: 0 0 50%;
-      min-width: 50%;
-    }
-  }
+}

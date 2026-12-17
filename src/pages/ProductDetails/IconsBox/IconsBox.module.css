@@ -1,29 +1,51 @@
 /* IconsBox.module.css */
 .iconsContainer {
-    width: 95%;
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-    margin: 0 auto;
-    margin: 20px 0px;
-    justify-content: center;
-    background-color: white;
-    padding: 20px;
-    border: rgba(128, 128, 128, 0.158) solid 1px;
-    border-radius: 20px;
+  width: 95%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 20px auto;
+  justify-content: center;
+  background-color: white;
+  padding: clamp(12px, 2vw, 20px);
+  border: rgba(128, 128, 128, 0.158) solid 1px;
+  border-radius: 20px;
+  box-sizing: border-box;
+}
+
+.iconsContainer .icon {
+  font-size: clamp(32px, 4vw, 45px);
+  color: var(--green-color);
+  cursor: pointer;
+  border: #33333360 solid 1px;
+  border-radius: 5px;
+  padding: 5px 10px;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.iconsContainer .icon:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 1024px) {
+  .iconsContainer {
+    width: 100%;
   }
-  
+}
+
+@media (max-width: 480px) {
+  .iconsContainer {
+    margin: 12px auto 0;
+    gap: 8px;
+    border-radius: 16px;
+  }
+
   .iconsContainer .icon {
-    font-size: 45px;
-    color: var(--green-color);
-    cursor: pointer;
-    border: #33333360 solid 1px;
-    border-radius: 5px;
-    padding: 5px 10px;
-    transition: all 0.3s ease;
+    font-size: 32px;
+    padding: 5px 9px;
   }
-  
-  .iconsContainer .icon:hover {
-    transform: scale(1.05);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  }
+}

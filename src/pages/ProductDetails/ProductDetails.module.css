@@ -1,14 +1,14 @@
-.circle {
-  position: absolute;
-  left: -100px;
-  top: -300px;
-  width: 700px;
-  height: 700px;
-  background-color: rgba(128, 128, 128, 0.158);
-  border-radius: 50%;
-  z-index: 0;
-  margin-bottom: 100px;
+.productPage {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
 }
+
+.pageContent {
+  width: 100%;
+  padding-bottom: 40px;
+}
+
 .loaderContainer {
   display: flex;
   justify-content: center;
@@ -21,92 +21,46 @@
   background-color: rgba(255, 255, 255, 0.8);
   z-index: 1000;
 }
-.sliderContainer {
-  position: relative;
-  width: 70%;
-  max-width: 600px;
-  margin: 40px auto;
-  overflow: hidden;
-  border-radius: 20px;
-  background-color: #f8f9fa;
+
+.errorContainer {
+  width: min(92%, 520px);
+  margin: 100px auto 0;
+  padding: 24px;
+  border-radius: 16px;
+  background-color: var(--surface-color, #ffffff);
+  color: var(--text-color);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  text-align: center;
 }
 
-
-.iconsContainer {
-  width: 95%;
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
-  margin: 0 auto;
-  margin-top: 10px;
-  justify-content: center;
-  background-color: white;
-  padding: 20px;
-  border:  rgba(128, 128, 128, 0.158) solid 1px;
-  border-radius: 20px;
-  
-}
-
-
-.rateContainer{
-  width: 95%;
-  display: flex;
-  flex-direction: row-reverse;
-  background-color: white;
- border-radius: 20px;
-  border:  rgba(128, 128, 128, 0.158) solid 1px;
-  margin: 10px auto;
-}
-
-.container{
+.container {
   width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px;
   display: flex;
   flex-direction: row;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 24px;
   border-radius: 20px;
-}
-.tabContainer {
-  /* اضافه شود برای افقی چیدن */
-  overflow-x: auto; /* اجازه اسکرول افقی */
-  white-space: nowrap; /* جلوگیری از شکستن دکمه‌ها به خط بعد */
-  width: 100%; /* عرض کامل صفحه */
-  /* justify-content: flex-end;  */
-  text-align: right;
-  padding: 0 1rem; /* کمی فاصله از دو طرف */
-  direction: rtl; /* حفظ راست به چپ */
-  background-color: #f8f9fa;
-  position: sticky;
-  top: 60px;
-  z-index: 1000;
-  scroll-snap-type: x mandatory; /* اختیاری: اسکرول اسنپ برای بهتر چسبیدن تب‌ها */
-  border-radius: 20px;
+  box-sizing: border-box;
 }
 
-
-
-.leftSidebar{
+.leftSidebar {
+  flex: 0 0 320px;
+  width: 320px;
+  height: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   background-color: var(--light-color);
   border-radius: 20px;
-  width: 26%;
-  height: max-content;
-  margin-left: 1%;
-  /* text-align: right; */
-  justify-items: center;
-  justify-content: center;
-  align-items: center;
-  
+  margin: 0;
+  box-sizing: border-box;
 }
-
-
-
-.rightContainer{
-  width: 70%;
-  border-radius: 20px;
-  background-color: #f8f9fa;
-  margin-right: 2%;
-}
-
-
 
 /* استایل پیغام موفقیت با ترکیب طوسی، دودی و سفید */
 .successToast {
@@ -114,8 +68,8 @@
   top: 20px;
   left: 50%;
   transform: translateX(-50%);
-  background-color: #ffffff; /* سفید */
-  color: #023047; /* دودی تیره */
+  background-color: #ffffff;
+  color: #023047;
   padding: 15px 25px;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -123,27 +77,33 @@
   animation: slideIn 0.5s, fadeOut 0.5s 2.5s forwards;
   display: flex;
   align-items: center;
-  max-width: 90%;
+  justify-content: center;
+  width: max-content;
+  max-width: min(90vw, 560px);
   text-align: center;
-  border: 1px solid #e0e0e0; /* طوسی روشن */
+  border: 1px solid #e0e0e0;
+  box-sizing: border-box;
 }
 
 .toastContent {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 .toastContent span {
   font-size: 20px;
   font-weight: bold;
-  color: #023047; /* آبی تیره برای آیکون (همان رنگ تم سایت) */
+  color: #023047;
 }
 
 .toastContent p {
   margin: 0;
   font-weight: 500;
   color: #023047;
+  line-height: 1.6;
 }
 
 /* انیمیشن‌ها */
@@ -169,131 +129,72 @@
   }
 }
 
-
-/* لپ‌تاپ و کوچکتر (max-width: 1200px) */
-@media (max-width: 1200px) {
-  .circle {
-    width: 600px;
-    height: 600px;
-    top: -250px;
-    left: -120px;
-  }
-}
-
-/* تبلت (max-width: 768px) */
-@media (max-width: 768px) {
-  .circle {
-    width: 550px;
-    height: 550px;
-    top: -250px;
-    left: -150px;
-  }
-  .sliderContainer {
-    width: 70%;
-    top: -180px;
-  }
-  
-  .descriptionContainer {
-    flex-direction: column;
-  }
-  .description {
-    width: 90%;
-  }
-  .attributesContainer {
-    width: 90%;
-    flex-direction: row;
-    padding: 0%;
-  }
-
+/* تبلت افقی و کوچکتر: چیدمان تک‌ستونه */
+@media (max-width: 1024px) {
   .container {
-    width: 100%;
-    margin-right: 0;
-    padding-right: 10px;
-  }
-}
-
-/* موبایل (max-width: 480px) */
-@media (max-width: 480px) {
-  .pageContent {
-    margin-top: 80px;
-  }
-/* .container{
-  margin-bottom: 40px;
-} */
-  .circle {
-    width: 400px;
-    height: 400px;
-    top: -180px;
-    left: -180px;
-  }
-  .sliderContainer {
-    width: 90%;
-    /* top: -100px; */
-  }
-  .descriptionContainer {
-    position: relative;
-    top: 0px;
-  }
-  .descriptionContainer {
     flex-direction: column;
-  }
-  .description {
-    width: 90%;
-  }
-  .attributesContainer {
-    width: 90%;
-  }
-  .actions {
-    flex-direction: column;
-    gap: 10px;
-    position: relative;
-    top: 100px;
-  }
-  .selectInput,
-  .numberInput {
-    height: 40px;
-  }
-  .reviewsWrapper {
-    overflow-x: auto; /* امکان اسکرول افقی در موبایل */
-    -webkit-overflow-scrolling: touch;
-  }
-  .reviewCard {
-    flex: 0 0 50%; /* نمایش 2 کارت در هر ردیف */
-    min-width: 50%;
-  }
-  .container {
-    width: 100%;
-    flex-direction: column;
-    margin-right: 0;
-    padding-right: 10px;
+    align-items: center;
     gap: 20px;
+    padding: 0 16px;
   }
-  .rightContainer{
-    width: 90%;
-    margin: 0 auto;
-    position: relative;
-    /* top: -80px; */
+
+  .leftSidebar {
+    flex: none;
+    width: 100%;
+    max-width: 540px;
+    margin: 0;
+    padding: 16px;
   }
-  .leftSidebar{
-    width: 90%;
-    position: relative;
-    margin: 20px auto;
-    /* top: -80px; */
+}
+
+/* موبایل */
+@media (max-width: 600px) {
+  .pageContent {
+    padding-bottom: 28px;
   }
-  
+
+  .container {
+    gap: 16px;
+    padding: 0 10px;
+  }
+
+  .leftSidebar {
+    max-width: none;
+    padding: 12px;
+    border-radius: 16px;
+  }
+
   .successToast {
     top: 10px;
-    padding: 12px 20px;
-    font-size: 14px;
-    width: 70%;
-    box-sizing: border-box;
+    padding: 12px 14px;
+    max-width: calc(100vw - 24px);
   }
-  
+
+  .toastContent {
+    gap: 8px;
+  }
+
   .toastContent span {
-    font-size: 18px;
+    font-size: 1.15rem;
   }
+
   .toastContent p {
-    font-size: 14px;
-    margin: 0 auto;
+    font-size: 0.85rem;
+  }
+
+  .errorContainer {
+    margin-top: 80px;
+    padding: 18px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pageContent {
+    padding-bottom: 20px;
+  }
+
+  .leftSidebar {
+    padding: 10px;
   }
 }

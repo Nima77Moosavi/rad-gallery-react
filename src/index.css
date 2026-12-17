@@ -35,6 +35,12 @@
   --shadow-soft: rgba(0, 0, 0, 0.05);
   --shadow-card: rgba(0, 0, 0, 0.07);
   --shadow-hover: rgba(0, 0, 0, 0.1);
+
+  /* نمایش تمام‌صفحه تصویر */
+  --lightbox-overlay: rgba(15, 15, 15, 0.94);
+  --lightbox-control-bg: rgba(0, 0, 0, 0.55);
+  --lightbox-control-bg-hover: rgba(0, 0, 0, 0.78);
+  --lightbox-text-color: #ffffff;
 }
 /* :root {
   --primary-color: #83c5be;    

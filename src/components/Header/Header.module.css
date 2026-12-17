@@ -34,9 +34,10 @@
   font-size: 20px;
 }
 
-/* رسپانسیو برای تبلت */
+/* رسپانسیو برای تبلت و موبایل (هدر موبایل ثابت و ۶۰ پیکسلی است) */
 @media (max-width: 768px) {
   .socialContainer {
+    margin-top: 60px; /* فاصله از هدر ثابت بالای صفحه */
     gap: 12px;
     padding: 10px;
   }
@@ -49,7 +50,7 @@
 /* رسپانسیو برای موبایل */
 @media (max-width: 480px) {
   .socialContainer {
-    margin-top: 80px; /* فاصله از بالای صفحه */
+    margin-top: 60px;
     margin-bottom: 0;
     gap: 10px;
     padding: 8px;

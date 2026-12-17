@@ -77,6 +77,12 @@
 }
 
 /* hide arrows on mobile */
+@media (max-width: 1024px) {
+  .slideItem {
+    flex: 0 0 auto;
+  }
+}
+
 @media (max-width: 768px) {
   .arrowLeft,
   .arrowRight {
@@ -138,6 +144,14 @@
 }
 
 @media (max-width: 480px) {
+  .bestsellersContainer {
+    margin: 16px 12px;
+  }
+
+  .header {
+    margin-bottom: 12px;
+  }
+
   .shopLink {
     font-size: 16px;
   }
