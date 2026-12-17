@@ -81,6 +81,11 @@ const HeaderMobile = () => {
                   مقالات
                 </Link>
               </li>
+              <li className={styles.menuItem}>
+                <Link to="/faq" onClick={() => setIsMenuOpen(false)}>
+                  سوالات متداول
+                </Link>
+              </li>
               {/* New menu item for gift selection */}
               <li className={styles.menuItem}>
                 <Link to="/gift-selector" onClick={() => setIsMenuOpen(false)}>

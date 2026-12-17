@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 // React icons import
 import { IoMenu, IoSearch } from "react-icons/io5";
 import { FaCartShopping } from "react-icons/fa6";
-import { FiHome } from "react-icons/fi";
+import { FiHome, FiHelpCircle } from "react-icons/fi";
 import { BsFileEarmarkPerson } from "react-icons/bs";
 import { TbDeviceIpadHorizontalStar } from "react-icons/tb";
 import { PiArticleBold } from "react-icons/pi";
@@ -189,6 +189,11 @@ const HeaderDesktop = () => {
               <Link to="/blog">
                 <li>
                   مقالات <PiArticleBold />
+                </li>
+              </Link>
+              <Link to="/faq">
+                <li>
+                  سوالات متداول <FiHelpCircle />
                 </li>
               </Link>
               <Link to="/gift-selector">
