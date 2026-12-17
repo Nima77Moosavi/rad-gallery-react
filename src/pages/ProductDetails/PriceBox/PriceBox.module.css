@@ -99,6 +99,19 @@
   }
 }
 
+.shorteningHint {
+  margin: 0.45rem 0.6rem 0 0;
+  color: var(--dark-gray);
+  font-size: clamp(0.78rem, 1.2vw, 0.9rem);
+  line-height: 1.7;
+  transition: color 0.2s ease;
+}
+
+.shorteningHintActive {
+  color: var(--success-color);
+  font-weight: 600;
+}
+
 .infoSection {
   display: flex;
   flex-direction: column-reverse;

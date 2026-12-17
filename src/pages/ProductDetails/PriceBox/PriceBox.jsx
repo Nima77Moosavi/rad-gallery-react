@@ -11,9 +11,22 @@ const PriceBox = ({
   selectedColor,
   onSizeChange,
   onColorChange,
+  selectedShortening = "",
+  onShorteningChange = () => {},
+  shorteningCost = 250000,
   onAddToCart,
   disabled
 }) => {
+  const formattedShorteningCost = new Intl.NumberFormat("fa-IR").format(
+    shorteningCost
+  );
+  const isShorteningSelected = selectedShortening !== "";
+  const shorteningOptions = [
+    { value: "", label: "بدون کوتاهی" },
+    { value: "5", label: "۵ سانت کوتاهی" },
+    { value: "10", label: "۱۰ سانت کوتاهی" },
+  ];
+
   return (
     <div className={styles.priceCard}>
       {/* بخش انتخاب سایز */}
@@ -54,6 +67,41 @@ const PriceBox = ({
             ))}
           </select>
         </label>
+      </div>
+
+      {/* بخش انتخاب کوتاهی */}
+      <div className={styles.selectorGroup}>
+        <label htmlFor="shortening-select" className={styles.selectorLabel}>
+          <span className={styles.selectorTitle}>کوتاهی</span>
+          <select
+            id="shortening-select"
+            className={styles.selector}
+            value={selectedShortening}
+            onChange={e => onShorteningChange(e.target.value)}
+            aria-describedby="shortening-hint"
+          >
+            {shorteningOptions.map(option => (
+              <option
+                key={option.value}
+                value={option.value}
+                className={styles.dropdownOption}
+              >
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <p
+          id="shortening-hint"
+          className={`${styles.shorteningHint} ${
+            isShorteningSelected ? styles.shorteningHintActive : ""
+          }`}
+          aria-live="polite"
+        >
+          {isShorteningSelected
+            ? `${formattedShorteningCost} تومان هزینه کوتاهی به قیمت اضافه شد.`
+            : `هزینه کوتاهی: ${formattedShorteningCost} تومان`}
+        </p>
       </div>
 
       {/* بخش اطلاعات قیمت و موجودی */}

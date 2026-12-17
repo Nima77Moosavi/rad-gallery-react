@@ -15,6 +15,8 @@ import PriceBox from "./PriceBox/PriceBox";
 import IconsBox from "./IconsBox/IconsBox";
 import ReviewForm from "./ReviewForm/ReviewForm";
 
+const SHORTENING_COST = 250000;
+
 const ProductDetails = () => {
   const { slugAndId } = useParams();
   const id = slugAndId.substring(slugAndId.lastIndexOf("-") + 1);
@@ -27,6 +29,7 @@ const ProductDetails = () => {
   const [selectedColor, setSelectedColor] = useState("");
   const [selectedSize, setSelectedSize] = useState("");
   const [selectedVariant, setSelectedVariant] = useState(null);
+  const [selectedShortening, setSelectedShortening] = useState("");
 
   const [like, setLike] = useState(false);
   const [showAllReviews, setShowAllReviews] = useState(false);
@@ -38,9 +41,12 @@ const ProductDetails = () => {
 
   const formatPrice = (price) => new Intl.NumberFormat("fa-IR").format(price);
 
-  // Once we have the product, pull its single variant’s attributes
+  // Once we have the product, pull its single variant
   const variant = product?.variants?.[0] || null;
-  const attributes = variant?.attributes || [];
+
+  const finalPrice = selectedVariant
+    ? Number(selectedVariant.price) + (selectedShortening ? SHORTENING_COST : 0)
+    : null;
 
   // Get all unique colors and sizes from all variants
   const allAttributes = product?.variants?.flatMap((v) => v.attributes) || [];
@@ -178,7 +184,7 @@ const ProductDetails = () => {
         <div className={styles.container}>
           <div className={styles.leftSidebar}>
             <PriceBox
-              price={selectedVariant ? formatPrice(selectedVariant.price) : "-"}
+              price={finalPrice !== null ? formatPrice(finalPrice) : "-"}
               inventoryText={
                 selectedVariant
                   ? selectedVariant.stock > 0
@@ -192,6 +198,9 @@ const ProductDetails = () => {
               selectedColor={selectedColor}
               onSizeChange={setSelectedSize}
               onColorChange={setSelectedColor}
+              selectedShortening={selectedShortening}
+              onShorteningChange={setSelectedShortening}
+              shorteningCost={SHORTENING_COST}
               onAddToCart={handleAddToCart}
               disabled={
                 !selectedColor ||
