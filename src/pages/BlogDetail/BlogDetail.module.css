@@ -172,10 +172,15 @@
   font-style: italic;
 }
 
+.postContent figure {
+  margin: 28px 0;
+}
+
 .postContent img {
   max-width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: 12px;
+  display: block;
 }
 
 /* جعبه پیشنهاد داخلی */

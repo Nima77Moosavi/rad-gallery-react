@@ -140,6 +140,22 @@ const BlogDetail = () => {
                   },
                 ],
               },
+              ...(post.faq?.length
+                ? [
+                    {
+                      "@type": "FAQPage",
+                      "@id": `${postUrl}#faq`,
+                      mainEntity: post.faq.map((item) => ({
+                        "@type": "Question",
+                        name: item.question,
+                        acceptedAnswer: {
+                          "@type": "Answer",
+                          text: item.answer,
+                        },
+                      })),
+                    },
+                  ]
+                : []),
             ],
           },
         }
@@ -240,20 +256,27 @@ const BlogDetail = () => {
           )}
 
           <aside className={styles.articleCta} aria-label="پیشنهادهای راد گالری">
-            <h2>لباس مناسب نوجوان را در راد گالری پیدا کنید</h2>
+            <h2>
+              {post.cta?.title || "لباس مناسب نوجوان را در راد گالری پیدا کنید"}
+            </h2>
             <p>
-              مجموعه نوجوان راد گالری شامل لباس‌های پوشیده، راحت و باکیفیت برای
-              دختران نوجوان است. برای دیدن سایر محصولات هم می‌توانید به فروشگاه
-              سر بزنید.
+              {post.cta?.text ||
+                "مجموعه نوجوان راد گالری شامل لباس‌های پوشیده، راحت و باکیفیت برای دختران نوجوان است. برای دیدن سایر محصولات هم می‌توانید به فروشگاه سر بزنید."}
             </p>
             <div className={styles.ctaLinks}>
-              <Link to="/nojavan">مجموعه نوجوان</Link>
-              <Link to="/shop" className={styles.secondaryLink}>
-                فروشگاه
-              </Link>
-              <Link to="/collections" className={styles.secondaryLink}>
-                همه مجموعه‌ها
-              </Link>
+              {(post.cta?.links || [
+                { label: "مجموعه نوجوان", to: "/nojavan" },
+                { label: "فروشگاه", to: "/shop", secondary: true },
+                { label: "همه مجموعه‌ها", to: "/collections", secondary: true },
+              ]).map((link) => (
+                <Link
+                  key={`${link.to}-${link.label}`}
+                  to={link.to}
+                  className={link.secondary ? styles.secondaryLink : undefined}
+                >
+                  {link.label}
+                </Link>
+              ))}
             </div>
           </aside>
 
