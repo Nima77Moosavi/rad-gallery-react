@@ -1,23 +1,35 @@
 // EnamadSeal.jsx
-import React from "react";
+import React, { useEffect, useRef } from "react";
+
+// کد نماد اعتماد الکترونیکی (بدون هیچ تغییری نسبت به کد ارائه‌شده)
+const ENAMAD_HTML = `<a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=640350&Code=Hl7X30QGUFqhkboBVxpfbzGI5cFqvxy2'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=640350&Code=Hl7X30QGUFqhkboBVxpfbzGI5cFqvxy2' alt='' style='cursor:pointer' code='Hl7X30QGUFqhkboBVxpfbzGI5cFqvxy2'></a>`;
+
+const LOCAL_LOGO = "/images/enamad-logo.png";
 
 export default function EnamadSeal() {
+  const wrapperRef = useRef(null);
+
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    const img = wrapper?.querySelector("img");
+    if (!img) return;
+
+    // اگر تصویر سایت اینماد در دسترس نبود (مثلاً روی localhost)، نسخه محلی نمایش داده می‌شود
+    const applyLocalFallback = () => {
+      if (!img.getAttribute("src")?.includes(LOCAL_LOGO)) {
+        img.src = LOCAL_LOGO;
+      }
+    };
+
+    img.addEventListener("error", applyLocalFallback);
+    if (img.complete && img.naturalWidth === 0) {
+      applyLocalFallback();
+    }
+
+    return () => img.removeEventListener("error", applyLocalFallback);
+  }, []);
+
   return (
-    <a
-      id="217543" // ← your numeric ID
-      code="i2vTFeNyO3PE4BZgvzxv" // ← your unique Code
-      referrerPolicy="origin"
-      target="_blank"
-      rel="noopener noreferrer"
-      href="https://trustseal.enamad.ir/?id=217543&Code=i2vTFeNyO3PE4BZgvzxv"
-      style={{ display: "inline-block", width: 100, height: 100 }}
-    >
-      <img
-        referrerPolicy="origin"
-        src="https://trustseal.enamad.ir/logo.aspx?id=217543&Code=i2vTFeNyO3PE4BZgvzxv"
-        alt="نماد اعتماد الکترونیکی"
-        style={{ width: "100%", height: "100%", objectFit: "contain" }}
-      />
-    </a>
+    <div ref={wrapperRef} dangerouslySetInnerHTML={{ __html: ENAMAD_HTML }} />
   );
 }

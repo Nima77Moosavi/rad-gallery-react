@@ -89,17 +89,18 @@ p {
   text-align: center;
 }
 
-/* make sure the container holds the 100×100 badge */
-.enamad-seal {
+/* اندازه و تصویر جایگزین نماد اعتماد برای زمانی که تصویر سایت اینماد در دسترس نباشد */
+.enamadWrapper a {
   display: inline-block;
-  width: 100px;
-  height: 100px;
+  width: 125px;
+  height: 136px;
+  background: url("/images/enamad-logo.png") center / contain no-repeat;
 }
 
-.enamad-img {
+.enamadWrapper img {
+  display: block;
   width: 100%;
   height: 100%;
-  cursor: pointer;
   object-fit: contain;
 }
 
