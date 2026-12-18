@@ -13,6 +13,8 @@ const ShoppingCart = () => {
   const [cartData, setCartData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [actionError, setActionError] = useState("");
+  const [removingId, setRemovingId] = useState(null);
   const navigate = useNavigate();
 
   const SHIPPING_COST = 80000; // هزینه ارسال 80,000 تومان
@@ -60,14 +62,31 @@ const ShoppingCart = () => {
   };
 
   const removeItem = async (itemId) => {
-    if (!cartData) return;
+    if (!cartData || removingId) return;
+
+    const previousCart = cartData;
+    const updatedItems = cartData.items.filter((item) => item.id !== itemId);
+    const payloadItems = updatedItems
+      .filter((item) => item.product_variant?.id)
+      .map((item) => ({
+        product_variant_id: item.product_variant.id,
+        quantity: item.quantity,
+      }));
+
+    setActionError("");
+    setRemovingId(itemId);
+    setCartData({ ...cartData, items: updatedItems });
 
     try {
-      await axiosInstance.delete(`${API_URL}api/store/cart/items/${itemId}`);
-      const updatedItems = cartData.items.filter((item) => item.id !== itemId);
-      setCartData({ ...cartData, items: updatedItems });
+      await axiosInstance.patch(`${API_URL}api/store/cart`, {
+        items: payloadItems,
+      });
     } catch (err) {
       console.error("Failed to remove item", err);
+      setCartData(previousCart);
+      setActionError("حذف محصول انجام نشد. لطفاً دوباره تلاش کنید.");
+    } finally {
+      setRemovingId(null);
     }
   };
 
@@ -102,6 +121,11 @@ const ShoppingCart = () => {
         <div className={styles.cartContent}>
           {loading && <p>در حال بارگذاری...</p>}
           {error && <p className={styles.error}>{error}</p>}
+          {actionError && (
+            <p className={styles.error} role="alert">
+              {actionError}
+            </p>
+          )}
           {cartData && cartData.items && cartData.items.length > 0 ? (
             <div className={styles.cartLayout}>
               {/* بخش محصولات */}
@@ -137,10 +161,12 @@ const ShoppingCart = () => {
                           <div className={styles.quantityControl}>
                             <div className={styles.quantityBox}>
                               <button
+                                type="button"
                                 className={`${styles.quantityButton} ${styles.plusButton}`}
                                 onClick={() =>
                                   updateQuantity(item.id, item.quantity + 1)
                                 }
+                                aria-label="افزایش تعداد"
                               >
                                 <FiPlus />
                               </button>
@@ -149,24 +175,34 @@ const ShoppingCart = () => {
                                 {item.quantity}
                               </span>
 
-                              {item.quantity > 1 ? (
-                                <button
-                                  className={`${styles.quantityButton} ${styles.minusButton}`}
-                                  onClick={() =>
-                                    updateQuantity(item.id, item.quantity - 1)
-                                  }
-                                >
-                                  <FiMinus />
-                                </button>
-                              ) : (
-                                <button
-                                  className={`${styles.quantityButton} ${styles.deleteButton}`}
-                                  onClick={() => removeItem(item.id)}
-                                >
-                                  <MdDeleteOutline />
-                                </button>
-                              )}
+                              <button
+                                type="button"
+                                className={`${styles.quantityButton} ${styles.minusButton}`}
+                                onClick={() =>
+                                  updateQuantity(item.id, item.quantity - 1)
+                                }
+                                disabled={item.quantity <= 1}
+                                aria-label="کاهش تعداد"
+                              >
+                                <FiMinus />
+                              </button>
                             </div>
+
+                            <button
+                              type="button"
+                              className={styles.deleteButton}
+                              onClick={() => removeItem(item.id)}
+                              disabled={removingId === item.id}
+                              aria-label={`حذف ${
+                                item.product_variant?.product?.title ||
+                                "محصول"
+                              } از سبد خرید`}
+                            >
+                              <MdDeleteOutline aria-hidden="true" />
+                              {removingId === item.id
+                                ? "در حال حذف..."
+                                : "حذف"}
+                            </button>
                           </div>
                         </div>
                       </div>
