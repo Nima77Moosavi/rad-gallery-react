@@ -8,26 +8,68 @@ const CheckoutPage = () => {
   const [selectedAddressId, setSelectedAddressId] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [profileComplete, setProfileComplete] = useState(false);
+  const [profileLoading, setProfileLoading] = useState(true);
 
   useEffect(() => {
-    const fetchAddresses = async () => {
-      try {
-        setLoading(true);
-        const { data } = await axiosInstance.get("/api/store/shipping-addresses/");
+    let isMounted = true;
+
+    const fetchCheckoutData = async () => {
+      setLoading(true);
+      setProfileLoading(true);
+
+      const [addressesResult, profileResult] = await Promise.allSettled([
+        axiosInstance.get("/api/store/shipping-addresses/"),
+        axiosInstance.get("/api/store/customer/me/"),
+      ]);
+
+      if (!isMounted) return;
+
+      if (addressesResult.status === "fulfilled") {
+        const data = addressesResult.value.data;
         setAddresses(Array.isArray(data) ? data : []);
-      } catch (err) {
-        console.error("Failed to load addresses:", err);
+      } else {
+        console.error("Failed to load addresses:", addressesResult.reason);
         setError("خطا در بارگذاری آدرس‌ها");
-      } finally {
-        setLoading(false);
       }
+
+      if (profileResult.status === "fulfilled") {
+        const profile = profileResult.value.data || {};
+        const requiredFields = [
+          profile.first_name,
+          profile.last_name,
+          profile.birth_date,
+          profile.gender,
+          profile.user_phone,
+        ];
+        setProfileComplete(
+          requiredFields.every((value) => String(value || "").trim() !== "")
+        );
+      } else {
+        console.error("Failed to load customer profile:", profileResult.reason);
+        setProfileComplete(false);
+        setError((prev) => prev || "خطا در بررسی اطلاعات کاربری");
+      }
+
+      setLoading(false);
+      setProfileLoading(false);
     };
-    fetchAddresses();
+
+    fetchCheckoutData();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+
+    if (!profileComplete) {
+      setError("برای ثبت سفارش ابتدا اطلاعات کاربری خود را کامل کنید");
+      return;
+    }
 
     if (!selectedAddressId) {
       setError("لطفاً یک آدرس انتخاب کنید");
@@ -60,6 +102,21 @@ const CheckoutPage = () => {
       <h2>تأیید نهایی سفارش</h2>
       {error && <p className={styles.error}>{error}</p>}
 
+      {!profileLoading && !profileComplete && (
+        <div className={styles.profileWarning} role="alert">
+          <p>
+            برای ثبت سفارش، تکمیل اطلاعات کاربری (نام، نام خانوادگی، تاریخ تولد
+            و جنسیت) الزامی است.
+          </p>
+          <Link
+            to="/user-panel/account-info"
+            className={styles.profileLink}
+          >
+            تکمیل اطلاعات کاربری
+          </Link>
+        </div>
+      )}
+
       <div className={styles.addressHeader}>
         <h3>انتخاب آدرس ارسال</h3>
         <Link to="/user-panel/addresses" className={styles.addAddressButton}>
@@ -71,7 +128,7 @@ const CheckoutPage = () => {
         {addresses.length === 0 ? (
           <div className={styles.noAddress}>
             <p>هیچ آدرسی ثبت نشده است</p>
-            <Link to="/addresses" className={styles.primaryButton}>
+            <Link to="/user-panel/addresses" className={styles.primaryButton}>
               ثبت آدرس جدید
             </Link>
           </div>
@@ -106,7 +163,12 @@ const CheckoutPage = () => {
         {addresses.length > 0 && (
           <button
             type="submit"
-            disabled={loading || !selectedAddressId}
+            disabled={
+              loading ||
+              profileLoading ||
+              !profileComplete ||
+              !selectedAddressId
+            }
             className={styles.submitButton}
           >
             {loading ? "در حال انتقال به درگاه…" : "پرداخت و ثبت سفارش"}

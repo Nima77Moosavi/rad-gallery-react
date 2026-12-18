@@ -52,6 +52,45 @@
   text-align: center;
 }
 
+.profileWarning {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  padding: 16px 18px;
+  border: 1px solid rgba(185, 137, 114, 0.5);
+  border-radius: 10px;
+  background-color: #fdf6ef;
+  text-align: center;
+}
+
+.profileWarning p {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.profileLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 20px;
+  border-radius: 8px;
+  background-color: var(--primary-color, #b98972);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.profileLink:hover {
+  background-color: #9f7159;
+  transform: translateY(-2px);
+}
+
 /* بخش آدرس‌ها */
 .addressHeader {
   display: flex;

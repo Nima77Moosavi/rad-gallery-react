@@ -7,13 +7,6 @@ const SidebarUserPanel = () => {
   return (
     <nav className={styles.sidebarNav}>
       <NavLink
-        to="/user-panel"
-        end
-        className={({ isActive }) => (isActive ? styles.active : "")}
-      >
-        داشبورد
-      </NavLink>
-      <NavLink
         to="/user-panel/account-info"
         className={({ isActive }) => (isActive ? styles.active : "")}
       >

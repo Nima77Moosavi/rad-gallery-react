@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
 // Import your layout, ProtectedRoute, and pages
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
@@ -69,6 +69,7 @@ const App = () => {
           }
         >
           {/* Default /user-panel shows AccountInfo */}
+          <Route index element={<Navigate to="account-info" replace />} />
           <Route path="account-info" element={<AccountInfo />} />
           <Route path="cart" element={<ShoppingCart />} />
           <Route path="checkout" element={<CheckoutPage />} />

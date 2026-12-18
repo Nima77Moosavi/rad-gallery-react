@@ -5,6 +5,11 @@ import logo from "../../assets/zlogo.png";
 import { API_URL } from "../../config";
 import axios from "axios";
 import FooterMenu from "../../components/FooterMenu/FooterMenu";
+import {
+  isValidIranianMobile,
+  normalizeDigits,
+  normalizePhoneInput,
+} from "../../utils/phone";
 
 const Login = () => {
   const [phoneNumber, setPhoneNumber] = useState("");
@@ -30,28 +35,32 @@ const Login = () => {
   }, [isCodeSent, timer]);
 
   const handlePhoneChange = (e) => {
-    setPhoneNumber(e.target.value);
+    setPhoneNumber(normalizePhoneInput(e.target.value));
     setError("");
   };
 
   const handleCodeChange = (e) => {
-    setVerificationCode(e.target.value);
+    setVerificationCode(
+      normalizeDigits(e.target.value).replace(/\D/g, "").slice(0, 6)
+    );
     setError("");
   };
 
   const handleLoginClick = async () => {
-    if (!phoneNumber) {
+    const normalizedPhone = normalizePhoneInput(phoneNumber);
+    if (!normalizedPhone) {
       setError("لطفا شماره موبایل را وارد کنید");
       return;
     }
-    if (phoneNumber.length !== 11 || !phoneNumber.startsWith("09")) {
-      setError("شماره موبایل باید 11 رقمی و با 09 شروع شود");
+    if (!isValidIranianMobile(normalizedPhone)) {
+      setError("شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود");
       return;
     }
+    setPhoneNumber(normalizedPhone);
     setIsLoading(true);
     try {
       const response = await axios.post(`${API_URL}api/users/send-otp/`, {
-        phone_number: phoneNumber,
+        phone_number: normalizedPhone,
       });
       console.log(response);
 
@@ -59,7 +68,7 @@ const Login = () => {
       setIsCodeSent(true);
       setTimer(90);
       setError("");
-    } catch (err) {
+    } catch {
       setError("خطا در ارسال کد تأیید");
     } finally {
       setIsLoading(false);
@@ -78,8 +87,8 @@ const Login = () => {
     setIsLoading(true);
     try {
       const response = await axios.post(`${API_URL}api/users/verify-otp/`, {
-        phone_number: phoneNumber,
-        code: verificationCode,
+        phone_number: normalizePhoneInput(phoneNumber),
+        code: normalizeDigits(verificationCode),
       });
       console.log(response.data);
       localStorage.setItem("accessToken", response.data.access);
@@ -88,7 +97,7 @@ const Login = () => {
       await new Promise((resolve) => setTimeout(resolve, 1500));
       setIsVerified(true);
       setError("");
-    } catch (err) {
+    } catch {
       setError("کد تأیید نادرست است");
     } finally {
       setIsLoading(false);
@@ -125,7 +134,7 @@ const Login = () => {
             </button>
             <button
               className={styles.buttonSecondary}
-              onClick={() => navigate("/user-panel")}
+              onClick={() => navigate("/user-panel/account-info")}
             >
               نمایش پنل کاربری
             </button>
