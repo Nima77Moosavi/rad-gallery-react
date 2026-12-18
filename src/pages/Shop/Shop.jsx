@@ -4,14 +4,35 @@ import { FiChevronDown, FiChevronRight, FiFilter } from "react-icons/fi";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import ProductCard from "../../components/ProductCard/ProductCard";
+import ProductCardSkeleton from "../../components/ProductCard/ProductCard.Skeleton";
 import styles from "./Shop.module.css";
 import { API_URL } from "../../config";
 
+const buildNestedCollections = (flatCollections) => {
+  if (!flatCollections || flatCollections.length === 0) return [];
+
+  const map = {};
+  const roots = [];
+
+  flatCollections.forEach((collection) => {
+    map[collection.id] = { ...collection, children: [] };
+  });
+
+  flatCollections.forEach((collection) => {
+    if (collection.parent && map[collection.parent]) {
+      map[collection.parent].children.push(map[collection.id]);
+    } else {
+      roots.push(map[collection.id]);
+    }
+  });
+
+  return roots;
+};
+
 const Shop = () => {
   const [products, setProducts] = useState([]);
-  const [collections, setCollections] = useState([]);
   const [nestedCollections, setNestedCollections] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
@@ -19,28 +40,7 @@ const Shop = () => {
   const [expandedCollections, setExpandedCollections] = useState({});
 
   const [searchParams, setSearchParams] = useSearchParams();
-
-  // تابع برای ساختاردهی سلسله‌مراتبی دسته‌بندی‌ها
-  const buildNestedCollections = (flatCollections) => {
-    if (!flatCollections || flatCollections.length === 0) return [];
-    
-    const map = {};
-    const roots = [];
-    
-    flatCollections.forEach(collection => {
-      map[collection.id] = { ...collection, children: [] };
-    });
-    
-    flatCollections.forEach(collection => {
-      if (collection.parent && map[collection.parent]) {
-        map[collection.parent].children.push(map[collection.id]);
-      } else {
-        roots.push(map[collection.id]);
-      }
-    });
-    
-    return roots;
-  };
+  const activeOrder = searchParams.get("order_by") || "price";
 
   useEffect(() => {
     if (!searchParams.get("order_by")) {
@@ -56,6 +56,10 @@ const Shop = () => {
   };
 
   useEffect(() => {
+    if (!searchParams.get("order_by")) return undefined;
+
+    let isMounted = true;
+
     const fetchProducts = async () => {
       setLoading(true);
 
@@ -67,34 +71,46 @@ const Shop = () => {
 
         if (!response.ok) {
           if (response.status === 404) {
-            setHasMore(false);
-            setLoading(false);
+            if (isMounted) {
+              setHasMore(false);
+              setLoading(false);
+            }
             return;
           }
           throw new Error("مشکل در دریافت محصولات");
         }
 
         const data = await response.json();
+        if (!isMounted) return;
+
         setError(null);
+        const results = Array.isArray(data) ? data : data.results || [];
 
         if (page === 1) {
-          setProducts(data.results);
+          setProducts(results);
         } else {
-          setProducts((prevProducts) => [...prevProducts, ...data.results]);
+          setProducts((prevProducts) => [...prevProducts, ...results]);
         }
 
-        setHasMore(data.results.length > 0);
+        setHasMore(results.length > 0);
       } catch (err) {
-        setError(err.message);
+        if (isMounted) setError(err.message);
       } finally {
-        setLoading(false);
+        if (isMounted) setLoading(false);
       }
     };
 
     fetchProducts();
+
+    return () => {
+      isMounted = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams, page]);
 
   useEffect(() => {
+    let isMounted = true;
+
     const fetchCollections = async () => {
       try {
         const response = await fetch(
@@ -102,15 +118,19 @@ const Shop = () => {
         );
         if (!response.ok) throw new Error("مشکل در دریافت مجموعه‌ها");
         const data = await response.json();
-        setCollections(data);
+        if (!isMounted) return;
         setNestedCollections(buildNestedCollections(data));
       } catch (err) {
         console.error("Error fetching collections:", err);
-        setError(err.message);
+        if (isMounted) setError(err.message);
       }
     };
-    
+
     fetchCollections();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const filterByCollection = (collectionTitle) => {
@@ -131,13 +151,22 @@ const Shop = () => {
 
   const CollectionItem = ({ collection, level = 0 }) => {
     const hasChildren = collection.children && collection.children.length > 0;
-    const isExpanded = expandedCollections[collection.id];
-    
+    const isExpanded = Boolean(expandedCollections[collection.id]);
+    const isSelected =
+      !hasChildren && searchParams.get("collection") === collection.title;
+
     return (
       <div key={collection.id} className={styles.collectionWrapper}>
-        <div 
-          className={`${styles.collectionItem} ${level > 0 ? styles.subCollection : ''}`}
-          style={{ paddingLeft: `${level * 20}px` }}
+        <button
+          type="button"
+          className={`${styles.collectionItem} ${
+            level > 0 ? styles.subCollection : ""
+          } ${isSelected ? styles.activeCollection : ""}`}
+          style={
+            level > 0
+              ? { paddingRight: `${level * 20}px` }
+              : undefined
+          }
           onClick={() => {
             if (hasChildren) {
               toggleCollection(collection.id);
@@ -145,28 +174,38 @@ const Shop = () => {
               filterByCollection(collection.title);
             }
           }}
+          aria-expanded={hasChildren ? isExpanded : undefined}
+          aria-pressed={hasChildren ? undefined : isSelected}
         >
           {hasChildren ? (
-            <span className={styles.collectionToggle}>
+            <span className={styles.collectionToggle} aria-hidden="true">
               {isExpanded ? <FiChevronDown /> : <FiChevronRight />}
             </span>
           ) : (
             <span className={styles.collectionTogglePlaceholder} />
           )}
-          
-          <span className={`${styles.collectionName} ${isExpanded ? styles.activeCollection : ''}`}>
+
+          <span
+            className={`${styles.collectionName} ${
+              isExpanded ? styles.activeCollection : ""
+            }`}
+          >
             {collection.title}
-            {level === 0 && <span className={styles.collectionCount}>({collection.children?.length || 0})</span>}
+            {level === 0 && (
+              <span className={styles.collectionCount}>
+                ({collection.children?.length || 0})
+              </span>
+            )}
           </span>
-        </div>
-        
+        </button>
+
         {hasChildren && isExpanded && (
           <div className={styles.subCollections}>
-            {collection.children.map(child => (
-              <CollectionItem 
-                key={child.id} 
-                collection={child} 
-                level={level + 1} 
+            {collection.children.map((child) => (
+              <CollectionItem
+                key={child.id}
+                collection={child}
+                level={level + 1}
               />
             ))}
           </div>
@@ -211,23 +250,26 @@ const Shop = () => {
   return (
     <div>
       <Header />
-      <div className={styles.content}>
-        <h2 className={styles.title}>فروشگاه</h2>
-        
+      <main className={styles.content}>
+        <h1 className={styles.title}>فروشگاه</h1>
+
         {/* Mobile filters */}
         <div className={styles.filterDropdownMobile}>
           <button
+            type="button"
             className={styles.filterToggleButton}
             onClick={() => setShowFilters(!showFilters)}
+            aria-expanded={showFilters}
+            aria-controls="mobile-shop-filters"
           >
-            <FiFilter />
+            <FiFilter aria-hidden="true" />
             {showFilters ? "بستن فیلتر" : "فیلترها"}
           </button>
           {showFilters && (
-            <div className={styles.dropdownFilters}>
+            <div id="mobile-shop-filters" className={styles.dropdownFilters}>
               <div className={styles.filterSection}>
                 <h2 className={styles.sectionTitle}>
-                  <FiChevronDown />
+                  <FiChevronDown aria-hidden="true" />
                   دسته‌بندی‌ها
                 </h2>
                 <div className={styles.collectionsList}>
@@ -243,19 +285,27 @@ const Shop = () => {
               
               <div className={styles.filterSection}>
                 <h2 className={styles.sectionTitle}>
-                  <FiChevronDown />
+                  <FiChevronDown aria-hidden="true" />
                   مرتب‌سازی
                 </h2>
                 <div className={styles.sortOptions}>
-                  <button 
-                    onClick={sortCheapest} 
-                    className={`${styles.sortButton} ${searchParams.get("order_by") === "price" ? styles.activeSort : ''}`}
+                  <button
+                    type="button"
+                    onClick={sortCheapest}
+                    aria-pressed={activeOrder === "price"}
+                    className={`${styles.sortButton} ${
+                      activeOrder === "price" ? styles.activeSort : ""
+                    }`}
                   >
                     ارزان‌ترین
                   </button>
-                  <button 
-                    onClick={sortExpensive} 
-                    className={`${styles.sortButton} ${searchParams.get("order_by") === "-price" ? styles.activeSort : ''}`}
+                  <button
+                    type="button"
+                    onClick={sortExpensive}
+                    aria-pressed={activeOrder === "-price"}
+                    className={`${styles.sortButton} ${
+                      activeOrder === "-price" ? styles.activeSort : ""
+                    }`}
                   >
                     گران‌ترین
                   </button>
@@ -265,22 +315,41 @@ const Shop = () => {
           )}
         </div>
         
+        <h2 className={styles.srOnly}>محصولات فروشگاه راد گالری</h2>
+
         <div className={styles.container}>
           <div className={styles.productContainer}>
-            {products.map((product, index) => {
-              if (products.length === index + 1) {
-                return (
-                  <div ref={lastProductElementRef} key={product.id}>
-                    <ProductCard product={product} />
-                  </div>
-                );
-              } else {
-                return <ProductCard product={product} key={product.id} />;
-              }
-            })}
-            {loading && <div className={styles.loading}>در حال بارگذاری...</div>}
-            {error && <div className={styles.error}>خطا: {error}</div>}
-            {!loading && products.length === 0 && (
+            {loading && products.length === 0
+              ? Array.from({ length: 10 }).map((_, index) => (
+                  <ProductCardSkeleton key={`shop-skeleton-${index}`} />
+                ))
+              : products.map((product, index) => {
+                  if (products.length === index + 1) {
+                    return (
+                      <div ref={lastProductElementRef} key={product.id}>
+                        <ProductCard product={product} priority={index < 2} />
+                      </div>
+                    );
+                  }
+                  return (
+                    <ProductCard
+                      product={product}
+                      key={product.id}
+                      priority={index < 2}
+                    />
+                  );
+                })}
+            {loading && products.length > 0 && (
+              <div className={styles.loading} role="status">
+                در حال بارگذاری...
+              </div>
+            )}
+            {error && (
+              <div className={styles.error} role="alert">
+                خطا: {error}
+              </div>
+            )}
+            {!loading && !error && products.length === 0 && (
               <div className={styles.empty}>هیچ محصولی یافت نشد.</div>
             )}
             {!loading && !hasMore && products.length > 0 && (
@@ -295,7 +364,7 @@ const Shop = () => {
             <div className={styles.sidebarInner}>
               <div className={styles.filterSection}>
                 <h2 className={styles.sectionTitle}>
-                  <FiChevronDown />
+                  <FiChevronDown aria-hidden="true" />
                   دسته‌بندی‌ها
                 </h2>
                 <div className={styles.collectionsList}>
@@ -311,19 +380,27 @@ const Shop = () => {
               
               <div className={styles.filterSection}>
                 <h2 className={styles.sectionTitle}>
-                  <FiChevronDown />
+                  <FiChevronDown aria-hidden="true" />
                   مرتب‌سازی
                 </h2>
                 <div className={styles.sortOptions}>
-                  <button 
-                    onClick={sortCheapest} 
-                    className={`${styles.sortButton} ${searchParams.get("order_by") === "price" ? styles.activeSort : ''}`}
+                  <button
+                    type="button"
+                    onClick={sortCheapest}
+                    aria-pressed={activeOrder === "price"}
+                    className={`${styles.sortButton} ${
+                      activeOrder === "price" ? styles.activeSort : ""
+                    }`}
                   >
                     ارزان‌ترین
                   </button>
-                  <button 
-                    onClick={sortExpensive} 
-                    className={`${styles.sortButton} ${searchParams.get("order_by") === "-price" ? styles.activeSort : ''}`}
+                  <button
+                    type="button"
+                    onClick={sortExpensive}
+                    aria-pressed={activeOrder === "-price"}
+                    className={`${styles.sortButton} ${
+                      activeOrder === "-price" ? styles.activeSort : ""
+                    }`}
                   >
                     گران‌ترین
                   </button>
@@ -332,7 +409,7 @@ const Shop = () => {
             </div>
           </div>
         </div>
-      </div>
+      </main>
       <Footer />
     </div>
   );

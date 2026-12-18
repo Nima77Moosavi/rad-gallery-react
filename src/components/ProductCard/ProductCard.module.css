@@ -239,6 +239,12 @@
   border-radius: 6px;
 }
 
+.skeletonMeta {
+  width: 40%;
+  height: 16px;
+  border-radius: 6px;
+}
+
 .skeletonLine {
   width: 55%;
   height: 14px;

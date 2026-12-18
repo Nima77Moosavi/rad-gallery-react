@@ -70,7 +70,7 @@ const stripHtml = (value) =>
     .replace(/\s+/g, " ")
     .trim();
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, priority = false }) => {
   const [imageFailed, setImageFailed] = useState(false);
 
   const images = Array.isArray(product?.images) ? product.images : [];
@@ -156,7 +156,8 @@ const ProductCard = ({ product }) => {
             className={styles.img}
             width="400"
             height="450"
-            loading="lazy"
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
             decoding="async"
             itemProp="image"
             onError={() => setImageFailed(true)}
