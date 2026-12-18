@@ -1,9 +1,17 @@
-// Example inside SidebarUserPanel.jsx
 import React from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { FiLogOut } from "react-icons/fi";
+import { logoutUser } from "../../utils/auth";
 import styles from "./SidebarUserPanel.module.css";
 
 const SidebarUserPanel = () => {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logoutUser();
+    navigate("/", { replace: true });
+  };
+
   return (
     <nav className={styles.sidebarNav}>
       <NavLink
@@ -42,6 +50,15 @@ const SidebarUserPanel = () => {
       >
         آدرس‌ها
       </NavLink>
+
+      <button
+        type="button"
+        className={styles.logoutButton}
+        onClick={handleLogout}
+      >
+        <FiLogOut aria-hidden="true" />
+        خروج از حساب
+      </button>
     </nav>
   );
 };

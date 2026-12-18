@@ -137,6 +137,25 @@
   color: inherit;
 }
 
+.logoutMenuItem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #c94747;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.logoutMenuItem svg {
+  font-size: 20px;
+}
+
 /* Slide-in animation */
 @keyframes slideIn {
   from {

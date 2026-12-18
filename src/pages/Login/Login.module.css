@@ -15,15 +15,15 @@
 /* جعبه اصلی */
 /* استفاده از justify-content: space-between برای توزیع اجزا در بالا و پایین باکس */
 .box {
-  background-color: rgba(255, 255, 255, 0.772);
-  padding: 40px;
-  margin-bottom: 100px; /* Reserve space at bottom for FooterMenu */
-  border-radius: 12px;
-  box-shadow: 0 5px 15px var(--green-color);
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 44px;
+  margin-bottom: 70px; /* Reserve space at bottom for FooterMenu */
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(73, 156, 127, 0.18);
   text-align: center;
   width: 100%;
-  max-width: 400px;
-  min-height: 480px;
+  max-width: 460px;
+  min-height: 520px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -33,15 +33,17 @@
 
 /* لوگو */
 .logoImage {
-  width: 220px;
+  width: 240px;
   height: auto;
 }
 
 /* پیام خوش‌آمدگویی */
 .welcome {
-  font-size: 24px;
-  margin-top: 25px;
-  margin-bottom: 25px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.8;
+  margin-top: 22px;
+  margin-bottom: 22px;
   color: #37474e;
 }
 
@@ -54,25 +56,30 @@
 
 /* پیام راهنما */
 .instruction {
-  font-size: 22px;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.8;
   color: #414b50;
-  margin-bottom: 25px;
+  margin-bottom: 22px;
+}
+
+.form {
+  width: 100%;
 }
 
 /* فیلد ورودی */
 .input {
   width: 100%;
-  padding: 12px;
+  padding: 14px 16px;
   margin-bottom: 20px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 16px;
-
-  font-weight: 600;
+  border: 1px solid #d8cec6;
+  border-radius: 10px;
+  background-color: #fdfbf9;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.6;
   text-align: center;
   direction: ltr;
-
-
 }
 
 .input:focus {
@@ -83,19 +90,17 @@
 /* دکمه‌های اصلی */
 .button {
   width: 100%;
-  padding: 12px;
+  padding: 14px 18px;
   background-color: var(--green-color);
   color: white;
   border: none;
-  border-radius: 8px;
-  font-size: 16px;
-
-  font-weight: 600;
-  transition: background 0.3s ease;
-
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  transition: background 0.3s ease, transform 0.2s ease;
   cursor: pointer;
-  margin-bottom: 15px;
-
+  margin-bottom: 16px;
 }
 
 .button:hover {
@@ -109,13 +114,22 @@
 
 /* دکمه ثانویه */
 .buttonSecondary {
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 18px;
   background-color: #c0c0c0;
   color: white;
-  font-size: 16px;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
   cursor: pointer;
   margin-top: 10px;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-2px);
 }
 
 .buttonSecondary:hover {
@@ -124,28 +138,39 @@
 
 /* پیام خطا */
 .error {
-  color: #023047;
-  background-color: #ffd700;
-  padding: 10px;
-  border-radius: 6px;
-  margin-bottom: 25px;
-  text-align: right;
+  color: #8a1f1f;
+  background-color: #fdecea;
+  border: 1px solid #f5c6cb;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 22px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.8;
 }
 
 /* تایمر */
 .timer {
-  font-size: 17px;
+  font-size: 18px;
+  font-weight: 600;
   color: var(--text-color);
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 /* گزینه ویرایش شماره موبایل */
 .editPhone {
-  font-size: 14px;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
   color: var(--text-color);
   cursor: pointer;
   margin-bottom: 15px;
-  margin-top: 5px;
+  margin-top: 6px;
 }
 
 .editPhone:hover {
@@ -155,9 +180,11 @@
 /* قوانین (جمله پذیرش شرایط) */
 .terms {
   font-size: 16px;
+  line-height: 1.9;
   color: var(--text-color);
   margin-top: auto;
-  padding-bottom: 0px; /* اضافه کردن فاصله اضافی در انتهای باکس */
+  padding-top: 16px;
+  padding-bottom: 0px;
 }
 
 /* لینک‌ها */
@@ -186,58 +213,105 @@
 /* مدیا کوئری‌ها برای نمایشگرهای مختلف */
 @media (max-width: 768px) {
   .box {
-    padding: 30px;
-    max-width: 350px;
+    padding: 32px;
+    max-width: 420px;
+    min-height: 480px;
+  }
+
+  .logoImage {
+    width: 210px;
   }
 
   .welcome {
-    font-size: 16px;
+    font-size: 24px;
   }
 
   .instruction {
-    font-size: 15px;
+    font-size: 21px;
   }
 
   .input {
-    font-size: 14px;
-    padding: 10px;
+    font-size: 18px;
+    padding: 12px 14px;
   }
 
-  .button,
+  .button {
+    font-size: 18px;
+    padding: 12px 16px;
+  }
+
   .buttonSecondary {
-    font-size: 14px;
-    padding: 10px;
+    font-size: 17px;
+    min-height: 46px;
+  }
+
+  .timer {
+    font-size: 17px;
+  }
+
+  .editPhone {
+    font-size: 16px;
   }
 }
 
 @media (max-width: 480px) {
+  .container {
+    padding: 14px;
+  }
+
   .box {
-    padding: 20px;
-    padding-top: 45px;
-    max-width: 300px;
+    padding: 24px;
+    padding-top: 32px;
+    max-width: 350px;
+    min-height: 440px;
+    margin-bottom: 50px;
   }
 
   .logoImage {
-    width: 200px;
+    width: 190px;
   }
 
   .welcome {
     font-size: 22px;
+    margin-top: 16px;
+    margin-bottom: 16px;
   }
 
   .instruction {
     font-size: 20px;
+    margin-bottom: 18px;
   }
 
   .input {
-    font-size: 12px;
-    padding: 8px;
+    font-size: 18px;
+    padding: 12px;
+    margin-bottom: 16px;
   }
 
-  .button,
-  .buttonSecondary,
+  .button {
+    font-size: 18px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .buttonSecondary {
+    font-size: 16px;
+  }
+
+  .error {
+    font-size: 16px;
+    padding: 10px 12px;
+  }
+
+  .timer {
+    font-size: 16px;
+  }
+
   .editPhone {
-    font-size: 12px;
-    padding: 8px;
+    font-size: 15px;
+  }
+
+  .terms {
+    font-size: 15px;
   }
 }

@@ -1,8 +1,9 @@
-import React, { useState, useRef, useEffect, useContext } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import axiosInstance from "../../utils/axiosInstance";
 import { API_URL } from "../../config";
 import styles from "./HeaderDesktop.module.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { AUTH_CHANGE_EVENT, isLoggedIn } from "../../utils/auth";
 
 // React icons import
 import { IoMenu, IoSearch } from "react-icons/io5";
@@ -11,13 +12,14 @@ import { FiHome, FiHelpCircle } from "react-icons/fi";
 import { BsFileEarmarkPerson } from "react-icons/bs";
 import { TbDeviceIpadHorizontalStar } from "react-icons/tb";
 import { PiArticleBold } from "react-icons/pi";
-import { FavoritesContext } from "../../context/FavoritesContext";
 import { IoBagOutline } from "react-icons/io5";
 import { GoGift } from "react-icons/go";
 import image1 from "../../assets/zlogo.png";
 
 const HeaderDesktop = () => {
+  const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(() => isLoggedIn());
 
   // Search autocomplete state
   const [searchTerm, setSearchTerm] = useState("");
@@ -29,6 +31,16 @@ const HeaderDesktop = () => {
 
   const menuRef = useRef();
   const suggestionsRef = useRef();
+
+  useEffect(() => {
+    const syncAuthState = () => setLoggedIn(isLoggedIn());
+    window.addEventListener(AUTH_CHANGE_EVENT, syncAuthState);
+    window.addEventListener("storage", syncAuthState);
+    return () => {
+      window.removeEventListener(AUTH_CHANGE_EVENT, syncAuthState);
+      window.removeEventListener("storage", syncAuthState);
+    };
+  }, []);
 
   // بستن منوها هنگام کلیک بیرون
   useEffect(() => {
@@ -78,26 +90,13 @@ const HeaderDesktop = () => {
     setShowSuggestions(true);
   };
 
-  const handleSearchSubmit = (e) => {
-    e.preventDefault();
-    const q = searchTerm.trim();
-    if (q) {
-      navigate(`/shop?search=${encodeURIComponent(q)}`);
-      setShowSuggestions(false);
-      setSearchTerm("");
-    }
-  };
-
   return (
     <header className={styles.header}>
       <div className={styles.container}>
         {/* آیکن‌ها */}
         <div className={styles.icons}>
           <Link to="/user-panel/cart">
-            <span
-              onClick={() => toggleCartPopup(!isCartOpen)}
-              className={styles.cartIcon}
-            >
+            <span className={styles.cartIcon}>
               <FaCartShopping />
             </span>
           </Link>
@@ -106,11 +105,17 @@ const HeaderDesktop = () => {
           <img src={image1} alt="کیمیاترنج" className={styles.logo} />
         </div>
 
-        {/* دکمه ورود/ثبت نام */}
+        {/* دکمه ورود/ثبت نام یا پنل کاربری */}
         <div className={styles.loginButton}>
-          <Link to="/login">
-            <button>ورود | ثبت نام</button>
-          </Link>
+          {loggedIn ? (
+            <Link to="/user-panel/account-info">
+              <button>پنل کاربری</button>
+            </Link>
+          ) : (
+            <Link to="/login">
+              <button>ورود | ثبت نام</button>
+            </Link>
+          )}
         </div>
 
         {/* جعبه جستجو */}

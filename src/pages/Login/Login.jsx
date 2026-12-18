@@ -10,6 +10,7 @@ import {
   normalizeDigits,
   normalizePhoneInput,
 } from "../../utils/phone";
+import { notifyAuthChange } from "../../utils/auth";
 
 const Login = () => {
   const [phoneNumber, setPhoneNumber] = useState("");
@@ -93,6 +94,7 @@ const Login = () => {
       console.log(response.data);
       localStorage.setItem("accessToken", response.data.access);
       localStorage.setItem("refreshToken", response.data.refresh);
+      notifyAuthChange();
 
       await new Promise((resolve) => setTimeout(resolve, 1500));
       setIsVerified(true);
@@ -109,6 +111,16 @@ const Login = () => {
     setVerificationCode("");
     setError("");
     setTimer(90);
+  };
+
+  const handlePhoneSubmit = (event) => {
+    event.preventDefault();
+    if (!isLoading) handleLoginClick();
+  };
+
+  const handleCodeSubmit = (event) => {
+    event.preventDefault();
+    if (!isLoading) handleVerifyCode();
   };
 
   return (
@@ -150,36 +162,50 @@ const Login = () => {
             {error && <div className={styles.error}>{error}</div>}
 
             {!isCodeSent ? (
-              <>
+              <form
+                className={styles.form}
+                onSubmit={handlePhoneSubmit}
+                noValidate
+              >
                 <input
                   type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
                   placeholder="مثال: 09123456789"
                   value={phoneNumber}
                   onChange={handlePhoneChange}
                   className={styles.input}
                   maxLength="11"
+                  autoFocus
                 />
                 <button
+                  type="submit"
                   className={styles.button}
-                  onClick={handleLoginClick}
                   disabled={isLoading}
                 >
                   {isLoading ? "در حال ارسال..." : "دریافت کد تأیید"}
                 </button>
-              </>
+              </form>
             ) : (
-              <>
+              <form
+                className={styles.form}
+                onSubmit={handleCodeSubmit}
+                noValidate
+              >
                 <input
                   type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
                   placeholder="کد 6 رقمی"
                   value={verificationCode}
                   onChange={handleCodeChange}
                   className={styles.input}
                   maxLength="6"
+                  autoFocus
                 />
                 <button
+                  type="submit"
                   className={styles.button}
-                  onClick={handleVerifyCode}
                   disabled={isLoading}
                 >
                   {isLoading ? "در حال بررسی..." : "تایید و ورود"}
@@ -187,14 +213,23 @@ const Login = () => {
                 {timer > 0 ? (
                   <p className={styles.timer}>ارسال مجدد کد: {timer} ثانیه</p>
                 ) : (
-                  <button className={styles.button} onClick={handleLoginClick}>
+                  <button
+                    type="button"
+                    className={styles.button}
+                    onClick={handleLoginClick}
+                    disabled={isLoading}
+                  >
                     ارسال مجدد کد
                   </button>
                 )}
-                <p className={styles.editPhone} onClick={handleEditPhone}>
+                <button
+                  type="button"
+                  className={styles.editPhone}
+                  onClick={handleEditPhone}
+                >
                   ویرایش شماره موبایل
-                </p>
-              </>
+                </button>
+              </form>
             )}
           </>
         )}

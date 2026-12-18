@@ -1,13 +1,36 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { IoMenu, IoSearch, IoClose } from "react-icons/io5";
+import { FiLogOut } from "react-icons/fi";
 import styles from "./HeaderMobile.module.css";
-import Banner from "../Banner/Banner";
 import image1 from "../../assets/zlogo.png";
+import {
+  AUTH_CHANGE_EVENT,
+  isLoggedIn,
+  logoutUser,
+} from "../../utils/auth";
 
 const HeaderMobile = () => {
+  const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(() => isLoggedIn());
   const menuRef = useRef(null);
+
+  useEffect(() => {
+    const syncAuthState = () => setLoggedIn(isLoggedIn());
+    window.addEventListener(AUTH_CHANGE_EVENT, syncAuthState);
+    window.addEventListener("storage", syncAuthState);
+    return () => {
+      window.removeEventListener(AUTH_CHANGE_EVENT, syncAuthState);
+      window.removeEventListener("storage", syncAuthState);
+    };
+  }, []);
+
+  const handleLogout = () => {
+    logoutUser();
+    setIsMenuOpen(false);
+    navigate("/", { replace: true });
+  };
 
   // Close the menu if clicking outside
   useEffect(() => {
@@ -92,7 +115,32 @@ const HeaderMobile = () => {
                   کادو چی بخرم؟
                 </Link>
               </li>
-              {/* Add more items as needed */}
+              <li className={styles.menuItem}>
+                {loggedIn ? (
+                  <Link
+                    to="/user-panel/account-info"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    پنل کاربری
+                  </Link>
+                ) : (
+                  <Link to="/login" onClick={() => setIsMenuOpen(false)}>
+                    ورود | ثبت نام
+                  </Link>
+                )}
+              </li>
+              {loggedIn && (
+                <li className={styles.menuItem}>
+                  <button
+                    type="button"
+                    className={styles.logoutMenuItem}
+                    onClick={handleLogout}
+                  >
+                    <FiLogOut aria-hidden="true" />
+                    خروج از حساب
+                  </button>
+                </li>
+              )}
             </ul>
           </div>
         </div>
