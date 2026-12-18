@@ -1,0 +1,15 @@
+.addressesPage {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  direction: rtl;
+}
+
+@media (max-width: 768px) {
+  .addressesPage {
+    gap: 18px;
+  }
+}

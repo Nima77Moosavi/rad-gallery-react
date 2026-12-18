@@ -8,7 +8,7 @@ const UserAddresses = () => {
   const [refreshFlag, setRefreshFlag] = useState(0);
 
   // This callback gets called from AddressForm on successful submission.
-  const handleAddressAdded = (newAddress) => {
+  const handleAddressAdded = () => {
     // Increment the refresh flag to trigger a re-fetch in AddressList.
     setRefreshFlag((prev) => prev + 1);
   };
