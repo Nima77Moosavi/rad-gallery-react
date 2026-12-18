@@ -17,8 +17,6 @@ const ShoppingCart = () => {
   const [removingId, setRemovingId] = useState(null);
   const navigate = useNavigate();
 
-  const SHIPPING_COST = 80000; // هزینه ارسال 80,000 تومان
-
   useEffect(() => {
     const fetchCart = async () => {
       try {
@@ -99,9 +97,9 @@ const ShoppingCart = () => {
     );
   };
 
-  // تابع برای محاسبه جمع کل نهایی (با هزینه ارسال)
+  // مبلغ قابل پرداخت؛ هزینه ارسال هنگام تحویل دریافت می‌شود
   const calculateTotal = () => {
-    return calculateSubtotal() + SHIPPING_COST;
+    return calculateSubtotal();
   };
 
   // تابع برای محاسبه تعداد کل آیتم‌ها
@@ -227,8 +225,8 @@ const ShoppingCart = () => {
                   </div>
                   
                   <div className={styles.summaryRow}>
-                    <span>هزینه ارسال:</span>
-                    <span>{SHIPPING_COST.toLocaleString()} تومان</span>
+                    <span>هزینه‌ی ارسال:</span>
+                    <span>کرایه هنگام تحویل</span>
                   </div>
                   
                   <div className={`${styles.summaryRow} ${styles.totalRow}`}>
