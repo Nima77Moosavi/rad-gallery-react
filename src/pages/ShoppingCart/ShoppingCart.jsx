@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import axiosInstance from "../../utils/axiosInstance";
 import { API_URL } from "../../config";
-import Header from "../../components/Header/Header";
-import SidebarUserPanel from "../../components/SidebarUserPanel/SidebarUserPanel";
 import styles from "./ShoppingCart.module.css";
 import { MdDeleteOutline } from "react-icons/md";
-import { FiPlus } from "react-icons/fi";
-import { FiMinus } from "react-icons/fi";
+import {
+  FiArrowLeft,
+  FiMinus,
+  FiPlus,
+  FiShoppingCart,
+} from "react-icons/fi";
 
 const ShoppingCart = () => {
   const [cartData, setCartData] = useState(null);
@@ -117,25 +119,52 @@ const ShoppingCart = () => {
     <div className={styles.cartContainer}>
       <div className={styles.cartMain}>
         <div className={styles.cartContent}>
-          {loading && <p>در حال بارگذاری...</p>}
-          {error && <p className={styles.error}>{error}</p>}
+          <header className={styles.pageHeader}>
+            <div className={styles.pageTitleRow}>
+              <span className={styles.pageIcon} aria-hidden="true">
+                <FiShoppingCart />
+              </span>
+              <div>
+                <span className={styles.pageKicker}>پنل کاربری</span>
+                <h2 className={styles.pageTitle}>سبد خرید</h2>
+              </div>
+            </div>
+            {!loading && cartData?.items?.length > 0 && (
+              <span className={styles.countBadge}>
+                {calculateTotalItems().toLocaleString("fa-IR")} کالا
+              </span>
+            )}
+          </header>
+
+          {loading && (
+            <div className={styles.loadingState} aria-live="polite">
+              <span className={styles.loader} aria-hidden="true" />
+              <p>در حال بارگذاری سبد خرید...</p>
+            </div>
+          )}
+          {error && (
+            <p className={styles.error} role="alert">
+              {error}
+            </p>
+          )}
           {actionError && (
             <p className={styles.error} role="alert">
               {actionError}
             </p>
           )}
-          {cartData && cartData.items && cartData.items.length > 0 ? (
+          {loading || error ? null : cartData &&
+            cartData.items &&
+            cartData.items.length > 0 ? (
             <div className={styles.cartLayout}>
               {/* بخش محصولات */}
               <div className={styles.itemsSection}>
-                <h2 className={styles.cartTitle}>سبد خرید شما</h2>
                 <div className={styles.itemsList}>
                   {cartData.items.map((item) => {
                     const imageUrl =
                       item.product_variant?.product?.images &&
                       item.product_variant.product.images.length > 0
                         ? item.product_variant.product.images[0].image
-                        : "/placeholder.png";
+                        : "/images/logo.png";
 
                     return (
                       <div key={item.id} className={styles.cartItem}>
@@ -154,7 +183,10 @@ const ShoppingCart = () => {
                               "Product Name"}
                           </h3>
                           <p className={styles.itemPrice}>
-                            {item.product_variant?.price.toLocaleString()} تومان
+                            {item.product_variant?.price?.toLocaleString(
+                              "fa-IR"
+                            )}{" "}
+                            تومان
                           </p>
                           <div className={styles.quantityControl}>
                             <div className={styles.quantityBox}>
@@ -216,23 +248,27 @@ const ShoppingCart = () => {
                   
                   <div className={styles.summaryRow}>
                     <span>تعداد کالاها:</span>
-                    <span>{calculateTotalItems()} عدد</span>
+                    <span>
+                      {calculateTotalItems().toLocaleString("fa-IR")} عدد
+                    </span>
                   </div>
-                  
+
                   <div className={styles.summaryRow}>
                     <span>مبلغ کل:</span>
-                    <span>{calculateSubtotal().toLocaleString()} تومان</span>
+                    <span>
+                      {calculateSubtotal().toLocaleString("fa-IR")} تومان
+                    </span>
                   </div>
-                  
+
                   <div className={styles.summaryRow}>
                     <span>هزینه‌ی ارسال:</span>
                     <span>کرایه هنگام تحویل</span>
                   </div>
-                  
+
                   <div className={`${styles.summaryRow} ${styles.totalRow}`}>
                     <span>مبلغ قابل پرداخت:</span>
                     <span className={styles.finalPrice}>
-                      {calculateTotal().toLocaleString()} تومان
+                      {calculateTotal().toLocaleString("fa-IR")} تومان
                     </span>
                   </div>
 
@@ -247,7 +283,20 @@ const ShoppingCart = () => {
               </div>
             </div>
           ) : (
-            !loading && <p>سبد خرید شما خالی است.</p>
+            <div className={styles.emptyState}>
+              <span className={styles.emptyIcon} aria-hidden="true">
+                <FiShoppingCart />
+              </span>
+              <h3>سبد خرید شما خالی است</h3>
+              <p>
+                محصولات مورد نظر خود را از فروشگاه انتخاب کنید و به سبد خرید
+                اضافه کنید.
+              </p>
+              <Link to="/shop" className={styles.shopLink}>
+                <FiArrowLeft aria-hidden="true" />
+                مشاهده محصولات
+              </Link>
+            </div>
           )}
         </div>
       </div>

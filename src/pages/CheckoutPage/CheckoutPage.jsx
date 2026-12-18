@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { FiCreditCard } from "react-icons/fi";
 import axiosInstance from "../../utils/axiosInstance";
 import styles from "./CheckoutPage.module.css";
 
@@ -99,8 +100,26 @@ const CheckoutPage = () => {
 
   return (
     <div className={styles.checkoutPage}>
-      <h2>تأیید نهایی سفارش</h2>
-      {error && <p className={styles.error}>{error}</p>}
+      <header className={styles.pageHeader}>
+        <div className={styles.pageTitleRow}>
+          <span className={styles.pageIcon} aria-hidden="true">
+            <FiCreditCard />
+          </span>
+          <div>
+            <span className={styles.pageKicker}>پنل کاربری</span>
+            <h2>تأیید نهایی سفارش</h2>
+          </div>
+        </div>
+        <p className={styles.pageDescription}>
+          آدرس ارسال را انتخاب کنید و پرداخت سفارش را نهایی کنید.
+        </p>
+      </header>
+
+      {error && (
+        <p className={styles.error} role="alert">
+          {error}
+        </p>
+      )}
 
       {!profileLoading && !profileComplete && (
         <div className={styles.profileWarning} role="alert">
@@ -135,7 +154,14 @@ const CheckoutPage = () => {
         ) : (
           <ul className={styles.addressList}>
             {addresses.map((addr) => (
-              <li key={addr.id} className={styles.addressItem}>
+              <li
+                key={addr.id}
+                className={`${styles.addressItem} ${
+                  selectedAddressId === addr.id
+                    ? styles.addressItemSelected
+                    : ""
+                }`}
+              >
                 <label>
                   <input
                     type="radio"
@@ -146,7 +172,10 @@ const CheckoutPage = () => {
                   />
                   <div className={styles.addressDetails}>
                     <span className={styles.addressText}>
-                      {addr.state}، {addr.city}، {addr.address}
+                      {[addr.state, addr.city]
+                        .filter(Boolean)
+                        .join("، ") || "آدرس ارسال"}
+                      <small>{addr.address}</small>
                     </span>
                     {addr.postal_code && (
                       <span className={styles.postalCode}>

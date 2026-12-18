@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import styles from "./UserInfoForm.module.css";
 import { FaMale, FaFemale } from "react-icons/fa";
+import { FiUser } from "react-icons/fi";
 import axiosInstance from "../../utils/axiosInstance";
 import {
   getCurrentJalaliYear,
@@ -260,7 +261,20 @@ const UserInfoForm = () => {
   return (
     <div className={styles.formContainer}>
       <form className={styles.formWrapper} onSubmit={handleSubmit} noValidate>
-        <h2 className={styles.title}>ویرایش اطلاعات کاربر</h2>
+        <header className={styles.formHeader}>
+          <div className={styles.titleRow}>
+            <span className={styles.titleIcon} aria-hidden="true">
+              <FiUser />
+            </span>
+            <div>
+              <span className={styles.kicker}>پنل کاربری</span>
+              <h2 className={styles.title}>اطلاعات حساب</h2>
+            </div>
+          </div>
+          <p className={styles.headerDescription}>
+            اطلاعات کاربری خود را برای ثبت سفارش تکمیل و ویرایش کنید.
+          </p>
+        </header>
 
         {loadingProfile && (
           <p className={styles.infoMessage}>در حال بارگذاری اطلاعات کاربری...</p>
