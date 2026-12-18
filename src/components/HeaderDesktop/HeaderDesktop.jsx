@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { IoSearch } from "react-icons/io5";
 import { FaCartShopping } from "react-icons/fa6";
@@ -11,7 +11,6 @@ import {
 import axiosInstance from "../../utils/axiosInstance";
 import { API_URL } from "../../config";
 import { AUTH_CHANGE_EVENT, isLoggedIn } from "../../utils/auth";
-import { FavoritesContext } from "../../context/FavoritesContext";
 import {
   CATEGORY_ITEMS,
   HEADER_NAV_ITEMS,
@@ -33,7 +32,6 @@ const HeaderDesktop = () => {
   const { pathname } = useLocation();
   const suggestionsRef = useRef(null);
   const categoriesRef = useRef(null);
-  const { favorites = [] } = useContext(FavoritesContext) || {};
 
   const [searchTerm, setSearchTerm] = useState("");
   const [suggestions, setSuggestions] = useState([]);
@@ -192,17 +190,10 @@ const HeaderDesktop = () => {
             <Link
               to="/user-panel/wishlist"
               className={styles.actionLink}
-              aria-label={`علاقه‌مندی‌ها${
-                favorites.length ? ` (${favorites.length})` : ""
-              }`}
+              aria-label="علاقه‌مندی‌ها"
             >
               <span className={styles.actionIcon}>
                 <FiHeart aria-hidden="true" />
-                {favorites.length > 0 && (
-                  <b className={styles.badge}>
-                    {favorites.length.toLocaleString("fa-IR")}
-                  </b>
-                )}
               </span>
               <span className={styles.actionText}>علاقه‌مندی‌ها</span>
             </Link>

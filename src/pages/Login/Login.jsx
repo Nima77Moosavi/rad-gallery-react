@@ -12,6 +12,9 @@ import {
 } from "../../utils/phone";
 import { notifyAuthChange } from "../../utils/auth";
 
+const toPersianDigits = (value) =>
+  String(value || "").replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[digit]);
+
 const Login = () => {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [isCodeSent, setIsCodeSent] = useState(false);
@@ -161,9 +164,17 @@ const Login = () => {
         ) : (
           <>
             <p className={styles.instruction}>
-              {!isCodeSent
-                ? "لطفا شماره موبایل خود را وارد کنید"
-                : "کد تأیید ارسال شده را وارد کنید"}
+              {!isCodeSent ? (
+                "لطفا شماره موبایل خود را وارد کنید"
+              ) : (
+                <>
+                  کد تأیید به شماره{" "}
+                  <span className={styles.sentPhone} dir="ltr">
+                    {toPersianDigits(phoneNumber)}
+                  </span>{" "}
+                  ارسال شد
+                </>
+              )}
             </p>
 
             {error && <div className={styles.error}>{error}</div>}

@@ -69,6 +69,21 @@
   width: 100%;
 }
 
+.sentPhone {
+  display: inline-block;
+  margin: 0 4px;
+  padding: 2px 11px;
+  border: 1px solid rgba(47, 139, 112, 0.24);
+  border-radius: 999px;
+  background-color: var(--green-light, #e8f5f0);
+  color: var(--green-dark, #1f5d4b);
+  font-size: 0.9em;
+  font-weight: 800;
+  line-height: 1.8;
+  white-space: nowrap;
+  unicode-bidi: isolate;
+}
+
 /* فیلد ورودی */
 .input {
   width: 100%;
@@ -119,23 +134,29 @@
   width: 100%;
   min-height: 50px;
   padding: 13px 18px;
-  background-color: #c0c0c0;
-  color: white;
-  border: none;
+  background-color: var(--green-light, #e8f5f0);
+  color: var(--green-dark, #1f5d4b);
+  border: 1.5px solid rgba(47, 139, 112, 0.42);
   border-radius: 10px;
   font-family: inherit;
   font-size: 18px;
   font-weight: 700;
   cursor: pointer;
   margin-top: 10px;
+  transition: background-color 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.buttonSecondary:hover {
+  background-color: var(--green-color, #2f8b70);
+  border-color: var(--green-color, #2f8b70);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(31, 93, 75, 0.22);
 }
 
 .button:hover:not(:disabled) {
   transform: translateY(-2px);
-}
-
-.buttonSecondary:hover {
-  background-color: #40e0d0;
 }
 
 /* پیام خطا */
@@ -197,7 +218,7 @@
 
 .link:hover {
   text-decoration: underline;
-  color: #2980b9;
+  color: var(--green-dark, #1f5d4b);
 }
 
 /* انیمیشن */

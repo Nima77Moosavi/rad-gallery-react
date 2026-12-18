@@ -202,22 +202,6 @@
   color: var(--green-dark, #1f5d4b);
 }
 
-.badge {
-  position: absolute;
-  top: -7px;
-  left: -9px;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 4px;
-  border-radius: 999px;
-  background-color: var(--primary-dark, #8f604a);
-  color: #ffffff;
-  font-size: 10px;
-  font-weight: 800;
-  line-height: 17px;
-  text-align: center;
-}
-
 .loginAction {
   padding: 0 18px;
   border-color: transparent;
