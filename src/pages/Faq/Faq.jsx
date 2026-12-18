@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   FiArrowLeft,
@@ -109,6 +109,7 @@ const Faq = () => {
   const [activeCategory, setActiveCategory] = useState("all");
   const [query, setQuery] = useState("");
   const [openId, setOpenId] = useState(FAQS[0]?.id || null);
+  const resultsRef = useRef(null);
 
   useSeo({
     title: FAQ_TITLE,
@@ -160,9 +161,25 @@ const Faq = () => {
 
   const hasActiveFilters = activeCategory !== "all" || query.trim() !== "";
 
+  const scrollToResults = () => {
+    window.requestAnimationFrame(() => {
+      resultsRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+  };
+
+  const handleSearchSubmit = (event) => {
+    event.preventDefault();
+    setOpenId(filteredFaqs[0]?.id || null);
+    scrollToResults();
+  };
+
   const handleQuickSearch = (term) => {
     setQuery(term);
     setActiveCategory("all");
+    scrollToResults();
   };
 
   const clearFilters = () => {
@@ -242,7 +259,7 @@ const Faq = () => {
               <form
                 className={styles.searchForm}
                 role="search"
-                onSubmit={(event) => event.preventDefault()}
+                onSubmit={handleSearchSubmit}
               >
                 <label htmlFor="faq-search" className={styles.srOnly}>
                   جستجو در سوالات متداول
@@ -253,7 +270,7 @@ const Faq = () => {
                   type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="سوال خود را جستجو کنید..."
+                  placeholder="جستجو در سوالات متداول..."
                   autoComplete="off"
                 />
                 {query && (
@@ -284,6 +301,23 @@ const Faq = () => {
                   </button>
                 ))}
               </div>
+
+              {query.trim() && (
+                <button
+                  type="button"
+                  className={styles.heroSearchHint}
+                  onClick={scrollToResults}
+                >
+                  <FiSearch aria-hidden="true" />
+                  <span>
+                    {filteredFaqs.length > 0
+                      ? `${toPersianNumber(filteredFaqs.length)} پاسخ برای «${query.trim()}» پیدا شد`
+                      : `پاسخی برای «${query.trim()}» پیدا نشد`}
+                  </span>
+                  <b>مشاهده نتایج</b>
+                  <FiArrowLeft aria-hidden="true" />
+                </button>
+              )}
             </div>
 
             <aside className={styles.heroCard} aria-label="مزیت‌های خرید از راد گالری">
@@ -339,6 +373,8 @@ const Faq = () => {
       <main className={styles.main}>
         <div className={styles.contentGrid}>
           <div className={styles.faqColumn}>
+            <div ref={resultsRef} className={styles.resultsAnchor} aria-hidden="true" />
+
             <div className={styles.columnHead}>
               <div>
                 <span className={styles.sectionKicker}>پاسخ‌های پرتکرار</span>
@@ -393,6 +429,24 @@ const Faq = () => {
                 );
               })}
             </div>
+
+            {query.trim() && (
+              <div className={styles.searchSummary} role="status">
+                <FiSearch aria-hidden="true" />
+                <span>
+                  نتایج جستجو برای <strong>«{query.trim()}»</strong>
+                </span>
+                <b>{toPersianNumber(filteredFaqs.length)} پاسخ</b>
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  className={styles.searchSummaryClear}
+                >
+                  <FiX aria-hidden="true" />
+                  پاک کردن
+                </button>
+              </div>
+            )}
 
             {groupedFaqs.length > 0 ? (
               <div className={styles.groups}>
