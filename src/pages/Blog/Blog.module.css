@@ -246,7 +246,7 @@
 /* Further small-device tweaks */
 @media (max-width: 480px) {
   .blogContainer {
-    margin-top: 60px;
+    margin-top: 8px;
   }
 
   .title {

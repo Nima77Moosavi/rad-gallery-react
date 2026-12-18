@@ -66,18 +66,18 @@
   border-radius: 999px;
   background-color: rgba(255, 255, 255, 0.12);
   color: #ffffff;
-  font-size: 18px;
-  font-weight: 800;
+  font-size: 22px;
+  font-weight: 900;
   line-height: 1.7;
 }
 
 .container p {
   margin: 0;
   padding: 0;
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 2;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.95;
 }
 
 .articleList {
@@ -96,11 +96,11 @@
 .articleLink {
   display: inline-block;
   max-width: 100%;
-  padding: 2px 0;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.8;
+  padding: 3px 0;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.85;
   text-decoration: none;
   transition: color 0.2s ease, transform 0.2s ease;
 }
@@ -125,8 +125,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 46px;
+  height: 46px;
   border: 1px solid rgba(244, 211, 161, 0.3);
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.1);
@@ -145,7 +145,7 @@
 .icon {
   margin: 0;
   color: #f4d3a1;
-  font-size: 20px;
+  font-size: 25px;
   cursor: pointer;
   transition: color 0.2s ease, transform 0.2s ease;
 }
@@ -200,18 +200,23 @@
   }
 
   .title {
-    font-size: 16px;
-    padding: 4px 12px;
+    font-size: 19px;
+    padding: 5px 14px;
   }
 
   .container p,
   .articleLink {
-    font-size: 15px;
+    font-size: 17px;
+    font-weight: 800;
   }
 
   .socialLink {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .icon {
+    font-size: 21px;
   }
 
   .enamadWrapper {
