@@ -146,8 +146,9 @@ const ProductDetails = () => {
       addFavorite({
         id: product.id,
         title: product.title,
+        url_title: product.url_title || "",
         image: product.images?.[0]?.image || "",
-        price: variant.price,
+        price: variant?.price ?? "",
       });
     }
     setLike(!like);

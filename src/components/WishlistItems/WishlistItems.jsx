@@ -1,46 +1,111 @@
-import React from "react";
+import React, { useContext } from "react";
+import { Link } from "react-router-dom";
+import {
+  FiArrowLeft,
+  FiHeart,
+  FiShoppingBag,
+  FiTrash2,
+} from "react-icons/fi";
+import { FavoritesContext } from "../../context/FavoritesContext";
 import styles from "./WishlistItems.module.css";
-import { FiTrash2 } from "react-icons/fi";
-import img1 from "../../assets/f1.jpg";
-import img2 from "../../assets/f2.jpg";
+
+const formatPrice = (price) => {
+  if (price === null || price === undefined || price === "") return "";
+  const number = Number(price);
+  if (!Number.isFinite(number)) return String(price);
+  return `${number.toLocaleString("fa-IR")} تومان`;
+};
+
+const getProductLink = (item) => {
+  const slug = item.url_title || item.title || "product";
+  return `/productDetails/${slug}-${item.id}`;
+};
 
 const WishlistItems = () => {
-  const wishlist = [
-    { id: 1, name: "محصول ۱", price: "۲۰۰,۰۰۰ تومان", image: img1 },
-    { id: 2, name: "محصول ۲", price: "۳۰۰,۰۰۰ تومان", image: img2 },
-  ];
-
-  const handleRemoveItem = (id) => {
-    // Add your remove item logic here
-    console.log(`Removing item ${id}`);
-  };
+  const { favorites, removeFavorite } = useContext(FavoritesContext);
 
   return (
     <div className={styles.wishlist}>
-      <h3>لیست علاقه‌مندی‌ها</h3>
-      {wishlist.length === 0 ? (
-        <div className={styles.emptyMessage}>لیست علاقه‌مندی‌های شما خالی است</div>
+      <div className={styles.wishlistHeader}>
+        <div className={styles.titleRow}>
+          <span className={styles.titleIcon} aria-hidden="true">
+            <FiHeart />
+          </span>
+          <div>
+            <span className={styles.kicker}>پنل کاربری</span>
+            <h3>علاقه‌مندی‌ها</h3>
+          </div>
+        </div>
+
+        {favorites.length > 0 && (
+          <span className={styles.itemCount}>
+            {favorites.length.toLocaleString("fa-IR")} محصول
+          </span>
+        )}
+      </div>
+
+      {favorites.length === 0 ? (
+        <div className={styles.emptyState}>
+          <span className={styles.emptyIcon} aria-hidden="true">
+            <FiHeart />
+          </span>
+          <h4>لیست علاقه‌مندی‌های شما خالی است</h4>
+          <p>
+            محصولات مورد پسندتان را با زدن قلب در صفحه جزئیات محصول ذخیره کنید
+            تا بعداً سریع‌تر آن‌ها را پیدا کنید.
+          </p>
+          <Link to="/shop" className={styles.shopLink}>
+            <FiArrowLeft aria-hidden="true" />
+            مشاهده محصولات
+          </Link>
+        </div>
       ) : (
-        <ul>
-          {wishlist.map((item) => (
-            <li key={item.id}>
-              <div className={styles.itemImage}>
-                <img src={item.image} alt={item.name} />
-              </div>
-              <div className={styles.itemDetails}>
-                <span className={styles.itemName}>{item.name}</span>
-                <span className={styles.itemPrice}>{item.price}</span>
-              <button className={styles.addToCart}>افزودن به سبد خرید</button>
-              </div>
-              <button 
-                className={styles.deleteButton}
-                onClick={() => handleRemoveItem(item.id)}
-                aria-label="حذف از لیست علاقه‌مندی‌ها"
-              >
-                <FiTrash2 />
-              </button>
-            </li>
-          ))}
+        <ul className={styles.wishlistList}>
+          {favorites.map((item) => {
+            const productLink = getProductLink(item);
+            const title = item.title || "محصول راد گالری";
+            const priceText = formatPrice(item.price);
+
+            return (
+              <li key={item.id} className={styles.wishlistItem}>
+                <Link
+                  to={productLink}
+                  className={styles.itemLink}
+                  aria-label={`مشاهده جزئیات ${title}`}
+                >
+                  <div className={styles.itemImage}>
+                    {item.image ? (
+                      <img src={item.image} alt={title} loading="lazy" />
+                    ) : (
+                      <FiShoppingBag aria-hidden="true" />
+                    )}
+                  </div>
+
+                  <div className={styles.itemDetails}>
+                    <h4 className={styles.itemName}>{title}</h4>
+                    <div className={styles.itemBottomRow}>
+                      {priceText && (
+                        <span className={styles.itemPrice}>{priceText}</span>
+                      )}
+                      <span className={styles.viewDetails}>
+                        مشاهده جزئیات
+                        <FiArrowLeft aria-hidden="true" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+
+                <button
+                  type="button"
+                  className={styles.deleteButton}
+                  onClick={() => removeFavorite(item.id)}
+                  aria-label={`حذف ${title} از لیست علاقه‌مندی‌ها`}
+                >
+                  <FiTrash2 aria-hidden="true" />
+                </button>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>
