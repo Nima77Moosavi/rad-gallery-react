@@ -6,7 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { AUTH_CHANGE_EVENT, isLoggedIn } from "../../utils/auth";
 
 // React icons import
-import { IoMenu, IoSearch } from "react-icons/io5";
+import { IoClose, IoMenu, IoSearch } from "react-icons/io5";
 import { FaCartShopping } from "react-icons/fa6";
 import { FiHome, FiHelpCircle } from "react-icons/fi";
 import { BsFileEarmarkPerson } from "react-icons/bs";
@@ -14,7 +14,7 @@ import { TbDeviceIpadHorizontalStar } from "react-icons/tb";
 import { PiArticleBold } from "react-icons/pi";
 import { IoBagOutline } from "react-icons/io5";
 import { GoGift } from "react-icons/go";
-import image1 from "../../assets/zlogo.png";
+import image1 from "../../assets/logo-rad-gallery.svg";
 
 const HeaderDesktop = () => {
   const navigate = useNavigate();
@@ -95,25 +95,33 @@ const HeaderDesktop = () => {
       <div className={styles.container}>
         {/* آیکن‌ها */}
         <div className={styles.icons}>
-          <Link to="/user-panel/cart">
+          <Link to="/user-panel/cart" aria-label="سبد خرید">
             <span className={styles.cartIcon}>
-              <FaCartShopping />
+              <FaCartShopping aria-hidden="true" />
             </span>
           </Link>
         </div>
         <div className={styles.logoContainer}>
-          <img src={image1} alt="کیمیاترنج" className={styles.logo} />
+          <img
+            src={image1}
+            alt="راد گالری"
+            className={styles.logo}
+            width="160"
+            height="63"
+            decoding="async"
+            fetchPriority="high"
+          />
         </div>
 
         {/* دکمه ورود/ثبت نام یا پنل کاربری */}
         <div className={styles.loginButton}>
           {loggedIn ? (
-            <Link to="/user-panel/account-info">
-              <button>پنل کاربری</button>
+            <Link to="/user-panel/account-info" className={styles.loginAction}>
+              پنل کاربری
             </Link>
           ) : (
-            <Link to="/login">
-              <button>ورود | ثبت نام</button>
+            <Link to="/login" className={styles.loginAction}>
+              ورود | ثبت نام
             </Link>
           )}
         </div>
@@ -122,12 +130,14 @@ const HeaderDesktop = () => {
         <div className={styles.searchContainer} ref={suggestionsRef}>
           <div className={styles.searchBox}>
             <input
-              type="text"
+              type="search"
               value={searchTerm}
               onChange={handleSearchChange}
               placeholder="جستجو کنید..."
+              aria-label="جستجو در محصولات"
+              dir="rtl"
             />
-            <span className={styles.searchIcon}>
+            <span className={styles.searchIcon} aria-hidden="true">
               <IoSearch />
             </span>
           </div>
@@ -160,54 +170,76 @@ const HeaderDesktop = () => {
 
         {/* منوی همبرگر */}
         <div className={styles.hamburgerMenu}>
-          <span onClick={() => setIsMenuOpen(true)}>
-            <IoMenu />
-          </span>
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen(true)}
+            aria-label="باز کردن منوی اصلی"
+            aria-expanded={isMenuOpen}
+          >
+            <IoMenu aria-hidden="true" />
+          </button>
         </div>
       </div>
 
       {/* منوی بازشو همبرگری */}
       {isMenuOpen && (
-        <div className={styles.overlay}>
-          <div className={styles.menu} ref={menuRef}>
+        <div
+          className={styles.overlay}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setIsMenuOpen(false);
+          }}
+        >
+          <nav
+            className={styles.menu}
+            ref={menuRef}
+            aria-label="منوی اصلی"
+          >
+            <button
+              type="button"
+              className={styles.closeMenuButton}
+              onClick={() => setIsMenuOpen(false)}
+              aria-label="بستن منو"
+            >
+              <IoClose aria-hidden="true" />
+            </button>
             <ul>
-              <Link to="/">
-                <li>
-                  صفحه اصلی <FiHome />
-                </li>
-              </Link>
-              <Link to="/about">
-                <li>
-                  درباره ما <BsFileEarmarkPerson />
-                </li>
-              </Link>
-              <Link to="/">
-                <li>
-                  اخذ نمایندگی <TbDeviceIpadHorizontalStar />
-                </li>
-              </Link>
-              <Link to="/shop">
-                <li>
-                  فروشگاه <IoBagOutline />
-                </li>
-              </Link>
-              <Link to="/blog">
-                <li>
-                  مقالات <PiArticleBold />
-                </li>
-              </Link>
-              <Link to="/faq">
-                <li>
-                  سوالات متداول <FiHelpCircle />
-                </li>
-              </Link>
-              <Link to="/gift-selector">
-                <li>
-                  کادو چی بخرم <GoGift />
-                </li>
-              </Link>
+              <li>
+                <Link to="/" onClick={() => setIsMenuOpen(false)}>
+                  صفحه اصلی <FiHome aria-hidden="true" />
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" onClick={() => setIsMenuOpen(false)}>
+                  درباره ما <BsFileEarmarkPerson aria-hidden="true" />
+                </Link>
+              </li>
+              <li>
+                <Link to="/" onClick={() => setIsMenuOpen(false)}>
+                  اخذ نمایندگی <TbDeviceIpadHorizontalStar aria-hidden="true" />
+                </Link>
+              </li>
+              <li>
+                <Link to="/shop" onClick={() => setIsMenuOpen(false)}>
+                  فروشگاه <IoBagOutline aria-hidden="true" />
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog" onClick={() => setIsMenuOpen(false)}>
+                  مقالات <PiArticleBold aria-hidden="true" />
+                </Link>
+              </li>
+              <li>
+                <Link to="/faq" onClick={() => setIsMenuOpen(false)}>
+                  سوالات متداول <FiHelpCircle aria-hidden="true" />
+                </Link>
+              </li>
+              <li>
+                <Link to="/gift-selector" onClick={() => setIsMenuOpen(false)}>
+                  کادو چی بخرم <GoGift aria-hidden="true" />
+                </Link>
+              </li>
             </ul>
-          </div>
+          </nav>
         </div>
       )}
     </header>

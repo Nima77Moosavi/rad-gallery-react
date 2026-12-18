@@ -104,7 +104,6 @@
   font-weight: 800;
   line-height: 1.7;
   box-shadow: 0 6px 16px rgba(90, 74, 66, 0.14);
-  backdrop-filter: blur(4px);
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.25s ease, transform 0.25s ease;
@@ -130,13 +129,13 @@
 
 .title {
   display: -webkit-box;
-  min-height: 3.5em;
+  min-height: 3.4em;
   margin: 0;
   overflow: hidden;
-  color: var(--text-color, #5a4a42);
-  font-size: 19px;
-  font-weight: 800;
-  line-height: 1.75;
+  color: #3f322c;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.7;
   text-align: right;
   overflow-wrap: anywhere;
   -webkit-line-clamp: 2;
@@ -159,8 +158,8 @@
 
 .colorDot {
   display: inline-block;
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   border: 1px solid rgba(90, 74, 66, 0.22);
   border-radius: 50%;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
@@ -173,14 +172,14 @@
 }
 
 .colorDots small {
-  color: #8a817b;
-  font-size: 12px;
+  color: #6f625b;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .sizesText {
-  color: #8a817b;
-  font-size: 12px;
+  color: #6f625b;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.7;
   white-space: nowrap;
@@ -196,8 +195,8 @@
 }
 
 .price {
-  color: var(--green-color, #499c7f);
-  font-size: 21px;
+  color: var(--green-color, #2f8b70);
+  font-size: 24px;
   font-weight: 900;
   line-height: 1.6;
   white-space: nowrap;
@@ -205,21 +204,19 @@
 
 .price small {
   color: #6b5b52;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
 }
 
 .priceFrom {
-  color: #8a817b;
-  font-size: 14px;
+  color: #6f625b;
+  font-size: 15px;
   font-weight: 700;
 }
 
 /* ===== Skeleton ===== */
 .skeleton {
-  background: linear-gradient(90deg, #f0e8e1 25%, #f8f2ed 50%, #f0e8e1 75%);
-  background-size: 200% 100%;
-  animation: cardShimmer 1.4s infinite ease-in-out;
+  background: #efe6df;
 }
 
 .skeletonImage {
@@ -283,16 +280,16 @@
   }
 
   .title {
-    font-size: 17px;
+    font-size: 20px;
   }
 
   .price {
-    font-size: 19px;
+    font-size: 22px;
   }
 
   .price small,
   .priceFrom {
-    font-size: 13px;
+    font-size: 14px;
   }
 }
 
@@ -314,17 +311,17 @@
 
   .title {
     min-height: 3.4em;
-    font-size: 16px;
+    font-size: 18px;
     line-height: 1.7;
   }
 
   .price {
-    font-size: 18px;
+    font-size: 20px;
   }
 
   .price small,
   .priceFrom {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .badge,

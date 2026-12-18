@@ -47,10 +47,40 @@ const Footer = () => {
 
       <div className={styles.socials}>
         <h2 className={styles.title}>راه‌های ارتباطی</h2>
-        <BsChatTextFill className={styles.icon} />
-        <IoCallSharp className={styles.icon} />
-        <AiFillInstagram className={styles.icon} />
-        <RiWhatsappFill className={styles.icon} />
+        <a
+          href="https://eitaa.com/radgallery"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.socialLink}
+          aria-label="ایتا راد گالری"
+        >
+          <BsChatTextFill className={styles.icon} aria-hidden="true" />
+        </a>
+        <a
+          href="tel:+989174189802"
+          className={styles.socialLink}
+          aria-label="تماس تلفنی با راد گالری"
+        >
+          <IoCallSharp className={styles.icon} aria-hidden="true" />
+        </a>
+        <a
+          href="https://instagram.com/rad_gallery_"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.socialLink}
+          aria-label="اینستاگرام راد گالری"
+        >
+          <AiFillInstagram className={styles.icon} aria-hidden="true" />
+        </a>
+        <a
+          href="https://wa.me/989174189802"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.socialLink}
+          aria-label="واتساپ راد گالری"
+        >
+          <RiWhatsappFill className={styles.icon} aria-hidden="true" />
+        </a>
       </div>
 
       <div className={styles.enamadWrapper}>

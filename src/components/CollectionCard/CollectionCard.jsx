@@ -20,8 +20,12 @@ const CollectionCard = ({ collection }) => {
         <div className={styles.imageContainer}>
           <img
             src={collection.image}
-            alt={collection.title}
+            alt={`${collection.title} - دسته‌بندی محصولات راد گالری`}
             className={styles.image}
+            width="400"
+            height="470"
+            loading="lazy"
+            decoding="async"
           />
           {/* Overlay تیره برای خوانایی بهتر متن */}
           <div className={styles.darkOverlay}></div>

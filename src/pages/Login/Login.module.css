@@ -33,8 +33,10 @@
 
 /* لوگو */
 .logoImage {
-  width: 240px;
+  width: 250px;
+  max-width: 100%;
   height: auto;
+  object-fit: contain;
 }
 
 /* پیام خوش‌آمدگویی */

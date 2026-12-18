@@ -5,6 +5,7 @@ import { FiArrowLeft } from "react-icons/fi";
 import { GrFormPrevious, GrFormNext } from "react-icons/gr";
 import styles from "./DailyOffers.module.css";
 import { API_URL } from "../../config";
+import { fetchJson } from "../../utils/fetchJson";
 
 const formatPrice = (price) => new Intl.NumberFormat("fa-IR").format(price);
 
@@ -36,31 +37,27 @@ const DailyOffers = () => {
   const sliderRef = useRef(null);
 
   useEffect(() => {
-    const controller = new AbortController();
+    let isMounted = true;
 
     const fetchProducts = async () => {
       try {
-        const res = await fetch(`${API_URL}api/store/products/?page_size=100`, {
-          signal: controller.signal,
-        });
-        if (!res.ok) throw new Error("Network error");
-
-        const data = await res.json();
+        const data = await fetchJson(
+          `${API_URL}api/store/products/?page_size=100`
+        );
         const list = Array.isArray(data) ? data : data.results || [];
-        setProducts(list);
+        if (isMounted) setProducts(list);
       } catch (err) {
-        if (err.name !== "AbortError") {
-          setError(err.message);
-        }
+        if (isMounted) setError(err.message);
       } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
+        if (isMounted) setLoading(false);
       }
     };
 
     fetchProducts();
-    return () => controller.abort();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const offers = useMemo(
@@ -82,7 +79,8 @@ const DailyOffers = () => {
           };
         })
         .filter(Boolean)
-        .sort((a, b) => b.discount - a.discount),
+        .sort((a, b) => b.discount - a.discount)
+        .slice(0, 6),
     [products]
   );
 
@@ -138,7 +136,7 @@ const DailyOffers = () => {
       {loading ? (
         <div className={styles.sliderWrapper}>
           <div className={styles.slider}>
-            {Array.from({ length: 4 }).map((_, index) => (
+            {Array.from({ length: 2 }).map((_, index) => (
               <div key={index} className={styles.slideItem}>
                 <div className={styles.offerCard} aria-hidden="true">
                   <div className={`${styles.imageWrap} ${styles.skeletonImage}`} />
@@ -205,9 +203,12 @@ const DailyOffers = () => {
                         <div className={styles.imageWrap}>
                           <img
                             src={image}
-                            alt={product.title}
+                            alt={`${product.title} - تخفیف روز راد گالری`}
                             className={styles.productImage}
+                            width="400"
+                            height="412"
                             loading="lazy"
+                            decoding="async"
                           />
                           <span className={styles.discountBadge}>
                             {new Intl.NumberFormat("fa-IR").format(discount)}٪

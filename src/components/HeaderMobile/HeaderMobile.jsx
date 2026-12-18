@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { IoMenu, IoSearch, IoClose } from "react-icons/io5";
 import { FiLogOut } from "react-icons/fi";
 import styles from "./HeaderMobile.module.css";
-import image1 from "../../assets/zlogo.png";
+import image1 from "../../assets/logo-rad-gallery.svg";
 import {
   AUTH_CHANGE_EVENT,
   isLoggedIn,
@@ -49,13 +49,25 @@ const HeaderMobile = () => {
   return (
     <header className={styles.headerMobile}>
       <div className={styles.logoContainer}>
-          <img src={image1} alt="راد گالری" className={styles.logo} />
+          <img
+            src={image1}
+            alt="راد گالری"
+            className={styles.logo}
+            width="108"
+            height="43"
+            decoding="async"
+            fetchPriority="high"
+          />
         </div>
       {/* Center: Search box */}
       <div className={styles.searchContainer}>
         <div className={styles.searchBox} dir="rtl">
-          <input type="text" placeholder="در رادگالری جستجو کنید ..." />
-          <IoSearch className={styles.searchIcon} />
+          <input
+            type="search"
+            placeholder="در رادگالری جستجو کنید ..."
+            aria-label="جستجو در محصولات راد گالری"
+          />
+          <IoSearch className={styles.searchIcon} aria-hidden="true" />
         </div>
       </div>
 
@@ -63,11 +75,13 @@ const HeaderMobile = () => {
       {!isMenuOpen && (
         <div className={styles.hamburgerContainer}>
           <button
+            type="button"
             className={styles.hamburgerButton}
             onClick={() => setIsMenuOpen(true)}
-            aria-label="Navigation menu"
+            aria-label="باز کردن منوی اصلی"
+            aria-expanded={isMenuOpen}
           >
-            <IoMenu size={45}  />
+            <IoMenu size={38} aria-hidden="true" />
           </button>
         </div>
       )}
@@ -75,13 +89,19 @@ const HeaderMobile = () => {
       {/* Menu Overlay with sliding panel */}
       {isMenuOpen && (
         <div className={styles.menuOverlay}>
-          <div className={styles.menuPanel} ref={menuRef}>
+          <div
+            className={styles.menuPanel}
+            ref={menuRef}
+            role="dialog"
+            aria-label="منوی اصلی"
+          >
             <button
+              type="button"
               className={styles.closeButton}
               onClick={() => setIsMenuOpen(false)}
-              aria-label="Close menu"
+              aria-label="بستن منو"
             >
-              <IoClose size={26}  />
+              <IoClose size={26} aria-hidden="true" />
             </button>
             <ul className={styles.menuList}>
               <li className={styles.menuItem}>

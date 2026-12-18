@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { FiGrid } from "react-icons/fi";
 import styles from "./Collections.module.css";
 import CollectionCard from "../CollectionCard/CollectionCard";
 import CollectionCardSkeleton from "../CollectionCard/CollectionCard.Skeleton.jsx";
 import { API_URL } from "../../config";
+import { fetchJson } from "../../utils/fetchJson";
 
 const Collections = () => {
   const [collections, setCollections] = useState([]);
@@ -11,28 +12,29 @@ const Collections = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    let isMounted = true;
+
     const fetchCollections = async () => {
       try {
-        const response = await fetch(
-          `${API_URL}api/store/collections/`
-        );
-        if (!response.ok) {
-          throw new Error("مشکل در دریافت اطلاعات");
-        }
-        const data = await response.json();
-        if (Array.isArray(data)) {
+        const data = await fetchJson(`${API_URL}api/store/collections/`);
+        if (Array.isArray(data) && isMounted) {
           const parentCollections = data.filter(
             (collection) => collection.parent === null
           );
           setCollections(parentCollections);
         }
-      } catch (err) {
-        setError(err.message);
+      } catch {
+        if (isMounted) setError("مشکل در دریافت اطلاعات");
       } finally {
-        setLoading(false);
+        if (isMounted) setLoading(false);
       }
     };
+
     fetchCollections();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   if (error) {
@@ -40,25 +42,38 @@ const Collections = () => {
   }
 
   return (
-    <div className={styles.collections}>
-      <h2 className={styles.sectionTitle}>دسته‌بندی محصولات</h2>
+    <section
+      className={styles.collections}
+      aria-labelledby="collections-title"
+    >
+      <header className={styles.header}>
+        <span className={styles.kicker}>
+          <FiGrid aria-hidden="true" />
+          گروه‌های خرید
+        </span>
+        <h2 id="collections-title" className={styles.sectionTitle}>
+          دسته‌بندی محصولات
+        </h2>
+        <p className={styles.subtitle}>
+          از لباس نوجوان و بزرگسال تا لباس مجلسی، عبادات و کیف و کفش را
+          سریع‌تر پیدا کنید.
+        </p>
+      </header>
+
       <div className={styles.cardsContainer}>
         {loading ? (
-          Array.from({ length: 9 }).map((_, i) => (
+          Array.from({ length: 3 }).map((_, i) => (
             <CollectionCardSkeleton key={i} />
           ))
         ) : collections.length === 0 ? (
           <div className={styles.empty}>هیچ کالکشنی یافت نشد.</div>
         ) : (
           collections.map((collection) => (
-            <CollectionCard 
-              key={collection.id} 
-              collection={collection}
-            />
+            <CollectionCard key={collection.id} collection={collection} />
           ))
         )}
       </div>
-    </div>
+    </section>
   );
 };
 

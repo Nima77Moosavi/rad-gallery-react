@@ -1,57 +1,54 @@
 .home {
+  position: relative;
   display: flex;
   flex-direction: column;
+  width: 100%;
   min-height: 100vh;
-  /* padding: 2%; */
-  margin: 0%;
+  margin: 0;
+  overflow-x: clip;
+  color: var(--text-color, #4f4039);
+  background:
+    radial-gradient(circle at 4% 2%, rgba(47, 127, 102, 0.12), transparent 25%),
+    radial-gradient(circle at 96% 5%, rgba(221, 147, 126, 0.16), transparent 27%),
+    radial-gradient(circle at 82% 48%, rgba(217, 168, 115, 0.1), transparent 30%),
+    radial-gradient(circle at 12% 78%, rgba(47, 127, 102, 0.08), transparent 28%),
+    linear-gradient(180deg, #fffdfb 0%, #fbf6f0 46%, #f8f1e8 100%);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .content {
-  padding: 5px;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 8px clamp(10px, 2.2vw, 26px) 28px;
   text-align: center;
-}
-.circle {
-  position: absolute;
-  left: -100px;
-  top: -300px;
-  width: 700px;
-  height: 700px;
-  background-color: rgba(128, 128, 128, 0.158);
-  /* background-color: var(--primary-color); */
-  border-radius: 50%;
-  z-index: 0;
-  margin-bottom: 100px;
-}
-/* لپ‌تاپ و کوچکتر (max-width: 1200px) */
-@media (max-width: 1200px) {
-  .circle {
-    width: 600px;
-    height: 600px;
-    top: -250px;
-    left: -120px;
-  }
+  box-sizing: border-box;
 }
 
-/* تبلت (max-width: 768px) */
+.content > * {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 620px;
+}
+
 @media (max-width: 768px) {
-  .circle {
-    width: 550px;
-    height: 550px;
-    top: -250px;
-    left: -150px;
+  .content {
+    padding: 6px 12px 22px;
   }
 }
 
-/* موبایل (max-width: 480px) */
 @media (max-width: 480px) {
-  .circle {
-    width: 400px;
-    height: 400px;
-    top: -180px;
-    left: -180px;
-  }
-
   .content {
-    margin-top: 10px;
+    padding: 4px 8px 18px;
   }
 }

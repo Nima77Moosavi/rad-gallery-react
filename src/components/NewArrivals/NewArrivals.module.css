@@ -224,11 +224,11 @@
   right: 10px;
   display: inline-flex;
   align-items: center;
-  padding: 5px 11px;
+  padding: 5px 12px;
   border-radius: 999px;
   background: linear-gradient(135deg, #499c7f, #357762);
   color: #ffffff;
-  font-size: 0.76rem;
+  font-size: 0.86rem;
   font-weight: 800;
   line-height: 1.5;
   box-shadow: 0 5px 12px rgba(53, 119, 98, 0.28);
@@ -246,9 +246,9 @@
 .productTitle {
   margin: 0;
   min-height: 3.4em;
-  color: var(--text-color, #5a4a42);
-  font-size: 0.98rem;
-  font-weight: 700;
+  color: #3f322c;
+  font-size: 1.28rem;
+  font-weight: 900;
   line-height: 1.7;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -262,6 +262,7 @@
   padding-top: 9px;
   border-top: 1px dashed rgba(90, 74, 66, 0.13);
   display: flex;
+  flex-direction: row-reverse;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -273,18 +274,19 @@
   gap: 5px;
   flex-wrap: wrap;
   min-width: 0;
+  text-align: left;
 }
 
 .finalPrice {
-  color: var(--green-color, #499c7f);
-  font-size: clamp(1.08rem, 1.5vw, 1.32rem);
-  font-weight: 800;
+  color: var(--green-color, #2f8b70);
+  font-size: clamp(1.45rem, 2.1vw, 1.75rem);
+  font-weight: 900;
   line-height: 1.5;
 }
 
 .currency {
-  color: var(--green-color, #499c7f);
-  font-size: 0.8rem;
+  color: var(--green-color, #2f8b70);
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -397,7 +399,7 @@
     #eee7df 63%
   );
   background-size: 400% 100%;
-  animation: skeletonShimmer 1.4s ease infinite;
+  animation: none;
 }
 
 .skeletonImage {
@@ -534,8 +536,8 @@
   .newBadge {
     top: 8px;
     right: 8px;
-    font-size: 0.7rem;
-    padding: 4px 8px;
+    font-size: 0.78rem;
+    padding: 4px 9px;
   }
 
   .cardBody {
@@ -544,16 +546,16 @@
   }
 
   .productTitle {
-    font-size: 0.88rem;
+    font-size: 1.1rem;
     min-height: 3.2em;
   }
 
   .finalPrice {
-    font-size: 1.05rem;
+    font-size: 1.35rem;
   }
 
   .currency {
-    font-size: 0.72rem;
+    font-size: 0.9rem;
   }
 
   .viewIcon {

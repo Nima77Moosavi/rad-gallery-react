@@ -5,6 +5,7 @@ import { FiArrowLeft } from "react-icons/fi";
 import { GrFormPrevious, GrFormNext } from "react-icons/gr";
 import styles from "./NewArrivals.module.css";
 import { API_URL } from "../../config";
+import { fetchJson } from "../../utils/fetchJson";
 
 const formatPrice = (price) => new Intl.NumberFormat("fa-IR").format(price);
 
@@ -23,32 +24,27 @@ const NewArrivals = () => {
   const sliderRef = useRef(null);
 
   useEffect(() => {
-    const controller = new AbortController();
+    let isMounted = true;
 
     const fetchProducts = async () => {
       try {
-        const res = await fetch(
-          `${API_URL}api/store/products/?order_by=-created_at&page_size=100`,
-          { signal: controller.signal }
+        const data = await fetchJson(
+          `${API_URL}api/store/products/?page_size=100`
         );
-        if (!res.ok) throw new Error("Network error");
-
-        const data = await res.json();
         const list = Array.isArray(data) ? data : data.results || [];
-        setProducts(list);
+        if (isMounted) setProducts(list);
       } catch (err) {
-        if (err.name !== "AbortError") {
-          setError(err.message);
-        }
+        if (isMounted) setError(err.message);
       } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
+        if (isMounted) setLoading(false);
       }
     };
 
     fetchProducts();
-    return () => controller.abort();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const newestProducts = useMemo(() => {
@@ -59,7 +55,7 @@ const NewArrivals = () => {
         const dateB = new Date(b.created_at || 0).getTime();
         return dateB - dateA;
       })
-      .slice(0, 10)
+      .slice(0, 6)
       .map((product) => ({
         product,
         price: getBasePrice(product),
@@ -118,7 +114,7 @@ const NewArrivals = () => {
       {loading ? (
         <div className={styles.sliderWrapper}>
           <div className={styles.slider}>
-            {Array.from({ length: 4 }).map((_, index) => (
+            {Array.from({ length: 2 }).map((_, index) => (
               <div key={index} className={styles.slideItem}>
                 <div className={styles.productCard} aria-hidden="true">
                   <div className={`${styles.imageWrap} ${styles.skeletonImage}`} />
@@ -178,9 +174,12 @@ const NewArrivals = () => {
                         <div className={styles.imageWrap}>
                           <img
                             src={image}
-                            alt={product.title}
+                            alt={`${product.title} - جدیدترین محصولات راد گالری`}
                             className={styles.productImage}
+                            width="400"
+                            height="450"
                             loading="lazy"
+                            decoding="async"
                           />
                           <span className={styles.newBadge}>جدید</span>
                         </div>

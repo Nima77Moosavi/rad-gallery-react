@@ -35,8 +35,32 @@
   background-color: #fff;
 }
 
-.menu a {
+.menu li a {
+  display: block;
+  color: inherit;
   text-decoration: none;
+}
+
+.closeMenuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 12px;
+  margin-right: auto;
+  border: 1px solid rgba(178, 126, 102, 0.28);
+  border-radius: 50%;
+  background: #fffdfb;
+  color: var(--text-color);
+  font-size: 24px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.closeMenuButton:hover {
+  background: var(--primary-color);
+  color: #ffffff;
 }
 
 @keyframes slideIn {
@@ -58,12 +82,17 @@
 }
 
 .logoContainer {
-  width: 120px;
+  width: 160px;
   height: auto;
+  display: flex;
+  align-items: center;
 }
 
 .logo {
+  display: block;
   width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 /* ───────────────────────────────────────────────────────
@@ -87,32 +116,33 @@
 }
 .loginButton {
   order: 2;
+  display: flex;
+  align-items: center;
   color: var(--text-color);
   margin-left: 10px;
   margin-top: -10px;
 }
 
-.loginButton a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.loginButton button {
-  font-size: 24px;
-  padding: 8px 16px;
+.loginAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 18px;
+  border-radius: 10px;
   background-color: var(--secondary-color);
   color: var(--text-color);
-  border-radius: 10px;
-  border: none;
-  cursor: pointer;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  pointer-events: none;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.loginButton a {
-  pointer-events: auto;
+.loginAction:hover {
+  background-color: #dfc9bb;
+  transform: translateY(-1px);
 }
 
 /* ───────────────────────────────────────────────────────
@@ -215,8 +245,15 @@
   width: max-content;
 }
 
-.hamburgerMenu span {
+.hamburgerMenu button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
   font-size: 50px;
+  line-height: 1;
   cursor: pointer;
   color: var(--green-color);
   margin-top: 18px;
@@ -265,8 +302,9 @@
   .loginButton {
     margin-top: -15px;
   }
-  .loginButton button {
+  .loginAction {
     font-size: 18px;
+    padding: 7px 14px;
   }
   .searchContainer {
     width: 30%;
@@ -281,7 +319,7 @@
   .searchIcon {
     font-size: 20px;
   }
-  .hamburgerMenu span {
+  .hamburgerMenu button {
     font-size: 40px;
   }
 }
@@ -297,9 +335,9 @@
   .icons {
     font-size: 20px;
   }
-  .loginButton button {
+  .loginAction {
     font-size: 16px;
-    height: max-content;
+    min-height: 38px;
     border: #023047 solid 1px;
     padding: 0 10px;
     margin-top: 12px;
@@ -317,7 +355,7 @@
   .searchIcon {
     font-size: 18px;
   }
-  .hamburgerMenu span {
+  .hamburgerMenu button {
     font-size: 30px;
   }
 

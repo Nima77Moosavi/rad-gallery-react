@@ -44,23 +44,23 @@
 
 .themeSand {
   background:
-    radial-gradient(circle at 18% 18%, rgba(73, 156, 127, 0.14), transparent 42%),
-    radial-gradient(circle at 86% 82%, rgba(185, 137, 114, 0.18), transparent 44%),
-    linear-gradient(115deg, #fdf9f4 0%, #f7ede2 48%, #edf4ef 100%);
+    radial-gradient(circle at 18% 18%, rgba(47, 127, 102, 0.16), transparent 42%),
+    radial-gradient(circle at 86% 82%, rgba(178, 126, 102, 0.22), transparent 44%),
+    linear-gradient(115deg, #fffaf5 0%, #f8eae0 48%, #edf5f0 100%);
 }
 
 .themeRose {
   background:
-    radial-gradient(circle at 16% 22%, rgba(201, 143, 134, 0.2), transparent 44%),
-    radial-gradient(circle at 84% 78%, rgba(73, 156, 127, 0.12), transparent 40%),
-    linear-gradient(115deg, #fdf7f4 0%, #f6e6de 50%, #eff4f0 100%);
+    radial-gradient(circle at 16% 22%, rgba(221, 147, 126, 0.26), transparent 44%),
+    radial-gradient(circle at 84% 78%, rgba(47, 127, 102, 0.14), transparent 40%),
+    linear-gradient(115deg, #fff8f4 0%, #f8e7de 50%, #f0f6f2 100%);
 }
 
 .themeSage {
   background:
-    radial-gradient(circle at 20% 82%, rgba(73, 156, 127, 0.16), transparent 42%),
-    radial-gradient(circle at 88% 14%, rgba(185, 137, 114, 0.16), transparent 42%),
-    linear-gradient(115deg, #f8f5ef 0%, #edf3ec 52%, #f8ede4 100%);
+    radial-gradient(circle at 20% 82%, rgba(47, 127, 102, 0.19), transparent 42%),
+    radial-gradient(circle at 88% 14%, rgba(217, 168, 115, 0.2), transparent 42%),
+    linear-gradient(115deg, #faf6f0 0%, #edf5ef 52%, #f9ede4 100%);
 }
 
 .decorRing {
@@ -104,7 +104,7 @@
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(185, 137, 114, 0.3);
-  color: #a9745b;
+  color: var(--primary-dark, #8f604a);
   font-size: 0.8rem;
   font-weight: 700;
   line-height: 1.7;
@@ -153,7 +153,7 @@
   margin-top: 16px;
   padding: 10px 22px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #499c7f, #357762);
+  background: linear-gradient(135deg, var(--green-color, #2f7f66), var(--green-dark, #236450));
   color: #ffffff;
   font-size: 0.95rem;
   font-weight: 700;
@@ -266,7 +266,7 @@
 .pagination {
   position: absolute;
   left: 50%;
-  bottom: 13px;
+  bottom: 5px;
   transform: translateX(-50%);
   z-index: 5;
   display: flex;
@@ -275,23 +275,43 @@
 }
 
 .paginationDot {
-  width: 8px;
-  height: 8px;
+  position: relative;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border: none;
   border-radius: 999px;
-  background: rgba(90, 74, 66, 0.22);
+  background: transparent;
   cursor: pointer;
-  transition: width 0.25s ease, background-color 0.25s ease;
+  transition: width 0.25s ease;
 }
 
-.paginationDot:hover {
-  background: rgba(73, 156, 127, 0.55);
+.paginationDot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(90, 74, 66, 0.32);
+  transform: translate(-50%, -50%);
+  transition: width 0.25s ease, height 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.paginationDot:hover::after {
+  background: rgba(47, 127, 102, 0.65);
 }
 
 .activeDot {
+  width: 34px;
+}
+
+.activeDot::after {
   width: 26px;
-  background: var(--green-color, #499c7f);
+  height: 10px;
+  background: var(--green-color, #2f7f66);
 }
 
 /* ===== RESPONSIVE ===== */
@@ -399,7 +419,7 @@
   }
 
   .pagination {
-    bottom: 8px;
+    bottom: 0;
   }
 }
 
@@ -492,24 +512,22 @@
   }
 
   .pagination {
-    bottom: 7px;
-    gap: 5px;
+    bottom: 0;
+    gap: 4px;
   }
 
   .paginationDot {
-    position: relative;
-    width: 7px;
-    height: 7px;
-  }
-
-  .paginationDot::after {
-    content: "";
-    position: absolute;
-    inset: -7px;
+    width: 24px;
+    height: 24px;
   }
 
   .activeDot {
-    width: 22px;
+    width: 32px;
+  }
+
+  .activeDot::after {
+    width: 24px;
+    height: 8px;
   }
 }
 

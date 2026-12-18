@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom"; // اضافه شده
 import styles from "./Login.module.css";
-import logo from "../../assets/zlogo.png";
+import logo from "../../assets/logo-rad-gallery.svg";
 import { API_URL } from "../../config";
 import axios from "axios";
 import FooterMenu from "../../components/FooterMenu/FooterMenu";
@@ -127,7 +127,14 @@ const Login = () => {
     <div className={styles.container}>
       <div className={styles.box}>
         <div className={styles.logo} onClick={() => navigate("/")}>
-          <img src={logo} alt="لوگو" className={styles.logoImage} />
+          <img
+            src={logo}
+            alt="راد گالری"
+            className={styles.logoImage}
+            width="240"
+            height="94"
+            decoding="async"
+          />
         </div>
 
         <p className={styles.welcome}>

@@ -70,17 +70,16 @@ const Articles = () => {
 
         <div className={styles.layout}>
           <article className={styles.feature}>
-            <Link
-              to={featuredLink}
-              className={styles.featureMedia}
-              aria-label={featured.title}
-            >
+            <Link to={featuredLink} className={styles.featureMedia}>
               {featuredImage && (
                 <img
                   src={featuredImage}
                   alt={featured.title}
                   className={styles.featureImage}
+                  width="720"
+                  height="450"
                   loading="lazy"
+                  decoding="async"
                 />
               )}
               <span className={styles.featureBadge}>
@@ -141,7 +140,14 @@ const Articles = () => {
                     aria-label={article.title}
                   >
                     {image && (
-                      <img src={image} alt={article.title} loading="lazy" />
+                      <img
+                        src={image}
+                        alt={article.title}
+                        width="500"
+                        height="313"
+                        loading="lazy"
+                        decoding="async"
+                      />
                     )}
                   </Link>
 

@@ -1,4 +1,3 @@
-// src/components/BannerSlider/BannerSlider.jsx
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { GrFormNext, GrFormPrevious } from "react-icons/gr";
@@ -11,8 +10,8 @@ import shomizCream from "../../assets/banners/banner-shomiz-cream.webp";
 import shomizWhite from "../../assets/banners/banner-shomiz-white.webp";
 import abayaGreen from "../../assets/banners/banner-abaya-green.webp";
 import abayaPink from "../../assets/banners/banner-abaya-pink.webp";
-import mahrokhOne from "../../assets/banners/banner-mahrokh-1.jpg";
-import mahrokhTwo from "../../assets/banners/banner-mahrokh-2.jpg";
+import mahrokhOne from "../../assets/banners/banner-mahrokh-1.webp";
+import mahrokhTwo from "../../assets/banners/banner-mahrokh-2.webp";
 
 const realSlides = [
   {
@@ -89,83 +88,72 @@ const realSlides = [
   },
 ];
 
-const BannerSlider = () => {
-  // Create infinite loop by cloning first and last slides
-  const slides = [
-    { ...realSlides[realSlides.length - 1], isClone: true },
-    ...realSlides,
-    { ...realSlides[0], isClone: true },
-  ];
+if (typeof document !== "undefined") {
+  const preload = document.createElement("link");
+  preload.rel = "preload";
+  preload.as = "image";
+  preload.href = shomizCream;
+  preload.setAttribute("fetchpriority", "high");
+  document.head.appendChild(preload);
+}
 
-  const [currentIndex, setCurrentIndex] = useState(1); // Start at first real slide
+const BannerSlider = () => {
+  const [currentIndex, setCurrentIndex] = useState(0);
   const [transitionEnabled, setTransitionEnabled] = useState(true);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  const trackRef = useRef(null);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return (
+      !window.matchMedia ||
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  });
   const autoPlayTimer = useRef(null);
   const touchStartX = useRef(null);
+  const totalSlides = realSlides.length;
 
-  // Handle next slide
+  const showSlide = useCallback(
+    (nextIndex) => {
+      if (nextIndex === currentIndex) return;
+      const isWrap = Math.abs(nextIndex - currentIndex) > 1;
+      if (isWrap) {
+        setTransitionEnabled(false);
+        setCurrentIndex(nextIndex);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => setTransitionEnabled(true));
+        });
+      } else {
+        setCurrentIndex(nextIndex);
+      }
+    },
+    [currentIndex]
+  );
+
   const nextSlide = useCallback(() => {
-    setCurrentIndex((prev) => {
-      if (prev >= slides.length - 1) return prev; // Wait for transition end
-      return prev + 1;
-    });
-  }, [slides.length]);
+    showSlide((currentIndex + 1) % totalSlides);
+  }, [currentIndex, showSlide, totalSlides]);
 
-  // Handle previous slide
   const prevSlide = useCallback(() => {
-    setCurrentIndex((prev) => {
-      if (prev <= 0) return prev; // Wait for transition end
-      return prev - 1;
-    });
-  }, []);
-
-  // Reset position when reaching cloned slides
-  const handleTransitionEnd = useCallback(() => {
-    if (currentIndex >= slides.length - 1) {
-      setTransitionEnabled(false);
-      setCurrentIndex(1); // Jump to first real slide
-    } else if (currentIndex <= 0) {
-      setTransitionEnabled(false);
-      setCurrentIndex(slides.length - 2); // Jump to last real slide
-    }
-  }, [currentIndex, slides.length]);
-
-  // Re-enable transition after reset
-  useEffect(() => {
-    if (!transitionEnabled) {
-      requestAnimationFrame(() => {
-        setTransitionEnabled(true);
-      });
-    }
-  }, [transitionEnabled]);
+    showSlide((currentIndex - 1 + totalSlides) % totalSlides);
+  }, [currentIndex, showSlide, totalSlides]);
 
   // Auto-play functionality
   useEffect(() => {
-    if (isAutoPlaying) {
-      autoPlayTimer.current = setInterval(() => {
-        nextSlide();
-      }, 4500);
-    } else {
-      clearInterval(autoPlayTimer.current);
-    }
-
+    if (!isAutoPlaying) return undefined;
+    autoPlayTimer.current = setInterval(nextSlide, 4500);
     return () => clearInterval(autoPlayTimer.current);
   }, [isAutoPlaying, nextSlide]);
 
-  // Pause on hover
   const handleMouseEnter = () => setIsAutoPlaying(false);
   const handleMouseLeave = () => setIsAutoPlaying(true);
 
-  // Touch swipe support (mobile)
-  const handleTouchStart = (e) => {
-    touchStartX.current = e.touches[0].clientX;
+  const handleTouchStart = (event) => {
+    touchStartX.current = event.touches[0].clientX;
     setIsAutoPlaying(false);
   };
 
-  const handleTouchEnd = (e) => {
+  const handleTouchEnd = (event) => {
     if (touchStartX.current === null) return;
-    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+    const deltaX = event.changedTouches[0].clientX - touchStartX.current;
     touchStartX.current = null;
     if (Math.abs(deltaX) > 40) {
       if (deltaX < 0) nextSlide();
@@ -174,46 +162,44 @@ const BannerSlider = () => {
     setIsAutoPlaying(true);
   };
 
-  // Add keyboard navigation
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === "ArrowRight") nextSlide();
-      if (e.key === "ArrowLeft") prevSlide();
+    const handleKeyDown = (event) => {
+      if (event.key === "ArrowRight") nextSlide();
+      if (event.key === "ArrowLeft") prevSlide();
     };
-
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [nextSlide, prevSlide]);
 
   return (
-    <div
+    <section
       className={styles.bannerWrapper}
+      aria-label="پیشنهادهای ویژه راد گالری"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
       <div className={styles.sliderWindow}>
-        {/* Navigation buttons */}
         <button
+          type="button"
           className={`${styles.navButton} ${styles.prevButton}`}
           onClick={prevSlide}
           aria-label="اسلاید قبلی"
         >
-          <GrFormPrevious />
+          <GrFormPrevious aria-hidden="true" />
         </button>
         <button
+          type="button"
           className={`${styles.navButton} ${styles.nextButton}`}
           onClick={nextSlide}
           aria-label="اسلاید بعدی"
         >
-          <GrFormNext />
+          <GrFormNext aria-hidden="true" />
         </button>
 
-        {/* Slides track */}
         <div className={styles.trackContainer}>
           <div
-            ref={trackRef}
             className={styles.track}
             style={{
               transform: `translateX(-${currentIndex * 100}%)`,
@@ -221,80 +207,93 @@ const BannerSlider = () => {
                 ? "transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1)"
                 : "none",
             }}
-            onTransitionEnd={handleTransitionEnd}
           >
-            {slides.map((slide, index) => (
-              <div
-                key={`${slide.id}-${index}`}
-                className={`${styles.slide} ${slide.theme}`}
-                aria-hidden={slide.isClone || undefined}
-              >
-                <span className={styles.decorRing} aria-hidden="true" />
-                <span className={styles.decorDot} aria-hidden="true" />
+            {realSlides.map((slide, index) => {
+              const isActive = index === currentIndex;
+              const SlideTitle = index === 0 ? "h2" : "p";
 
-                <div className={styles.content}>
-                  <span className={styles.eyebrow}>
-                    <MdAutoAwesome aria-hidden="true" />
-                    {slide.eyebrow}
-                  </span>
+              return (
+                <div
+                  key={slide.id}
+                  className={`${styles.slide} ${slide.theme}`}
+                  aria-hidden={!isActive}
+                >
+                  <span className={styles.decorRing} aria-hidden="true" />
+                  <span className={styles.decorDot} aria-hidden="true" />
 
-                  <h2 className={styles.title}>
-                    <span className={styles.titleLead}>{slide.titleLead}</span>
-                    <span className={styles.titleHighlight}>
-                      {slide.titleHighlight}
+                  <div className={styles.content}>
+                    <span className={styles.eyebrow}>
+                      <MdAutoAwesome aria-hidden="true" />
+                      {slide.eyebrow}
                     </span>
-                  </h2>
 
-                  <p className={styles.subtitle}>{slide.subtitle}</p>
+                    <SlideTitle className={styles.title}>
+                      <span className={styles.titleLead}>
+                        {slide.titleLead}
+                      </span>
+                      <span className={styles.titleHighlight}>
+                        {slide.titleHighlight}
+                      </span>
+                    </SlideTitle>
 
-                  <Link
-                    to={slide.link}
-                    className={styles.cta}
-                    tabIndex={slide.isClone ? -1 : undefined}
-                  >
-                    {slide.cta}
-                    <FiArrowLeft aria-hidden="true" />
-                  </Link>
-                </div>
+                    <p className={styles.subtitle}>{slide.subtitle}</p>
 
-                <div className={styles.media}>
-                  {slide.images.map((image, imageIndex) => (
-                    <div
-                      key={imageIndex}
-                      className={`${styles.photo} ${image.className}`}
+                    <Link
+                      to={slide.link}
+                      className={styles.cta}
+                      tabIndex={isActive ? 0 : -1}
                     >
-                      <img
-                        src={image.src}
-                        alt={image.alt}
-                        className={styles.photoImage}
-                        style={{ objectPosition: image.position }}
-                        loading="eager"
-                        decoding="async"
-                      />
-                    </div>
-                  ))}
+                      {slide.cta}
+                      <FiArrowLeft aria-hidden="true" />
+                    </Link>
+                  </div>
+
+                  <div className={styles.media}>
+                    {slide.images.map((image, imageIndex) => (
+                      <div
+                        key={imageIndex}
+                        className={`${styles.photo} ${image.className}`}
+                      >
+                        <img
+                          src={image.src}
+                          alt={image.alt}
+                          className={styles.photoImage}
+                          style={{ objectPosition: image.position }}
+                          width="600"
+                          height="600"
+                          loading={index === 0 ? "eager" : "lazy"}
+                          fetchPriority={
+                            index === 0 && image.className === styles.photoMain
+                              ? "high"
+                              : "low"
+                          }
+                          decoding="async"
+                        />
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
-        {/* Pagination indicators */}
         <div className={styles.pagination}>
           {realSlides.map((slide, index) => (
             <button
               key={slide.id}
+              type="button"
               className={`${styles.paginationDot} ${
-                currentIndex === index + 1 ? styles.activeDot : ""
+                currentIndex === index ? styles.activeDot : ""
               }`}
-              onClick={() => setCurrentIndex(index + 1)}
+              onClick={() => showSlide(index)}
               aria-label={`نمایش اسلاید ${index + 1}`}
-              aria-current={currentIndex === index + 1 ? "true" : undefined}
+              aria-current={currentIndex === index ? "true" : undefined}
             />
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

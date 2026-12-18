@@ -6,6 +6,7 @@ import ProductCard from "../ProductCard/ProductCard";
 import ProductCardSkeleton from "../ProductCard/ProductCard.Skeleton"; // import اسکلتون
 import styles from "./Bestsellers.module.css";
 import { API_URL } from "../../config";
+import { fetchJson } from "../../utils/fetchJson";
 
 const Bestsellers = () => {
   const [products, setProducts] = useState([]);
@@ -14,21 +15,27 @@ const Bestsellers = () => {
   const sliderRef = useRef(null);
 
   useEffect(() => {
-    async function fetchProducts() {
+    let isMounted = true;
+
+    const fetchProducts = async () => {
       try {
-        const res = await fetch(
-          `${API_URL}api/store/products/`
+        const data = await fetchJson(
+          `${API_URL}api/store/products/?page_size=100`
         );
-        if (!res.ok) throw new Error("Network error");
-        const { results } = await res.json();
-        setProducts(results.slice(0, 10));
+        const list = Array.isArray(data) ? data : data.results || [];
+        if (isMounted) setProducts(list.slice(0, 6));
       } catch (err) {
-        setError(err.message);
+        if (isMounted) setError(err.message);
       } finally {
-        setLoading(false);
+        if (isMounted) setLoading(false);
       }
-    }
+    };
+
     fetchProducts();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const slide = (dir) => {
@@ -50,12 +57,25 @@ const Bestsellers = () => {
   if (error) return <div className={styles.error}>خطا: {error}</div>;
 
   return (
-    <div className={styles.bestsellersContainer}>
+    <section
+      className={styles.bestsellersContainer}
+      aria-labelledby="bestsellers-title"
+    >
       {/* HEADER */}
       <div className={styles.header}>
         <div className={styles.titleContainer}>
-          <h2 className={styles.title}>محصولات پرفروش</h2>
-          <MdTrendingUp className={styles.icon} />
+          <span className={styles.iconBadge} aria-hidden="true">
+            <MdTrendingUp />
+          </span>
+          <div className={styles.headingText}>
+            <span className={styles.kicker}>انتخاب مشتریان</span>
+            <h2 id="bestsellers-title" className={styles.title}>
+              محصولات پرفروش
+            </h2>
+            <p className={styles.subtitle}>
+              محبوب‌ترین لباس‌ها و اکسسوری‌های راد گالری
+            </p>
+          </div>
         </div>
         <Link to="/shop" className={styles.shopLink}>
           مشاهده همه محصولات
@@ -83,7 +103,7 @@ const Bestsellers = () => {
         <div className={styles.slider}>
           {loading
             ? // نمایش اسکلتون‌ها در حالت لودینگ
-              Array(5)
+              Array(3)
                 .fill(0)
                 .map((_, index) => (
                   <div key={index} className={styles.slideItem}>
@@ -98,7 +118,7 @@ const Bestsellers = () => {
               ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

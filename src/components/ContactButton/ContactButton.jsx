@@ -6,7 +6,6 @@ import {
   FaPhoneAlt,
   FaInstagram,
 } from "react-icons/fa";
-import etaIcon from "../../assets/eta.png";
 import styles from "./ContactButton.module.css";
 
 const ContactButton = () => {
@@ -15,7 +14,13 @@ const ContactButton = () => {
 
   return (
     <div className={`${styles.contactContainer} ${open ? styles.open : ""}`}>
-      <button className={styles.contactMainButton} onClick={toggleOptions}>
+      <button
+        type="button"
+        className={styles.contactMainButton}
+        onClick={toggleOptions}
+        aria-expanded={open}
+        aria-label="راه‌های تماس با ما"
+      >
         <span>تماس با ما</span>
       </button>
 
@@ -24,8 +29,11 @@ const ContactButton = () => {
         target="_blank"
         rel="noopener noreferrer"
         className={`${styles.contactOption} ${styles.option1}`}
+        aria-label="تلگرام راد گالری"
+        aria-hidden={!open}
+        tabIndex={open ? 0 : -1}
       >
-        <FaTelegramPlane size={22} />
+        <FaTelegramPlane size={22} aria-hidden="true" />
       </a>
 
       <a
@@ -33,15 +41,21 @@ const ContactButton = () => {
         target="_blank"
         rel="noopener noreferrer"
         className={`${styles.contactOption} ${styles.option2}`}
+        aria-label="واتساپ راد گالری"
+        aria-hidden={!open}
+        tabIndex={open ? 0 : -1}
       >
-        <FaWhatsapp size={22} />
+        <FaWhatsapp size={22} aria-hidden="true" />
       </a>
 
       <a
         href="tel:989174189802"
         className={`${styles.contactOption} ${styles.option3}`}
+        aria-label="تماس تلفنی با راد گالری"
+        aria-hidden={!open}
+        tabIndex={open ? 0 : -1}
       >
-        <FaPhoneAlt size={22} />
+        <FaPhoneAlt size={22} aria-hidden="true" />
       </a>
 
       <a
@@ -49,8 +63,11 @@ const ContactButton = () => {
         target="_blank"
         rel="noopener noreferrer"
         className={`${styles.contactOption} ${styles.option4}`}
+        aria-label="اینستاگرام راد گالری"
+        aria-hidden={!open}
+        tabIndex={open ? 0 : -1}
       >
-        <FaInstagram size={22} />
+        <FaInstagram size={22} aria-hidden="true" />
       </a>
     </div>
   );

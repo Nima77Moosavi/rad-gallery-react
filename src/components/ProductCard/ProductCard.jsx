@@ -148,7 +148,6 @@ const ProductCard = ({ product }) => {
         className={styles.cardLink}
         itemProp="url"
         title={`مشاهده جزئیات ${title}`}
-        aria-label={`مشاهده جزئیات ${title}`}
       >
         <div className={styles.imageWrap}>
           <img

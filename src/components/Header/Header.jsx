@@ -24,17 +24,39 @@ const Header = () => {
       
       {/* کادر شبکه‌های اجتماعی */}
       <div className={styles.socialContainer}>
-        <a href="tel:989174189802" className={styles.socialLink}>
-          <FaPhone className={styles.socialIcon} />
+        <a
+          href="tel:989174189802"
+          className={styles.socialLink}
+          aria-label="تماس تلفنی با راد گالری"
+        >
+          <FaPhone className={styles.socialIcon} aria-hidden="true" />
         </a>
-        <a href="https://wa.me/989174189802" className={styles.socialLink}>
-          <FaWhatsapp className={styles.socialIcon} />
+        <a
+          href="https://wa.me/989174189802"
+          className={styles.socialLink}
+          aria-label="گفت‌وگو در واتساپ"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <FaWhatsapp className={styles.socialIcon} aria-hidden="true" />
         </a>
-        <a href="https://instagram.com/rad_gallery_" className={styles.socialLink}>
-          <FaInstagram className={styles.socialIcon} />
+        <a
+          href="https://instagram.com/rad_gallery_"
+          className={styles.socialLink}
+          aria-label="اینستاگرام راد گالری"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <FaInstagram className={styles.socialIcon} aria-hidden="true" />
         </a>
-        <a href="https://eitaa.com/radgallery" className={styles.socialLink} alt="ایتا">
-          <FaTelegram className={styles.socialIcon} />
+        <a
+          href="https://eitaa.com/radgallery"
+          className={styles.socialLink}
+          aria-label="ایتا راد گالری"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <FaTelegram className={styles.socialIcon} aria-hidden="true" />
         </a>
       </div>
     </div>
