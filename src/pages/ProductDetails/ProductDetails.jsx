@@ -14,6 +14,7 @@ import ProductRating from "./ProductRating/ProductRating";
 import PriceBox from "./PriceBox/PriceBox";
 import IconsBox from "./IconsBox/IconsBox";
 import ReviewForm from "./ReviewForm/ReviewForm";
+import { getShippingOptionLabel } from "../../utils/shipping";
 
 const SHORTENING_COST = 250000;
 
@@ -202,6 +203,7 @@ const ProductDetails = () => {
               selectedShortening={selectedShortening}
               onShorteningChange={setSelectedShortening}
               shorteningCost={SHORTENING_COST}
+              shippingLabel={getShippingOptionLabel(product.shipping_option)}
               onAddToCart={handleAddToCart}
               disabled={
                 !selectedColor ||

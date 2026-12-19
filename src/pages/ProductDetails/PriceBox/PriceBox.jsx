@@ -1,5 +1,5 @@
 import React from 'react';
-import { BsBoxSeam } from "react-icons/bs";
+import { BsBoxSeam, BsTruck } from "react-icons/bs";
 import styles from "./PriceBox.module.css";
 
 const PriceBox = ({
@@ -14,6 +14,7 @@ const PriceBox = ({
   selectedShortening = "",
   onShorteningChange = () => {},
   shorteningCost = 250000,
+  shippingLabel,
   onAddToCart,
   disabled
 }) => {
@@ -112,6 +113,15 @@ const PriceBox = ({
         </div>
         <div className={styles.priceTag}>{price} تومان</div>
       </div>
+
+      {/* بخش اطلاعات ارسال */}
+      {shippingLabel && (
+        <div className={styles.shippingInfo}>
+          <BsTruck className={styles.shippingIcon} aria-hidden="true" />
+          <span className={styles.shippingLabel}>ارسال:</span>
+          <span className={styles.shippingText}>{shippingLabel}</span>
+        </div>
+      )}
 
       {/* دکمه افزودن به سبد خرید */}
       <button
