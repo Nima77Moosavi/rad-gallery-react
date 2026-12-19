@@ -42,12 +42,8 @@ const ProductDetails = () => {
 
   const formatPrice = (price) => new Intl.NumberFormat("fa-IR").format(price);
 
-  // Once we have the product, pull its single variant
+  // Once we have the product, pull its first variant
   const variant = product?.variants?.[0] || null;
-
-  const finalPrice = selectedVariant
-    ? Number(selectedVariant.price) + (selectedShortening ? SHORTENING_COST : 0)
-    : null;
 
   // Get all unique colors and sizes from all variants
   const allAttributes = product?.variants?.flatMap((v) => v.attributes) || [];
@@ -62,23 +58,65 @@ const ProductDetails = () => {
     ),
   ];
 
+  const needsColor = availableColors.length > 0;
+  const needsSize = availableSizes.length > 0;
+  const isSelectionComplete =
+    (!needsColor || Boolean(selectedColor)) &&
+    (!needsSize || Boolean(selectedSize));
+
+  const missingSelections = [];
+  if (needsColor && !selectedColor) missingSelections.push("رنگ");
+  if (needsSize && !selectedSize) missingSelections.push("سایز");
+  const selectionHint = missingSelections.length
+    ? `لطفا ${missingSelections.join(" و ")} را انتخاب کنید`
+    : "این ترکیب رنگ و سایز موجود نیست";
+
+  // قیمت پایه از اولین/کمترین واریانت نمایش داده می‌شود تا قبل از انتخاب هم قیمت دیده شود
+  const variantPrices = (product?.variants || [])
+    .map((item) => Number(item.price))
+    .filter((price) => Number.isFinite(price));
+  const fallbackPrice = Number(product?.price);
+  const basePrice = variantPrices.length
+    ? Math.min(...variantPrices)
+    : Number.isFinite(fallbackPrice)
+      ? fallbackPrice
+      : null;
+  const activePrice = selectedVariant
+    ? Number(selectedVariant.price)
+    : basePrice;
+  const finalPrice =
+    activePrice !== null && Number.isFinite(activePrice)
+      ? activePrice + (selectedShortening ? SHORTENING_COST : 0)
+      : null;
+
   // Find the variant matching selected color and size
   useEffect(() => {
-    if (!selectedColor || !selectedSize || !product?.variants) {
+    if (!isSelectionComplete || !product?.variants) {
       setSelectedVariant(null);
       return;
     }
     const match = product.variants.find((v) => {
-      const colorMatch = v.attributes.some(
-        (a) => a.attribute === "رنگ" && a.value === selectedColor
-      );
-      const sizeMatch = v.attributes.some(
-        (a) => a.attribute === "سایز" && a.value === selectedSize
-      );
+      const colorMatch =
+        !needsColor ||
+        v.attributes.some(
+          (a) => a.attribute === "رنگ" && a.value === selectedColor
+        );
+      const sizeMatch =
+        !needsSize ||
+        v.attributes.some(
+          (a) => a.attribute === "سایز" && a.value === selectedSize
+        );
       return colorMatch && sizeMatch;
     });
     setSelectedVariant(match || null);
-  }, [selectedColor, selectedSize, product]);
+  }, [
+    selectedColor,
+    selectedSize,
+    product,
+    isSelectionComplete,
+    needsColor,
+    needsSize,
+  ]);
 
   // Sync “liked” state
   useEffect(() => {
@@ -108,8 +146,12 @@ const ProductDetails = () => {
 
   // Add to cart with the single variant ID
   const handleAddToCart = async () => {
-    if (!selectedColor || !selectedSize || !selectedVariant) {
-      setError("لطفا رنگ و سایز را انتخاب کنید");
+    if (!isSelectionComplete || !selectedVariant) {
+      setError(
+        isSelectionComplete
+          ? "این ترکیب رنگ و سایز موجود نیست"
+          : selectionHint
+      );
       return;
     }
     try {
@@ -124,11 +166,13 @@ const ProductDetails = () => {
             quantity: i.quantity,
           })) || [];
 
-      const idx = items.findIndex((i) => i.product_variant_id === variant.id);
+      const idx = items.findIndex(
+        (i) => i.product_variant_id === selectedVariant.id
+      );
       if (idx >= 0) {
         items[idx].quantity += 1;
       } else {
-        items.push({ product_variant_id: variant.id, quantity: 1 });
+        items.push({ product_variant_id: selectedVariant.id, quantity: 1 });
       }
 
       await axiosInstance.patch(`${API_URL}api/store/cart/`, { items });
@@ -186,13 +230,13 @@ const ProductDetails = () => {
         <div className={styles.container}>
           <div className={styles.leftSidebar}>
             <PriceBox
-              price={finalPrice !== null ? formatPrice(finalPrice) : "-"}
+              price={finalPrice !== null ? formatPrice(finalPrice) : "تماس بگیرید"}
               inventoryText={
                 selectedVariant
                   ? selectedVariant.stock > 0
                     ? `تنها ${selectedVariant.stock} عدد در انبار باقی مانده`
                     : "ناموجود"
-                  : "لطفا رنگ و سایز را انتخاب کنید"
+                  : selectionHint
               }
               sizes={availableSizes}
               colors={availableColors}
@@ -206,8 +250,7 @@ const ProductDetails = () => {
               shippingLabel={getShippingOptionLabel(product.shipping_option)}
               onAddToCart={handleAddToCart}
               disabled={
-                !selectedColor ||
-                !selectedSize ||
+                !isSelectionComplete ||
                 !selectedVariant ||
                 selectedVariant.stock < 1
               }
