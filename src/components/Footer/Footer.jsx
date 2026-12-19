@@ -22,7 +22,7 @@ const Footer = () => {
     <footer className={styles.container}>
       <div className={styles.adresses}>
         <h2 className={styles.title}>آدرس حضوری</h2>
-        <p>کارگاه تولیدی: اصفهان، شهرک نگین، خیابان صدر شمالی، کوچه امید</p>
+        <p>کارگاه تولیدی: اصفهان، شهرک نگین، خیابان صدر شمالی، خیابان معرفت، خیابان اندیشه</p>
       </div>
 
       <div className={styles.contactUs}>

@@ -62,7 +62,7 @@ const HOME_JSON_LD = {
       priceRange: "$$",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "شهرک نگین، خیابان صدر شمالی، کوچه امید",
+        streetAddress: "شهرک نگین، خیابان صدر شمالی، خیابان معرفت، خیابان اندیشه",
         addressLocality: "اصفهان",
         addressRegion: "اصفهان",
         addressCountry: "IR",
