@@ -7,6 +7,14 @@ import ProductCard from "../../components/ProductCard/ProductCard";
 import ProductCardSkeleton from "../../components/ProductCard/ProductCard.Skeleton";
 import styles from "./Shop.module.css";
 import { API_URL } from "../../config";
+import { normalizeDigits } from "../../utils/phone";
+
+const PRICE_PRESETS = [
+  { label: "زیر ۱ میلیون", min: "", max: "1000000" },
+  { label: "۱ تا ۳ میلیون", min: "1000000", max: "3000000" },
+  { label: "۳ تا ۶ میلیون", min: "3000000", max: "6000000" },
+  { label: "بالای ۶ میلیون", min: "6000000", max: "" },
+];
 
 const buildNestedCollections = (flatCollections) => {
   if (!flatCollections || flatCollections.length === 0) return [];
@@ -38,9 +46,21 @@ const Shop = () => {
   const [hasMore, setHasMore] = useState(true);
   const [showFilters, setShowFilters] = useState(false);
   const [expandedCollections, setExpandedCollections] = useState({});
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+  const [priceError, setPriceError] = useState("");
 
   const [searchParams, setSearchParams] = useSearchParams();
   const activeOrder = searchParams.get("order_by") || "price";
+  const appliedMinPrice = searchParams.get("min_price") || "";
+  const appliedMaxPrice = searchParams.get("max_price") || "";
+  const hasPriceFilter = Boolean(appliedMinPrice || appliedMaxPrice);
+
+  useEffect(() => {
+    setMinPrice(appliedMinPrice);
+    setMaxPrice(appliedMaxPrice);
+    setPriceError("");
+  }, [appliedMinPrice, appliedMaxPrice]);
 
   useEffect(() => {
     if (!searchParams.get("order_by")) {
@@ -232,6 +252,156 @@ const Shop = () => {
     setShowFilters(false);
   };
 
+  const handlePriceInput = (setter) => (event) => {
+    const value = normalizeDigits(event.target.value)
+      .replace(/\D/g, "")
+      .slice(0, 12);
+    setter(value);
+    setPriceError("");
+  };
+
+  const applyPriceFilter = (nextMin, nextMax) => {
+    const normalizedMin = normalizeDigits(nextMin ?? "").replace(/\D/g, "");
+    const normalizedMax = normalizeDigits(nextMax ?? "").replace(/\D/g, "");
+    const min = normalizedMin === "" ? null : Number(normalizedMin);
+    const max = normalizedMax === "" ? null : Number(normalizedMax);
+
+    if (min !== null && max !== null && min > max) {
+      setPriceError("حداقل قیمت نباید بیشتر از حداکثر قیمت باشد");
+      return;
+    }
+
+    setMinPrice(normalizedMin);
+    setMaxPrice(normalizedMax);
+    setPriceError("");
+
+    const newParams = new URLSearchParams(searchParams);
+    if (min !== null) {
+      newParams.set("min_price", String(min));
+    } else {
+      newParams.delete("min_price");
+    }
+    if (max !== null) {
+      newParams.set("max_price", String(max));
+    } else {
+      newParams.delete("max_price");
+    }
+
+    if (newParams.toString() !== searchParams.toString()) {
+      setSearchParams(newParams);
+      setPage(1);
+      setProducts([]);
+    } else if (page !== 1) {
+      setPage(1);
+      setProducts([]);
+    }
+    setShowFilters(false);
+  };
+
+  const handlePriceSubmit = (event) => {
+    event.preventDefault();
+    applyPriceFilter(minPrice, maxPrice);
+  };
+
+  const clearPriceFilter = () => {
+    setMinPrice("");
+    setMaxPrice("");
+    setPriceError("");
+
+    if (!hasPriceFilter) return;
+
+    const newParams = new URLSearchParams(searchParams);
+    newParams.delete("min_price");
+    newParams.delete("max_price");
+    setSearchParams(newParams);
+    setPage(1);
+    setProducts([]);
+    setShowFilters(false);
+  };
+
+  const renderPriceFilter = () => (
+    <div className={styles.filterSection}>
+      <h2 className={styles.sectionTitle}>
+        <FiChevronDown aria-hidden="true" />
+        محدوده قیمت
+      </h2>
+
+      <form className={styles.priceForm} onSubmit={handlePriceSubmit} noValidate>
+        <div className={styles.priceInputs}>
+          <label className={styles.priceField}>
+            <span>از (تومان)</span>
+            <input
+              type="text"
+              inputMode="numeric"
+              className={styles.priceInput}
+              value={minPrice}
+              onChange={handlePriceInput(setMinPrice)}
+              placeholder="0"
+              aria-label="حداقل قیمت به تومان"
+            />
+          </label>
+          <label className={styles.priceField}>
+            <span>تا (تومان)</span>
+            <input
+              type="text"
+              inputMode="numeric"
+              className={styles.priceInput}
+              value={maxPrice}
+              onChange={handlePriceInput(setMaxPrice)}
+              placeholder="0"
+              aria-label="حداکثر قیمت به تومان"
+            />
+          </label>
+        </div>
+
+        {priceError && (
+          <p className={styles.priceError} role="alert">
+            {priceError}
+          </p>
+        )}
+
+        <div className={styles.priceActions}>
+          <button type="submit" className={styles.applyPriceButton}>
+            اعمال قیمت
+          </button>
+          {hasPriceFilter && (
+            <button
+              type="button"
+              className={styles.clearPriceButton}
+              onClick={clearPriceFilter}
+            >
+              حذف
+            </button>
+          )}
+        </div>
+      </form>
+
+      <div
+        className={styles.pricePresets}
+        role="group"
+        aria-label="محدوده‌های قیمت پیشنهادی"
+      >
+        {PRICE_PRESETS.map((preset) => {
+          const isActive =
+            appliedMinPrice === preset.min && appliedMaxPrice === preset.max;
+          return (
+            <button
+              key={preset.label}
+              type="button"
+              className={`${styles.pricePreset} ${
+                isActive ? styles.pricePresetActive : ""
+              }`}
+              onClick={() => applyPriceFilter(preset.min, preset.max)}
+              aria-pressed={isActive}
+            >
+              {preset.label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+
   const observer = useRef();
   const lastProductElementRef = useCallback(
     (node) => {
@@ -282,7 +452,9 @@ const Shop = () => {
                   )}
                 </div>
               </div>
-              
+
+              {renderPriceFilter()}
+
               <div className={styles.filterSection}>
                 <h2 className={styles.sectionTitle}>
                   <FiChevronDown aria-hidden="true" />
@@ -377,7 +549,9 @@ const Shop = () => {
                   )}
                 </div>
               </div>
-              
+
+              {renderPriceFilter()}
+
               <div className={styles.filterSection}>
                 <h2 className={styles.sectionTitle}>
                   <FiChevronDown aria-hidden="true" />

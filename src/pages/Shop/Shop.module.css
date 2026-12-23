@@ -181,6 +181,175 @@
   flex-direction: column;
 }
 
+.filterSection + .filterSection {
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid #eeeeee;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+  color: #3f342e;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.sectionTitle svg {
+  flex-shrink: 0;
+  color: var(--green-color);
+  font-size: 1rem;
+}
+
+.priceForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+}
+
+.priceInputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.priceField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.priceField span {
+  color: #7d7069;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.priceInput {
+  width: 100%;
+  height: 38px;
+  padding: 0 0.55rem;
+  border: 1px solid #ddd6cf;
+  border-radius: 8px;
+  outline: none;
+  background-color: #ffffff;
+  color: var(--text-color, #4f4039);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+  direction: ltr;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.priceInput:focus {
+  border-color: var(--green-color);
+  box-shadow: 0 0 0 3px rgba(47, 139, 112, 0.12);
+}
+
+.priceError {
+  margin: 0;
+  color: #b3261e;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.priceActions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.applyPriceButton,
+.clearPriceButton {
+  min-height: 38px;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  font-family: inherit;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.applyPriceButton {
+  flex: 1;
+  border: 1px solid var(--green-color);
+  background-color: var(--green-color);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.applyPriceButton:hover {
+  border-color: var(--green-dark);
+  background-color: var(--green-dark);
+}
+
+.clearPriceButton {
+  border: 1px solid #e3ddd6;
+  background-color: #ffffff;
+  color: #756860;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.clearPriceButton:hover {
+  border-color: rgba(47, 139, 112, 0.45);
+  background-color: var(--green-light, #e8f5f0);
+  color: var(--green-dark);
+}
+
+.pricePresets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+}
+
+.pricePreset {
+  padding: 0.4rem 0.45rem;
+  border: 1px solid #e6e0d9;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #675a53;
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.pricePreset:hover {
+  border-color: rgba(47, 139, 112, 0.4);
+  background-color: rgba(47, 139, 112, 0.06);
+  color: var(--green-dark);
+}
+
+.pricePresetActive,
+.pricePresetActive:hover {
+  border-color: var(--green-color);
+  background-color: var(--green-light, #e8f5f0);
+  color: var(--green-dark);
+  font-weight: 800;
+}
+
+.priceInput:focus-visible,
+.applyPriceButton:focus-visible,
+.clearPriceButton:focus-visible,
+.pricePreset:focus-visible {
+  outline: 2px solid var(--green-color);
+  outline-offset: 2px;
+}
+
 .collections,
 .sort {
   margin-bottom: 30px;
