@@ -1,17 +1,11 @@
-:root {
-  --primary-color: #2563eb;
-  --secondary-color: #1e40af;
+.priceCard {
   --success-color: #16a34a;
   --light-gray: #f3f4f6;
   --medium-gray: #e5e7eb;
   --dark-gray: #6b7280;
   --text-color: #374151;
   --border-color: #d1d5db;
-  --hover-color: #f9fafb;
   --selected-color: #f0f0f0;
-}
-
-.priceCard {
   background: #ffffff;
   width: 95%;
   max-width: 420px;
