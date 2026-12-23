@@ -19,7 +19,10 @@ const Collections = () => {
         const data = await fetchJson(`${API_URL}api/store/collections/`);
         if (Array.isArray(data) && isMounted) {
           const parentCollections = data.filter(
-            (collection) => collection.parent === null
+            (collection) =>
+              collection.parent === null &&
+              collection.id !== 4 &&
+              collection.title?.trim() !== "کیف و کفش"
           );
           setCollections(parentCollections);
         }
@@ -55,7 +58,7 @@ const Collections = () => {
           دسته‌بندی محصولات
         </h2>
         <p className={styles.subtitle}>
-          از لباس نوجوان و بزرگسال تا لباس مجلسی، عبادات و کیف و کفش را
+          از پوشاک نوجوان و بزرگسال تا لباس مجلسی، عبادات و ست مادر و کودک را
           سریع‌تر پیدا کنید.
         </p>
       </header>

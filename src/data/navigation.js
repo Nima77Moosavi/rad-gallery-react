@@ -3,7 +3,6 @@ export const CATEGORY_ITEMS = [
   { to: "/bozorgsal", label: "بزرگسال" },
   { to: "/madarkodak", label: "مادر و کودک" },
   { to: "/ebadat", label: "عبادات" },
-  { to: "/kifkafsh", label: "کیف و کفش" },
   { to: "/collections", label: "همه دسته‌بندی‌ها" },
 ];
 

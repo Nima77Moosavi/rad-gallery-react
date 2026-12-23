@@ -724,9 +724,8 @@ export const localArticles = [
       </p>
       <p>
         اگر برای سایر اعضای خانواده هم به لباس نیاز دارید، مجموعه‌های
-        <a href="/bozorgsal">بزرگسال</a>،
-        <a href="/madarkodak">مادر و کودک</a> و
-        <a href="/kifkafsh">کیف و کفش</a>
+        <a href="/bozorgsal">بزرگسال</a> و
+        <a href="/madarkodak">مادر و کودک</a>
         راد گالری نیز در دسترس هستند. برای انتخاب کادو هم می‌توانید از
         <a href="/gift-selector">راهنمای انتخاب کادو</a> کمک بگیرید.
       </p>

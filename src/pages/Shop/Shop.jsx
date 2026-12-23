@@ -139,7 +139,11 @@ const Shop = () => {
         if (!response.ok) throw new Error("مشکل در دریافت مجموعه‌ها");
         const data = await response.json();
         if (!isMounted) return;
-        setNestedCollections(buildNestedCollections(data));
+        const visibleCollections = (Array.isArray(data) ? data : data.results || []).filter(
+          (collection) =>
+            collection.id !== 4 && collection.title?.trim() !== "کیف و کفش"
+        );
+        setNestedCollections(buildNestedCollections(visibleCollections));
       } catch (err) {
         console.error("Error fetching collections:", err);
         if (isMounted) setError(err.message);

@@ -9,7 +9,6 @@ const CollectionCard = ({ collection }) => {
       case 1: return '/bozorgsal';
       case 6: return '/madarkodak';
       case 7: return '/ebadat';
-      case 4: return '/kifkafsh';
       default: return `/collections/${collection.id}`;
     }
   };

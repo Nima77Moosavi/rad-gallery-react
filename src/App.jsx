@@ -46,7 +46,6 @@ const MadarKodak = lazy(() =>
   import("./pages/CollectionProducts/MadarKodak.jsx")
 );
 const Ebadat = lazy(() => import("./pages/CollectionProducts/Ebadat.jsx"));
-const KifKafsh = lazy(() => import("./pages/CollectionProducts/KifKafsh.jsx"));
 
 // User panel pages (code-split)
 const UserPanel = lazy(() => import("./pages/UserPanel/UserPanel.jsx"));
@@ -100,7 +99,10 @@ const App = () => {
           <Route path="/bozorgsal" element={<Bozorgsal />} />
           <Route path="/madarkodak" element={<MadarKodak />} />
           <Route path="/ebadat" element={<Ebadat />} />
-          <Route path="/kifkafsh" element={<KifKafsh />} />
+          <Route
+            path="/kifkafsh"
+            element={<Navigate to="/collections" replace />}
+          />
 
           {/* Protected UserPanel Routes */}
           <Route

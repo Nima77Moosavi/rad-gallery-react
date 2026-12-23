@@ -4,7 +4,7 @@ export const SITE_URL = "https://rad-gallery-isf.ir";
 export const SITE_NAME = "راد گالری";
 export const DEFAULT_TITLE = "راد گالری | پوشاک نوجوان، بزرگسال و کودک";
 export const DEFAULT_DESCRIPTION =
-  "فروشگاه پوشاک راد گالری؛ لباس نوجوان دختر و پسر، بزرگسال، مادر و کودک، کیف و کفش و اکسسوری با ارسال به سراسر ایران.";
+  "فروشگاه پوشاک راد گالری؛ لباس نوجوان دختر و پسر، بزرگسال، مادر و کودک و اکسسوری با ارسال به سراسر ایران.";
 
 // تبدیل مسیرهای نسبی به آدرس کامل برای تگ‌های Open Graph و Schema
 export const absoluteUrl = (url) => {

@@ -24,7 +24,6 @@ const CATEGORY_ROUTES = [
   "/bozorgsal",
   "/madarkodak",
   "/ebadat",
-  "/kifkafsh",
 ];
 
 const HeaderDesktop = () => {
