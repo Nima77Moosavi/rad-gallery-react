@@ -124,7 +124,27 @@
   }
 
   .cardsContainer {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
     gap: 12px;
+    margin: 0 -14px;
+    padding: 4px 14px 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 14px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .cardsContainer::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cardsContainer > a,
+  .cardsContainer > div {
+    flex: 0 0 auto;
+    width: min(74vw, 300px);
+    scroll-snap-align: start;
   }
 }
 
@@ -132,6 +152,13 @@
   .collections {
     padding: 20px 10px 22px;
     border-radius: 20px;
+  }
+
+  .cardsContainer {
+    gap: 10px;
+    margin: 0 -10px;
+    padding: 4px 10px 8px;
+    scroll-padding-inline: 10px;
   }
 
   .kicker {

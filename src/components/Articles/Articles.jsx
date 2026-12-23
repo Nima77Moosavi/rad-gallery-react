@@ -6,15 +6,16 @@ import {
   MdOutlineTimer,
 } from "react-icons/md";
 import { FiArrowLeft } from "react-icons/fi";
+import LazyImage from "../LazyImage/LazyImage";
 import styles from "./Articles.module.css";
-import { localArticles } from "../../data/articles";
+import { localArticleSummaries } from "../../data/articleSummaries";
 
 const INDEX_LABELS = ["01", "02", "03", "04", "05"];
 
 const Articles = () => {
   const articles = useMemo(
     () =>
-      [...localArticles]
+      [...localArticleSummaries]
         .sort(
           (a, b) =>
             new Date(b.publishedAt || 0).getTime() -
@@ -72,14 +73,13 @@ const Articles = () => {
           <article className={styles.feature}>
             <Link to={featuredLink} className={styles.featureMedia}>
               {featuredImage && (
-                <img
+                <LazyImage
                   src={featuredImage}
                   alt={featured.title}
                   className={styles.featureImage}
                   width="720"
                   height="450"
-                  loading="lazy"
-                  decoding="async"
+                  rootMargin="120px 0px"
                 />
               )}
               <span className={styles.featureBadge}>
@@ -140,13 +140,12 @@ const Articles = () => {
                     aria-label={article.title}
                   >
                     {image && (
-                      <img
+                      <LazyImage
                         src={image}
                         alt={article.title}
                         width="500"
                         height="313"
-                        loading="lazy"
-                        decoding="async"
+                        rootMargin="120px 0px"
                       />
                     )}
                   </Link>

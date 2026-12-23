@@ -1,8 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import LazyImage from "../LazyImage/LazyImage";
 import styles from "./CollectionCard.module.css";
 
-const CollectionCard = ({ collection }) => {
+const CollectionCard = ({ collection, priority = false }) => {
   const getCollectionLink = () => {
     switch(collection.id) {
       case 3: return '/nojavan';
@@ -17,14 +18,15 @@ const CollectionCard = ({ collection }) => {
     <Link to={getCollectionLink()} className={styles.cardLink}>
       <div className={styles.card}>
         <div className={styles.imageContainer}>
-          <img
+          <LazyImage
             src={collection.image}
             alt={`${collection.title} - دسته‌بندی محصولات راد گالری`}
             className={styles.image}
             width="400"
             height="470"
-            loading="lazy"
-            decoding="async"
+            priority={priority}
+            rootMargin="0px"
+            threshold={0.5}
           />
           {/* Overlay تیره برای خوانایی بهتر متن */}
           <div className={styles.darkOverlay}></div>

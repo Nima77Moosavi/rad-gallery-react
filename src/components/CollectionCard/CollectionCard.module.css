@@ -32,6 +32,7 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
+  background-color: #f3ebe4;
 }
 
 .image {
@@ -186,12 +187,12 @@
 @media (max-width: 768px) {
   .cardLink,
   .skeletonCard {
-    width: calc(33.333% - 8px);
+    width: min(74vw, 300px);
   }
 
   .card,
   .skeletonCard {
-    height: 220px;
+    height: 230px;
     border-radius: 18px;
   }
 
@@ -215,12 +216,12 @@
 @media (max-width: 480px) {
   .cardLink,
   .skeletonCard {
-    width: calc(50% - 5px);
+    width: min(74vw, 300px);
   }
 
   .card,
   .skeletonCard {
-    height: 190px;
+    height: 210px;
     border-radius: 16px;
   }
 

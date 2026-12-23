@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { MdNewReleases } from "react-icons/md";
 import { FiArrowLeft } from "react-icons/fi";
 import { GrFormPrevious, GrFormNext } from "react-icons/gr";
+import LazyImage from "../LazyImage/LazyImage";
 import styles from "./NewArrivals.module.css";
 import { API_URL } from "../../config";
 import { fetchJson } from "../../utils/fetchJson";
@@ -29,7 +30,7 @@ const NewArrivals = () => {
     const fetchProducts = async () => {
       try {
         const data = await fetchJson(
-          `${API_URL}api/store/products/?page_size=100`
+          `${API_URL}api/store/products/?order_by=-created_at&page_size=6`
         );
         const list = Array.isArray(data) ? data : data.results || [];
         if (isMounted) setProducts(list);
@@ -172,14 +173,13 @@ const NewArrivals = () => {
                     <article className={styles.productCard}>
                       <Link to={productLink} className={styles.cardLink}>
                         <div className={styles.imageWrap}>
-                          <img
+                          <LazyImage
                             src={image}
                             alt={`${product.title} - جدیدترین محصولات راد گالری`}
                             className={styles.productImage}
                             width="400"
                             height="450"
-                            loading="lazy"
-                            decoding="async"
+                            rootMargin="150px 0px"
                           />
                           <span className={styles.newBadge}>جدید</span>
                         </div>

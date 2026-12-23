@@ -8,8 +8,36 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#2f7f66" />
+    <link
+      rel="preload"
+      href="/fonts/estedad-arabic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/estedad-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="preconnect" href="https://api.rad-gallery-isf.ir" crossorigin />
     <link rel="preconnect" href="https://c316178.parspack.net" crossorigin />
+    <link
+      rel="preload"
+      href="https://api.rad-gallery-isf.ir/api/store/collections/"
+      as="fetch"
+      type="application/json"
+      crossorigin="anonymous"
+    />
+    <!-- تصویر اول کارت دسته‌بندی صفحه اصلی (LCP موبایل) -->
+    <link
+      rel="preload"
+      href="https://c316178.parspack.net/media/collections/photo27704557471.jpg"
+      as="image"
+      fetchpriority="high"
+    />
     <link rel="dns-prefetch" href="https://api.rad-gallery-isf.ir" />
     <link rel="dns-prefetch" href="https://trustseal.enamad.ir" />
     <meta name="robots" content="index, follow" />

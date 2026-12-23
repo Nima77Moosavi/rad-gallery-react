@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowLeft } from "react-icons/fi";
+import LazyImage from "../LazyImage/LazyImage";
 import styles from "./ProductCard.module.css";
 
 const normalizeColorValue = (value) =>
@@ -150,15 +151,15 @@ const ProductCard = ({ product, priority = false }) => {
         title={`مشاهده جزئیات ${title}`}
       >
         <div className={styles.imageWrap}>
-          <img
+          <LazyImage
             src={imageSrc}
             alt={`${title} - خرید از راد گالری`}
             className={styles.img}
             width="400"
             height="450"
-            loading={priority ? "eager" : "lazy"}
-            fetchPriority={priority ? "high" : "auto"}
-            decoding="async"
+            priority={priority}
+            rootMargin="0px"
+            threshold={0.2}
             itemProp="image"
             onError={() => setImageFailed(true)}
           />

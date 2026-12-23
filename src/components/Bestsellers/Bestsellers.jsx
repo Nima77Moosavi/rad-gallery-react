@@ -20,7 +20,7 @@ const Bestsellers = () => {
     const fetchProducts = async () => {
       try {
         const data = await fetchJson(
-          `${API_URL}api/store/products/?page_size=100`
+          `${API_URL}api/store/products/?page_size=6`
         );
         const list = Array.isArray(data) ? data : data.results || [];
         if (isMounted) setProducts(list.slice(0, 6));

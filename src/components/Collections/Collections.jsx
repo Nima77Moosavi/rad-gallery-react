@@ -71,8 +71,12 @@ const Collections = () => {
         ) : collections.length === 0 ? (
           <div className={styles.empty}>هیچ کالکشنی یافت نشد.</div>
         ) : (
-          collections.map((collection) => (
-            <CollectionCard key={collection.id} collection={collection} />
+          collections.map((collection, index) => (
+            <CollectionCard
+              key={collection.id}
+              collection={collection}
+              priority={index === 0}
+            />
           ))
         )}
       </div>

@@ -7,7 +7,7 @@ import { IoCallSharp } from "react-icons/io5";
 import { AiFillInstagram } from "react-icons/ai";
 import { RiWhatsappFill } from "react-icons/ri";
 import EnamadSeal from "../EnamadSeal/EnamadSeal";
-import { localArticles } from "../../data/articles";
+import { localArticleSummaries } from "../../data/articleSummaries";
 
 // تابع تبدیل اعداد انگلیسی به فارسی
 const toPersianNumber = (num) => {
@@ -16,7 +16,7 @@ const toPersianNumber = (num) => {
 };
 
 const Footer = () => {
-  const topArticles = localArticles.slice(0, 3);
+  const topArticles = localArticleSummaries.slice(0, 3);
 
   return (
     <footer className={styles.container}>

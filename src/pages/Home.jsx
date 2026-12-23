@@ -1,14 +1,20 @@
-import React from "react";
+import React, { lazy } from "react";
 import Header from "../components/Header/Header";
 import Collections from "../components/Collections/Collections";
 import Bestsellers from "../components/Bestsellers/Bestsellers";
-import DailyOffers from "../components/DailyOffers/DailyOffers";
-import Articles from "../components/Articles/Articles";
-import NewArrivals from "../components/NewArrivals/NewArrivals";
-import Footer from "../components/Footer/Footer";
+import DeferredSection from "../components/DeferredSection/DeferredSection";
 import styles from "./Home.module.css";
 import BannerSlider from "../components/BannerSlider/BannerSlider";
 import { SITE_NAME, SITE_URL, useSeo } from "../utils/seo";
+
+const DailyOffers = lazy(() =>
+  import("../components/DailyOffers/DailyOffers")
+);
+const Articles = lazy(() => import("../components/Articles/Articles"));
+const NewArrivals = lazy(() =>
+  import("../components/NewArrivals/NewArrivals")
+);
+const Footer = lazy(() => import("../components/Footer/Footer"));
 
 const HOME_TITLE =
   "راد گالری | خرید پوشاک زنانه، نوجوان و کودک با ارسال سراسر ایران";
@@ -114,12 +120,19 @@ const Home = () => {
       <main className={styles.content} aria-label="محصولات و مطالب راد گالری">
         <Collections />
         <Bestsellers />
-        <DailyOffers />
-        <Articles />
-        <NewArrivals />
+        <DeferredSection fallbackHeight={320}>
+          <DailyOffers />
+        </DeferredSection>
+        <DeferredSection fallbackHeight={620}>
+          <Articles />
+        </DeferredSection>
+        <DeferredSection fallbackHeight={320}>
+          <NewArrivals />
+        </DeferredSection>
       </main>
-
-      <Footer />
+      <DeferredSection fallbackHeight={420} rootMargin="400px 0px">
+        <Footer />
+      </DeferredSection>
     </div>
   );
 };

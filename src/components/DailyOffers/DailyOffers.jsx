@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { MdLocalFireDepartment, MdOutlineLocalOffer } from "react-icons/md";
 import { FiArrowLeft } from "react-icons/fi";
 import { GrFormPrevious, GrFormNext } from "react-icons/gr";
+import LazyImage from "../LazyImage/LazyImage";
 import styles from "./DailyOffers.module.css";
 import { API_URL } from "../../config";
 import { fetchJson } from "../../utils/fetchJson";
@@ -201,14 +202,13 @@ const DailyOffers = () => {
                     <article className={styles.offerCard}>
                       <Link to={productLink} className={styles.cardLink}>
                         <div className={styles.imageWrap}>
-                          <img
+                          <LazyImage
                             src={image}
                             alt={`${product.title} - تخفیف روز راد گالری`}
                             className={styles.productImage}
                             width="400"
                             height="412"
-                            loading="lazy"
-                            decoding="async"
+                            rootMargin="150px 0px"
                           />
                           <span className={styles.discountBadge}>
                             {new Intl.NumberFormat("fa-IR").format(discount)}٪
