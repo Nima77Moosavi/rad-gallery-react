@@ -20,7 +20,7 @@
   padding: clamp(1rem, 3vw, 1.8rem);
   direction: rtl;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
-  font-family: 'Yekan', 'Segoe UI', Tahoma, sans-serif;
+  font-family: inherit;
   border: 1px solid var(--medium-gray);
   box-sizing: border-box;
   overflow-wrap: anywhere;

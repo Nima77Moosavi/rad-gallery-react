@@ -46,6 +46,7 @@
   --lightbox-control-bg: rgba(0, 0, 0, 0.55);
   --lightbox-control-bg-hover: rgba(0, 0, 0, 0.78);
   --lightbox-text-color: #ffffff;
+  --font-family: "Estedad Variable", "Estedad", "Segoe UI", Tahoma, sans-serif;
 }
 /* :root {
   --primary-color: #83c5be;    
@@ -55,14 +56,22 @@
   --green-color: #006d77;
   --light-color: #ffddd2;
 } */
+html {
+    font-family: var(--font-family);
+}
+
 body {
     overflow-x: hidden;
     width: 100%;
     background-color: var(--bg-color, #fbf6f1);
     color: var(--text-color, #4f4039);
+    font-family: var(--font-family);
+    font-weight: 400;
     -webkit-box-sizing: border-box;
        -moz-box-sizing: border-box;
             box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
@@ -71,20 +80,21 @@ body {
 }
 
 
-@font-face {
-  font-family: 'Mj_Faraz';
-  src: local('Mj_Faraz'), url(./fonts/Mj_Faraz.woff2) format('woff2');
-  font-display: swap;
-}
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: "Mj_Faraz", sans-serif;
+  font-family: inherit;
   -webkit-font-feature-settings: "numr";
     font-feature-settings: "numr";
     font-variant-numeric: arabic-indic; /* استاندارد جدیدتر */
-  font-weight: 600;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 .route-loading {
