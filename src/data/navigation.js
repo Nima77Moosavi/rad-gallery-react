@@ -11,5 +11,5 @@ export const HEADER_NAV_ITEMS = [
   { to: "/collections", label: "دسته‌بندی محصولات", dropdown: true },
   { to: "/blog", label: "مقالات" },
   { to: "/faq", label: "سوالات متداول" },
-  { to: "/gift-selector", label: "کادو چی بخرم؟" },
+  { to: "/gift-selector", label: "هدیه چی بخرم؟" },
 ];

@@ -1,65 +1,371 @@
-/* GiftSelector.module.css */
+.page {
+  min-height: 100vh;
+  direction: rtl;
+  color: var(--text-color, #4f4039);
+  background-color: #fbf6f1;
+}
 
-.container {
-  max-width: 600px;
-  margin: 50px auto;
-  padding: 30px 40px;
+.main {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 10px 20px 50px;
+  box-sizing: border-box;
+}
+
+/* ===== Hero / Price range selector ===== */
+.hero {
+  max-width: 1100px;
+  margin: 8px auto 0;
+  padding: 22px 26px 24px;
+  border: 1px solid #eee4dc;
+  border-radius: 22px;
   background-color: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 30px rgba(79, 64, 57, 0.07);
   text-align: center;
 }
 
-.header {
-  font-size: 24px;
-  font-weight: bold;
-  color: var(--text-color);
-  margin-bottom: 30px;
+.title {
+  margin: 0;
+  color: var(--green-dark, #1f5d4b);
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1.6;
 }
 
-.form {
+.subtitle {
+  margin: 3px 0 18px;
+  color: #7d7069;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+.giftForm {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 20px;
+  gap: 16px;
 }
 
-.radioOption {
+.rangeOptions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  direction: rtl;
+}
+
+.rangeOption {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 80%;
-  padding: 12px 20px;
-  border: 2px solid var(--green-color);
-  color: var(--text-color);
-  border-radius: 8px;
-  font-size: 17px;
+  gap: 8px;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid #e2d8cd;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: var(--text-color, #4f4039);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: right;
   cursor: pointer;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease, color 0.2s ease;
 }
 
-.radioOption:hover {
-  background-color: var(--green-color);
-  color: #ffffff;
+.rangeOption:hover {
+  border-color: rgba(47, 139, 112, 0.45);
+  background-color: #fffdfb;
 }
 
-.radioOption input {
-  /* Optionally hide the actual radio button if you want custom look, otherwise keep it */
-  /* margin-right: 8px; */
-  accent-color: var(--green-color); /* Modern browsers: set the color of radio */
+.rangeOptionActive,
+.rangeOptionActive:hover {
+  border-color: var(--green-color, #2f8b70);
+  background-color: var(--green-light, #e8f5f0);
+  color: var(--green-dark, #1f5d4b);
+  box-shadow: inset 0 0 0 1px rgba(47, 139, 112, 0.22);
+}
+
+.rangeInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radioMark {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #c8bdb2;
+  border-radius: 50%;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.rangeOptionActive .radioMark {
+  border-color: var(--green-color, #2f8b70);
+  background-color: var(--green-color, #2f8b70);
+  box-shadow: inset 0 0 0 3px #ffffff;
+}
+
+.rangeInput:focus-visible + .radioMark {
+  outline: 2px solid var(--green-color, #2f8b70);
+  outline-offset: 2px;
+}
+
+.rangeLabel {
+  min-width: 0;
 }
 
 .submitButton {
-  background-color: var(--green-color);
-  color: #ffffff;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 20px;
   border: none;
-  padding: 12px 25px;
-  font-size: 17px;
-  border-radius: 8px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3f987b, #1f5d4b);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.6;
   cursor: pointer;
-  transition: background-color 0.3s ease;
-  margin-top: 20px;
-  width: 50%;
+  box-shadow: 0 6px 14px rgba(31, 93, 75, 0.22);
+  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.submitButton:hover {
+  filter: brightness(0.94);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(31, 93, 75, 0.28);
+}
+
+.submitButton:focus-visible {
+  outline: 2px solid var(--green-dark, #1f5d4b);
+  outline-offset: 2px;
+}
+
+/* ===== States ===== */
+.stateBox {
+  max-width: 1100px;
+  margin: 26px auto 0;
+  padding: 36px 20px;
+  border: 1px solid #eee4dc;
+  border-radius: 18px;
+  background-color: #ffffff;
+  color: #7d7069;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.9;
+  text-align: center;
+}
+
+.stateBox p {
+  margin: 0;
+}
+
+.retryButton {
+  margin-top: 12px;
+  padding: 8px 18px;
+  border: 1px solid var(--green-color, #2f8b70);
+  border-radius: 9px;
+  background-color: #ffffff;
+  color: var(--green-dark, #1f5d4b);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.retryButton:hover {
+  background-color: var(--green-color, #2f8b70);
+  color: #ffffff;
+}
+
+/* ===== Gift sections ===== */
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 32px;
+}
+
+.giftSection {
+  width: 100%;
+  min-width: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #e7ddd1;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--green-dark, #1f5d4b);
+  font-size: 1.18rem;
+  font-weight: 900;
+  line-height: 1.7;
+}
+
+.viewAll {
+  flex-shrink: 0;
+  color: var(--green-color, #2f8b70);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.viewAll:hover {
+  color: var(--green-dark, #1f5d4b);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+}
+
+.cardsGrid > article {
+  width: 100%;
+  max-width: 100%;
+}
+
+.emptyRange {
+  padding: 22px 16px;
+  border: 1px dashed #e3d7ca;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.6);
+  color: #8a7c72;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.9;
+  text-align: center;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1000px) {
+  .rangeOptions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cardsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 700px) {
+  .main {
+    padding: 8px 14px 42px;
+  }
+
+  .hero {
+    margin-top: 4px;
+    padding: 18px 14px 20px;
+    border-radius: 18px;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .subtitle {
+    margin-bottom: 14px;
+    font-size: 0.82rem;
+  }
+
+  .giftForm {
+    gap: 13px;
+  }
+
+  .rangeOptions {
+    gap: 8px;
+  }
+
+  .rangeOption {
+    min-height: 42px;
+    padding: 7px 10px;
+    font-size: 0.8rem;
+  }
+
+  .submitButton {
+    min-height: 42px;
+    font-size: 0.88rem;
+  }
+
+  .sections {
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .sectionHeader {
+    margin-bottom: 11px;
+    padding-bottom: 7px;
+  }
+
+  .sectionTitle {
+    font-size: 1.04rem;
+  }
+
+  .viewAll {
+    font-size: 0.78rem;
+  }
+
+  .cardsGrid {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    width: calc(100% + 28px);
+    margin: 0 -14px;
+    padding: 2px 14px 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cardsGrid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cardsGrid > article {
+    flex: 0 0 auto;
+    width: min(62vw, 200px);
+    max-width: none;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 420px) {
+  .rangeOption {
+    gap: 6px;
+    padding: 7px 8px;
+    font-size: 0.76rem;
+  }
+
+  .radioMark {
+    width: 15px;
+    height: 15px;
+  }
+
+  .cardsGrid > article {
+    width: min(64vw, 190px);
+  }
+}
