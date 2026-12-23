@@ -1,5 +1,6 @@
 import React, { useCallback } from "react";
 import styles from "./CollectionProducts.module.css";
+import { PRICE_RANGES } from "../../utils/priceRanges";
 
 const Filters = ({ 
   sortOption, 
@@ -33,18 +34,18 @@ const Filters = ({
       </div>
 
       <div className={styles.filterGroup}>
-        <label htmlFor="price">فیلتر قیمت:</label>
+        <label htmlFor="price">محدوده قیمت:</label>
         <select
           id="price"
           value={priceRange}
           onChange={handlePriceFilterChange}
           className={styles.select}
         >
-          <option value="all">همه قیمت‌ها</option>
-          <option value="under-50">زیر 50 هزار تومان</option>
-          <option value="50-100">50 تا 100 هزار تومان</option>
-          <option value="100-200">100 تا 200 هزار تومان</option>
-          <option value="over-200">بالای 200 هزار تومان</option>
+          {PRICE_RANGES.map((range) => (
+            <option key={range.value} value={range.value}>
+              {range.label}
+            </option>
+          ))}
         </select>
       </div>
     </div>

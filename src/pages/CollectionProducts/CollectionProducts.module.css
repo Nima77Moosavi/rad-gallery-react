@@ -74,8 +74,9 @@
   cursor: pointer;
   font-size: 15.5px;
   color: var(--text-color);
-  width: 150px;
-  min-width: 150px;
+  width: 185px;
+  min-width: 185px;
+  max-width: 100%;
 }
 
 .productsGrid {

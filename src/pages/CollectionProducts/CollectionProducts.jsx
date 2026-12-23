@@ -8,6 +8,10 @@ import Footer from "../../components/Footer/Footer";
 import SubCollections from "./SubCollections";
 import Filters from "./Filters";
 import { API_URL } from "../../config";
+import {
+  getProductPrice,
+  matchesPriceRange,
+} from "../../utils/priceRanges";
 
 const CollectionProducts = () => {
   const { collectionId } = useParams();
@@ -105,27 +109,17 @@ const CollectionProducts = () => {
 
     // Apply price filter
     if (priceRange !== "all") {
-      result = result.filter(product => {
-        const price = product.variants?.[0]?.price 
-          ? Number(product.variants[0].price) 
-          : 0;
-        
-        switch (priceRange) {
-          case "under-50": return price < 50000;
-          case "50-100": return price >= 50000 && price <= 100000;
-          case "100-200": return price > 100000 && price <= 200000;
-          case "over-200": return price > 200000;
-          default: return true;
-        }
-      });
+      result = result.filter((product) =>
+        matchesPriceRange(getProductPrice(product), priceRange)
+      );
     }
 
     // Apply sorting
     return result.sort((a, b) => {
       const dateA = new Date(a.created_at || 0);
       const dateB = new Date(b.created_at || 0);
-      const priceA = a.variants?.[0]?.price ? Number(a.variants[0].price) : 0;
-      const priceB = b.variants?.[0]?.price ? Number(b.variants[0].price) : 0;
+      const priceA = getProductPrice(a);
+      const priceB = getProductPrice(b);
 
       switch (sortOption) {
         case "newest": return dateB - dateA;
