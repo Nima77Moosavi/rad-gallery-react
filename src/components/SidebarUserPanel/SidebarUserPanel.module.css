@@ -1,127 +1,63 @@
-/* Sidebar for User Panel (Desktop Style) */
 .sidebarNav {
-  width: 250px;           /* Fixed width on desktop */
-  flex-shrink: 0;         /* Prevent the sidebar from shrinking */
-  padding: 20px;
+  width: 100%;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  direction: rtl;         /* Right-to-left content */
+  gap: 5px;
+  padding: 22px 16px;
+  direction: rtl;
   text-align: right;
-  background-color: #fff;
-  border-left: 2px solid rgba(2, 48, 71, 0.41); /* Subtle left border */
+  background-color: #ffffff;
+  border-left: 1px solid #eee4dc;
   box-sizing: border-box;
 }
+
 .sidebarNav a {
-  color: var(--text-color);
-  text-decoration: none;
-  font-size: 21px;
-  font-weight: 600;
-}
-
-/* User Information Box */
-.userInfo {
-  background-color: #fff;
-  border-radius: 18px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  padding: 15px;
-  width: 100%; /* Take full width of sidebar */
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  border: 1px solid rgba(2, 48, 71, 0.41);
-}
-
-/* Username styling */
-.username {
-  font-size: 13.5px;
-  color: #023047;
-  padding-right: 15px;
-}
-
-/* Edit Button styling */
-.editButton {
-  background-color: #40e0d0;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  padding: 5px 10px;
-  cursor: pointer;
-}
-
-.editButton:hover {
-  background-color: #096cad;
-}
-
-/* Menu Container (for Links) */
-.menuContainer {
-  background-color: #fff;
-  border-radius: 18px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  padding: 15px;
   width: 100%;
-  border: 1px solid rgba(2, 48, 71, 0.41);
-}
-
-/* Menu items container */
-.menu {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-/* Link Styles */
-.link {
-  padding: 10px 15px;
-  border-radius: 5px;
-  font-size: 21px !important;
-  cursor: pointer;
-  text-align: right;
-  transition: all 0.3s ease;
-  color: #023047;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #5f514a;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.7;
   text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.link:hover {
-  background-color: var(--green-color);
-  width: 90%;
-  color: white;
-  border-radius: 9px;
+.sidebarNav a:hover {
+  background-color: var(--green-light, #e8f5f0);
+  color: var(--green-dark, #1f5d4b);
 }
 
-/* Active Link Style (similar to hover) */
-.sidebarNav .active {
-  background-color: var(--green-color);
-  width: 90%;
-  color: #fff;
-  font-weight: 500;
-  border-radius: 9px;
-  text-decoration: none;
-  padding-right: 10px;
+.sidebarNav a.active,
+.sidebarNav a.active:hover {
+  background-color: var(--green-color, #2f8b70);
+  color: #ffffff;
+  font-weight: 800;
 }
-.active {
-  background-color: var(--primary-color);
-  width: 90%;
-  color: #fff;
-  border-radius: 9px;
-  font-weight: bold;
-  text-decoration: none;
-  padding-right: 10px;
+
+.sidebarNav a:focus-visible,
+.logoutButton:focus-visible {
+  outline: 2px solid var(--green-color, #2f8b70);
+  outline-offset: 2px;
 }
 
 .logoutButton {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  width: fit-content;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
   margin-top: 8px;
-  padding: 11px 16px;
+  padding: 10px 14px;
   border: 1px solid #f1caca;
-  border-radius: 12px;
-  background: #fff5f5;
+  border-radius: 10px;
+  background-color: #fff7f7;
   color: #c94747;
   font-family: inherit;
-  font-size: 18.5px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.7;
   text-align: right;
@@ -132,58 +68,47 @@
 
 .logoutButton svg {
   flex-shrink: 0;
-  font-size: 20.5px;
+  font-size: 16px;
 }
 
 .logoutButton:hover {
-  background: #c94747;
+  background-color: #c94747;
   border-color: #c94747;
   color: #ffffff;
 }
 
-/* Responsive adjustments for mobile devices */
 @media (max-width: 768px) {
   .sidebarNav {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
     width: 100%;
-    padding: 15px;
-    gap: 15px;
-    /* Replace the left border with a top border for mobile */
+    padding: 0;
+    overflow-x: auto;
     border-left: none;
-    border-top: 2px solid rgba(2, 48, 71, 0.41);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
 
-  .userInfo,
-  .menuContainer {
-    width: 100%;
-    margin-bottom: 15px;
+  .sidebarNav::-webkit-scrollbar {
+    display: none;
   }
 
-  .editButton {
-    margin-top: 25px;
-    padding-bottom: 10px;
-  }
-
-  .username {
-    font-size: 11.5px;
-  }
-
-  .link {
-    font-size: 11.5px;
-    padding: 8px 10px;
-  }
-
-  .sidebarNav a {
-    font-size: 17px;
+  .sidebarNav a,
+  .logoutButton {
+    flex: 0 0 auto;
+    width: auto;
+    margin-top: 0;
+    padding: 8px 13px;
+    font-size: 13.5px;
+    white-space: nowrap;
   }
 
   .logoutButton {
-    width: 100%;
-    justify-content: center;
-    font-size: 15.5px;
-    padding: 10px 14px;
+    font-size: 13px;
   }
 
   .logoutButton svg {
-    font-size: 17px;
+    font-size: 15px;
   }
 }

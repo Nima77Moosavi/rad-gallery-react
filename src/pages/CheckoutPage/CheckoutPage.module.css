@@ -38,13 +38,13 @@
   border-radius: 16px;
   background: #f8f1e9;
   color: var(--primary-color, #b98972);
-  font-size: 22px;
+  font-size: 18px;
 }
 
 .pageKicker {
   display: block;
   color: #8a817b;
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 700;
   line-height: 1.6;
 }
@@ -52,7 +52,7 @@
 .checkoutPage h2 {
   margin: 2px 0 0;
   color: var(--text-color, #5a4a42);
-  font-size: 25px;
+  font-size: 19px;
   font-weight: 900;
   line-height: 1.5;
 }
@@ -60,7 +60,7 @@
 .pageDescription {
   margin: 0;
   color: #7d7069;
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.9;
 }
@@ -72,7 +72,7 @@
   border-radius: 12px;
   background-color: #fdecea;
   color: #b3261e;
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1.8;
   text-align: center;
@@ -94,7 +94,7 @@
 .profileWarning p {
   margin: 0;
   color: var(--text-color, #5a4a42);
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.9;
 }
@@ -107,7 +107,7 @@
   border-radius: 10px;
   background-color: var(--primary-color, #b98972);
   color: #ffffff;
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 800;
   line-height: 1.6;
   text-decoration: none;
@@ -134,7 +134,7 @@
 .addressHeader h3 {
   margin: 0;
   color: var(--text-color, #5a4a42);
-  font-size: 18.5px;
+  font-size: 15.5px;
   font-weight: 900;
   line-height: 1.6;
 }
@@ -149,7 +149,7 @@
   border-radius: 10px;
   background-color: var(--green-color, #499c7f);
   color: #ffffff;
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 800;
   line-height: 1.6;
   text-decoration: none;
@@ -223,7 +223,7 @@
   flex-direction: column;
   gap: 4px;
   color: var(--text-color, #5a4a42);
-  font-size: 15.5px;
+  font-size: 13.5px;
   font-weight: 800;
   line-height: 1.8;
   overflow-wrap: anywhere;
@@ -231,7 +231,7 @@
 
 .addressText small {
   color: #5f5149;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1.9;
 }
@@ -243,7 +243,7 @@
   border-radius: 999px;
   background-color: #f8f1e9;
   color: #7d7069;
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 700;
   line-height: 1.7;
 }
@@ -260,7 +260,7 @@
 .noAddress p {
   margin: 0 0 16px;
   color: #7d7069;
-  font-size: 15.5px;
+  font-size: 13.5px;
   font-weight: 700;
   line-height: 1.8;
 }
@@ -274,7 +274,7 @@
   border-radius: 10px;
   background-color: var(--green-color, #499c7f);
   color: #ffffff;
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 800;
   line-height: 1.6;
   text-decoration: none;
@@ -297,7 +297,7 @@
   background-color: var(--green-color, #499c7f);
   color: #ffffff;
   font-family: inherit;
-  font-size: 17px;
+  font-size: 14.5px;
   font-weight: 800;
   line-height: 1.6;
   cursor: pointer;
@@ -333,28 +333,28 @@
     width: 46px;
     height: 46px;
     border-radius: 13px;
-    font-size: 19.5px;
+    font-size: 16.5px;
   }
 
   .checkoutPage h2 {
-    font-size: 21px;
+    font-size: 17px;
   }
 
   .pageDescription {
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 
   .profileWarning p {
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 
   .addressHeader h3 {
-    font-size: 17px;
+    font-size: 14.5px;
   }
 
   .addAddressButton {
     width: 100%;
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 
   .addressItem {
@@ -362,15 +362,15 @@
   }
 
   .addressText {
-    font-size: 14.5px;
+    font-size: 13px;
   }
 
   .addressText small {
-    font-size: 12.5px;
+    font-size: 11.5px;
   }
 
   .submitButton {
     width: 100%;
-    font-size: 15.5px;
+    font-size: 13.5px;
   }
 }

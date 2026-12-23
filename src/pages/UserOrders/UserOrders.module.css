@@ -38,13 +38,13 @@
   border-radius: 16px;
   background: #f8f1e9;
   color: var(--primary-color, #b98972);
-  font-size: 23px;
+  font-size: 18.5px;
 }
 
 .pageKicker {
   display: block;
   color: #8a817b;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 700;
   line-height: 1.6;
 }
@@ -52,7 +52,7 @@
 .pageTitle {
   margin: 2px 0 0;
   color: var(--text-color, #5a4a42);
-  font-size: 27px;
+  font-size: 20.5px;
   font-weight: 900;
   line-height: 1.5;
 }
@@ -60,7 +60,7 @@
 .pageDescription {
   margin: 0;
   color: #7d7069;
-  font-size: 15.5px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1.9;
 }
@@ -93,7 +93,7 @@
   background: transparent;
   color: #756860;
   font-family: inherit;
-  font-size: 15.5px;
+  font-size: 13.5px;
   font-weight: 700;
   line-height: 1.6;
   cursor: pointer;
@@ -114,7 +114,7 @@
 
 .tabButton svg {
   flex-shrink: 0;
-  font-size: 19.5px;
+  font-size: 16.5px;
 }
 
 .tabButton:hover {
@@ -144,7 +144,7 @@
 .loadingState p {
   margin: 0;
   color: #8a817b;
-  font-size: 15.5px;
+  font-size: 13.5px;
   font-weight: 600;
 }
 
@@ -172,14 +172,14 @@
   border-radius: 50%;
   background: #fdeeee;
   color: #c94747;
-  font-size: 27px;
+  font-size: 20.5px;
 }
 
 .errorState h3 {
   max-width: 500px;
   margin: 0;
   color: #b23a3a;
-  font-size: 17px;
+  font-size: 14.5px;
   font-weight: 800;
   line-height: 1.9;
 }
@@ -207,7 +207,7 @@
 }
 
 .emptyDocument {
-  font-size: 74.5px;
+  font-size: 56.5px;
   stroke-width: 1.3;
 }
 
@@ -223,7 +223,7 @@
   border-radius: 50%;
   background: #f8f1e9;
   color: var(--primary-color, #b98972);
-  font-size: 18.5px;
+  font-size: 15.5px;
   box-shadow: 0 4px 12px rgba(90, 74, 66, 0.14);
 }
 
@@ -249,7 +249,7 @@
 .emptyState h3 {
   margin: 0;
   color: #3f3935;
-  font-size: 20.5px;
+  font-size: 16.5px;
   font-weight: 900;
   line-height: 1.7;
 }
@@ -258,7 +258,7 @@
   max-width: 480px;
   margin: 10px 0 0;
   color: #8a817b;
-  font-size: 15.5px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 2;
 }
@@ -282,7 +282,7 @@
   padding: 10px 26px;
   border-radius: 999px;
   font-family: inherit;
-  font-size: 15.5px;
+  font-size: 13.5px;
   font-weight: 800;
   line-height: 1.6;
   text-decoration: none;
@@ -355,7 +355,7 @@
 
 .orderCode {
   color: var(--text-color, #5a4a42);
-  font-size: 17px;
+  font-size: 14.5px;
   font-weight: 900;
   line-height: 1.7;
 }
@@ -366,7 +366,7 @@
   flex-wrap: wrap;
   gap: 8px;
   color: #7d7069;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1.7;
 }
@@ -387,7 +387,7 @@
 
 .orderDate svg {
   flex-shrink: 0;
-  font-size: 14.5px;
+  font-size: 13px;
 }
 
 .statusBadge {
@@ -397,7 +397,7 @@
   padding: 6px 14px;
   border: 1px solid transparent;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 800;
   line-height: 1.6;
   white-space: nowrap;
@@ -405,7 +405,7 @@
 
 .statusBadge svg {
   flex-shrink: 0;
-  font-size: 15.5px;
+  font-size: 13.5px;
 }
 
 .status_pending {
@@ -473,7 +473,7 @@
   border-radius: 13px;
   background: #f8f1e9;
   color: var(--primary-color, #b98972);
-  font-size: 23px;
+  font-size: 18.5px;
 }
 
 .itemImage img {
@@ -493,7 +493,7 @@
 .itemTitle {
   margin: 0;
   color: var(--text-color, #5a4a42);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.8;
   overflow-wrap: anywhere;
@@ -501,14 +501,14 @@
 
 .itemMeta {
   color: #8a817b;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1.7;
 }
 
 .itemQuantity {
   color: #6b5b52;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 700;
   line-height: 1.7;
 }
@@ -516,7 +516,7 @@
 .itemPrice {
   flex-shrink: 0;
   color: var(--green-color, #499c7f);
-  font-size: 15.5px;
+  font-size: 13.5px;
   font-weight: 800;
   line-height: 1.7;
   white-space: nowrap;
@@ -526,7 +526,7 @@
   margin: 0;
   padding: 18px 20px;
   color: #8a817b;
-  font-size: 14.5px;
+  font-size: 13px;
   line-height: 1.9;
 }
 
@@ -547,14 +547,14 @@
   flex-wrap: wrap;
   gap: 10px;
   color: #8a817b;
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.7;
 }
 
 .orderTotal strong {
   color: var(--green-color, #499c7f);
-  font-size: 17.5px;
+  font-size: 15px;
   font-weight: 900;
 }
 
@@ -575,7 +575,7 @@
   background: #fffdfb;
   color: #a56f54;
   font-family: inherit;
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 800;
   line-height: 1.6;
   cursor: pointer;
@@ -584,7 +584,7 @@
 }
 
 .detailsButton svg {
-  font-size: 17px;
+  font-size: 14.5px;
 }
 
 .detailsButton:hover {
@@ -604,7 +604,7 @@
   background: #fff5f5;
   color: #b23a3a;
   font-family: inherit;
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 800;
   line-height: 1.6;
   cursor: pointer;
@@ -614,7 +614,7 @@
 
 .cardDeleteButton svg,
 .deleteOrderButton svg {
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .cardDeleteButton:hover,
@@ -657,7 +657,7 @@
   border-radius: 50%;
   background: #ffffff;
   color: var(--text-color, #5a4a42);
-  font-size: 20.5px;
+  font-size: 16.5px;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease,
     transform 0.2s ease;
@@ -672,7 +672,7 @@
 .detailsTitle {
   margin: 0;
   color: var(--text-color, #5a4a42);
-  font-size: 25px;
+  font-size: 19px;
   font-weight: 900;
   line-height: 1.5;
 }
@@ -697,14 +697,14 @@
 
 .metaLabel {
   color: #8a817b;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1.6;
 }
 
 .metaValue {
   color: var(--text-color, #5a4a42);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 900;
   line-height: 1.7;
 }
@@ -725,7 +725,7 @@
 .sectionHeading {
   margin: 0;
   color: var(--text-color, #5a4a42);
-  font-size: 17px;
+  font-size: 14.5px;
   font-weight: 900;
   line-height: 1.7;
 }
@@ -752,7 +752,7 @@
   align-items: center;
   gap: 7px;
   color: #8a817b;
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.7;
 }
@@ -760,7 +760,7 @@
 .detailLabel svg {
   flex-shrink: 0;
   color: var(--primary-color, #b98972);
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .detailValue {
@@ -768,7 +768,7 @@
   flex-direction: column;
   gap: 3px;
   color: var(--text-color, #5a4a42);
-  font-size: 15.5px;
+  font-size: 13.5px;
   font-weight: 800;
   line-height: 1.9;
   overflow-wrap: anywhere;
@@ -776,7 +776,7 @@
 
 .detailValue small {
   color: #8a817b;
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 600;
 }
 
@@ -789,14 +789,14 @@
   border-radius: 12px;
   background: #fdeeee;
   color: #b23a3a;
-  font-size: 15.5px;
+  font-size: 13.5px;
   font-weight: 800;
   line-height: 1.8;
 }
 
 .cancelledNotice svg {
   flex-shrink: 0;
-  font-size: 19.5px;
+  font-size: 16.5px;
 }
 
 /* ===== Delivery Progress ===== */
@@ -828,7 +828,7 @@
   align-items: center;
   gap: 9px;
   color: #a0948c;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 700;
   line-height: 1.6;
   text-align: center;
@@ -843,7 +843,7 @@
   border: 2px solid #e5dad1;
   border-radius: 50%;
   background: #ffffff;
-  font-size: 18.5px;
+  font-size: 15.5px;
   transition: all 0.2s ease;
 }
 
@@ -885,14 +885,14 @@
   justify-content: space-between;
   gap: 12px;
   color: #7d7069;
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.8;
 }
 
 .costRow strong {
   color: var(--text-color, #5a4a42);
-  font-size: 15.5px;
+  font-size: 13.5px;
   font-weight: 800;
 }
 
@@ -906,7 +906,7 @@
 
 .costTotal strong {
   color: var(--green-color, #499c7f);
-  font-size: 18.5px;
+  font-size: 15.5px;
   font-weight: 900;
 }
 
@@ -939,7 +939,7 @@
   border-radius: 12px;
   background: #f8f1e9;
   color: var(--primary-color, #b98972);
-  font-size: 27px;
+  font-size: 20.5px;
 }
 
 .detailsProductImage img {
@@ -959,7 +959,7 @@
 .detailsProductTitle {
   margin: 0;
   color: var(--text-color, #5a4a42);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.8;
   overflow-wrap: anywhere;
@@ -971,7 +971,7 @@
   flex-wrap: wrap;
   gap: 6px 12px;
   color: #8a817b;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1.8;
 }
@@ -979,7 +979,7 @@
 .detailsProductPrice {
   flex-shrink: 0;
   color: var(--green-color, #499c7f);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 900;
   line-height: 1.7;
   white-space: nowrap;
@@ -1018,13 +1018,13 @@
   border-radius: 50%;
   background: #fdeeee;
   color: #c94747;
-  font-size: 22px;
+  font-size: 18px;
 }
 
 .modalCard h3 {
   margin: 0;
   color: var(--text-color, #5a4a42);
-  font-size: 20.5px;
+  font-size: 16.5px;
   font-weight: 900;
   line-height: 1.7;
 }
@@ -1032,7 +1032,7 @@
 .modalCard p {
   margin: 10px 0 0;
   color: #7d7069;
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 2;
 }
@@ -1052,7 +1052,7 @@
   padding: 9px 18px;
   border-radius: 10px;
   font-family: inherit;
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 800;
   line-height: 1.6;
   cursor: pointer;
@@ -1106,19 +1106,19 @@
     width: 46px;
     height: 46px;
     border-radius: 13px;
-    font-size: 19.5px;
+    font-size: 16.5px;
   }
 
   .pageKicker {
-    font-size: 12.5px;
+    font-size: 11.5px;
   }
 
   .pageTitle {
-    font-size: 23px;
+    font-size: 18.5px;
   }
 
   .pageDescription {
-    font-size: 13.5px;
+    font-size: 12.5px;
     line-height: 1.8;
   }
 
@@ -1130,11 +1130,11 @@
     flex: 0 0 auto;
     gap: 6px;
     padding: 14px 14px;
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 
   .tabButton svg {
-    font-size: 17px;
+    font-size: 14.5px;
   }
 
   .orderCardHeader,
@@ -1144,11 +1144,11 @@
   }
 
   .orderCode {
-    font-size: 15.5px;
+    font-size: 13.5px;
   }
 
   .orderSubMeta {
-    font-size: 12.5px;
+    font-size: 11.5px;
   }
 
   .orderItem {
@@ -1158,32 +1158,32 @@
   }
 
   .itemTitle {
-    font-size: 14.5px;
+    font-size: 13px;
   }
 
   .itemMeta,
   .itemQuantity {
-    font-size: 12.5px;
+    font-size: 11.5px;
   }
 
   .itemPrice {
     margin-right: auto;
-    font-size: 14.5px;
+    font-size: 13px;
   }
 
   .orderTotal {
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 
   .orderTotal strong {
-    font-size: 16px;
+    font-size: 14px;
   }
 
   .detailsButton,
   .cardDeleteButton,
   .deleteOrderButton {
     padding: 7px 12px;
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 
   .detailsHeader {
@@ -1191,7 +1191,7 @@
   }
 
   .detailsTitle {
-    font-size: 21px;
+    font-size: 17px;
   }
 
   .detailsMetaGrid {
@@ -1201,15 +1201,15 @@
   }
 
   .metaLabel {
-    font-size: 12.5px;
+    font-size: 11.5px;
   }
 
   .metaValue {
-    font-size: 15.5px;
+    font-size: 13.5px;
   }
 
   .sectionHeading {
-    font-size: 16px;
+    font-size: 14px;
   }
 
   .recipientGrid {
@@ -1218,25 +1218,25 @@
   }
 
   .detailLabel {
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 
   .detailValue {
-    font-size: 14.5px;
+    font-size: 13px;
   }
 
   .cancelledNotice {
-    font-size: 14.5px;
+    font-size: 13px;
   }
 
   .progressStep {
-    font-size: 12.5px;
+    font-size: 11.5px;
   }
 
   .progressIcon {
     width: 44px;
     height: 44px;
-    font-size: 17px;
+    font-size: 14.5px;
   }
 
   .progressSteps::before {
@@ -1244,15 +1244,15 @@
   }
 
   .costRow {
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 
   .costRow strong {
-    font-size: 14.5px;
+    font-size: 13px;
   }
 
   .costTotal strong {
-    font-size: 17px;
+    font-size: 14.5px;
   }
 
   .detailsProduct {
@@ -1264,20 +1264,20 @@
   .detailsProductImage {
     width: 72px;
     height: 72px;
-    font-size: 23px;
+    font-size: 18.5px;
   }
 
   .detailsProductTitle {
-    font-size: 14.5px;
+    font-size: 13px;
   }
 
   .detailsProductMeta {
-    font-size: 12.5px;
+    font-size: 11.5px;
   }
 
   .detailsProductPrice {
     margin-right: auto;
-    font-size: 14.5px;
+    font-size: 13px;
   }
 
   .emptyState {
@@ -1286,11 +1286,11 @@
   }
 
   .emptyState h3 {
-    font-size: 17.5px;
+    font-size: 15px;
   }
 
   .emptyState p {
-    font-size: 13.5px;
+    font-size: 12.5px;
     line-height: 1.9;
   }
 
@@ -1298,7 +1298,7 @@
   .outlineButton {
     min-height: 46px;
     padding: 9px 20px;
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 }
 
@@ -1310,24 +1310,24 @@
   .pageIcon {
     width: 42px;
     height: 42px;
-    font-size: 17.5px;
+    font-size: 15px;
   }
 
   .pageTitle {
-    font-size: 20.5px;
+    font-size: 16.5px;
   }
 
   .statusBadge {
     padding: 5px 11px;
-    font-size: 11.5px;
+    font-size: 11px;
   }
 
   .orderCode {
-    font-size: 14.5px;
+    font-size: 13px;
   }
 
   .orderSubMeta {
-    font-size: 11.5px;
+    font-size: 11px;
   }
 
   .itemImage {
@@ -1336,11 +1336,11 @@
   }
 
   .itemTitle {
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 
   .itemPrice {
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 
   .cardActions {
@@ -1358,15 +1358,15 @@
   }
 
   .modalCard h3 {
-    font-size: 17.5px;
+    font-size: 15px;
   }
 
   .modalCard p {
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 
   .modalCancel,
   .modalConfirm {
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 }
