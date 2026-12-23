@@ -239,7 +239,7 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.85);
   color: var(--text-color, #5a4a42);
-  font-size: 21px;
+  font-size: 17.5px;
   cursor: pointer;
   box-shadow: 0 6px 16px rgba(90, 74, 66, 0.14);
   backdrop-filter: blur(4px);
@@ -407,7 +407,7 @@
   .navButton {
     width: 30px;
     height: 30px;
-    font-size: 17px;
+    font-size: 14.5px;
   }
 
   .prevButton {

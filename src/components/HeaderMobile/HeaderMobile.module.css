@@ -63,7 +63,7 @@
   background: transparent;
   color: var(--text-color, #4f4039);
   font-family: inherit;
-  font-size: 17px;
+  font-size: 14.5px;
   font-weight: 700;
 }
 
@@ -82,7 +82,7 @@
   border-radius: 50%;
   background: linear-gradient(135deg, #3f987b, #1f5d4b);
   color: #ffffff;
-  font-size: 18px;
+  font-size: 15.5px;
   cursor: pointer;
   box-shadow: 0 4px 10px rgba(31, 93, 75, 0.22);
 }
@@ -187,7 +187,7 @@
   border-radius: 50%;
   background-color: #ffffff;
   color: var(--green-dark, #1f5d4b);
-  font-size: 28px;
+  font-size: 24px;
   cursor: pointer;
 }
 
@@ -216,7 +216,7 @@
   padding: 12px 14px;
   border-radius: 12px;
   color: #433731;
-  font-size: 21px;
+  font-size: 17.5px;
   font-weight: 800;
   line-height: 1.7;
   text-decoration: none;
@@ -224,7 +224,7 @@
 }
 
 .menuLink svg {
-  font-size: 18px;
+  font-size: 15.5px;
   color: #9c8d84;
 }
 
@@ -262,13 +262,13 @@
   gap: 8px;
   margin-bottom: 10px;
   color: var(--green-dark, #1f5d4b);
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 900;
   line-height: 1.7;
 }
 
 .categoryHeading svg {
-  font-size: 21px;
+  font-size: 17.5px;
 }
 
 .subMenuGrid {
@@ -286,7 +286,7 @@
   border-radius: 10px;
   background-color: #ffffff;
   color: #4f4039;
-  font-size: 18px;
+  font-size: 15.5px;
   font-weight: 800;
   line-height: 1.6;
   text-align: center;
@@ -333,7 +333,7 @@
   background-color: #ffffff;
   color: #433731;
   font-family: inherit;
-  font-size: 18px;
+  font-size: 15.5px;
   font-weight: 800;
   line-height: 1.6;
   text-decoration: none;
@@ -341,7 +341,7 @@
 }
 
 .quickLink svg {
-  font-size: 18px;
+  font-size: 15.5px;
   color: var(--green-color, #2f8b70);
 }
 
@@ -351,7 +351,7 @@
   border-color: transparent;
   background: linear-gradient(135deg, #3f987b, #1f5d4b);
   color: #ffffff;
-  font-size: 19px;
+  font-size: 16px;
   box-shadow: 0 6px 16px rgba(31, 93, 75, 0.22);
 }
 

@@ -16,7 +16,7 @@
 }
 
 .iconsContainer .icon {
-  font-size: clamp(32px, 4vw, 45px);
+  font-size: clamp(27px, 4vw, 38px);
   color: var(--green-color);
   cursor: pointer;
   border: #33333360 solid 1px;
@@ -45,7 +45,7 @@
   }
 
   .iconsContainer .icon {
-    font-size: 32px;
+    font-size: 27px;
     padding: 5px 9px;
   }
 }

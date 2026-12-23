@@ -54,7 +54,7 @@
   border-radius: 17px;
   background: linear-gradient(135deg, var(--primary-color, #b27e66), var(--primary-dark, #8f604a));
   color: #ffffff;
-  font-size: 27px;
+  font-size: 23px;
   box-shadow: 0 9px 20px rgba(178, 126, 102, 0.3);
 }
 
@@ -221,7 +221,7 @@
     width: 46px;
     height: 46px;
     border-radius: 14px;
-    font-size: 23px;
+    font-size: 19.5px;
   }
 
   .title {

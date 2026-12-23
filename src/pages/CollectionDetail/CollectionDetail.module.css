@@ -12,7 +12,7 @@
 .title {
   text-align: center;
   color: #023047;
-  font-size: 24px;
+  font-size: 20.5px;
 }
 .container {
   display: flex;
@@ -50,11 +50,11 @@
   color: #023047;
   padding: 5px 12px;
   border-radius: 20px;
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 100;
 }
 .collections p {
-  font-size: 20px;
+  font-size: 17px;
   padding: 10px 0;
   cursor: pointer;
 }
@@ -72,7 +72,7 @@
 }
 .sort p {
   padding: 10px 0;
-  font-size: 20px;
+  font-size: 17px;
   cursor: pointer;
 }
 
@@ -107,11 +107,11 @@
   }
   .collectionsTitle,
   .sortTitle {
-    font-size: 18px;
+    font-size: 15.5px;
   }
   .collections p,
   .sort p {
-    font-size: 16px;
+    font-size: 13.5px;
     padding: 10px 0;
     cursor: pointer;
   }
@@ -132,7 +132,7 @@
   .title {
     position: relative;
     top: 60px;
-    font-size: 20px;
+    font-size: 17px;
   }
   .container {
     position: relative;
@@ -154,12 +154,12 @@
   }
   .collectionsTitle,
   .sortTitle {
-    font-size: 12px;
+    font-size: 10.5px;
     padding: 3px 3px;
   }
   .collections p,
   .sort p {
-    font-size: 12px;
+    font-size: 10.5px;
     padding: 5px 2px;
     cursor: pointer;
   }
@@ -168,6 +168,6 @@
     padding: 5px 0%;
   }
   .sort p {
-    font-size: 12px;
+    font-size: 10.5px;
   }
 }

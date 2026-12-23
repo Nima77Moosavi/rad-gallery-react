@@ -20,7 +20,7 @@
 .sidebarLink {
   color: white;
   text-decoration: none;
-  font-size: 18px;
+  font-size: 15.5px;
   margin: 10px 0;
   padding: 10px;
   border-radius: 5px;
@@ -44,7 +44,7 @@
   cursor: pointer;
   margin-top: 20px;
   border-radius: 5px;
-  font-size: 16px;
+  font-size: 13.5px;
 }
 
 .logoutButton:hover {
@@ -93,7 +93,7 @@ h3 {
   border: none;
   cursor: pointer;
   border-radius: 5px;
-  font-size: 16px;
+  font-size: 13.5px;
 }
 
 .collectionButton:hover {

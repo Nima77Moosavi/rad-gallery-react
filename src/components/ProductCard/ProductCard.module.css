@@ -61,7 +61,7 @@
   background-color: var(--green-color, #499c7f);
   color: #ffffff;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 800;
   line-height: 1.7;
   box-shadow: 0 4px 10px rgba(73, 156, 127, 0.26);
@@ -76,7 +76,7 @@
   border-radius: 999px;
   background-color: #b23a3a;
   color: #ffffff;
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 800;
   line-height: 1.7;
 }
@@ -100,7 +100,7 @@
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.94);
   color: #8a5f49;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 800;
   line-height: 1.7;
   box-shadow: 0 6px 16px rgba(90, 74, 66, 0.14);
@@ -110,7 +110,7 @@
 }
 
 .quickView svg {
-  font-size: 16px;
+  font-size: 13.5px;
 }
 
 .card:hover .quickView,
@@ -133,7 +133,7 @@
   margin: 0;
   overflow: hidden;
   color: #3f322c;
-  font-size: 22px;
+  font-size: 18.5px;
   font-weight: 900;
   line-height: 1.7;
   text-align: right;
@@ -173,13 +173,13 @@
 
 .colorDots small {
   color: #6f625b;
-  font-size: 14px;
+  font-size: 11.5px;
   font-weight: 700;
 }
 
 .sizesText {
   color: #6f625b;
-  font-size: 14px;
+  font-size: 11.5px;
   font-weight: 700;
   line-height: 1.7;
   white-space: nowrap;
@@ -196,7 +196,7 @@
 
 .price {
   color: var(--green-color, #2f8b70);
-  font-size: 24px;
+  font-size: 20.5px;
   font-weight: 900;
   line-height: 1.6;
   white-space: nowrap;
@@ -204,13 +204,13 @@
 
 .price small {
   color: #6b5b52;
-  font-size: 15px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 
 .priceFrom {
   color: #6f625b;
-  font-size: 15px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 
@@ -286,16 +286,16 @@
   }
 
   .title {
-    font-size: 20px;
+    font-size: 17px;
   }
 
   .price {
-    font-size: 22px;
+    font-size: 18.5px;
   }
 
   .price small,
   .priceFrom {
-    font-size: 14px;
+    font-size: 11.5px;
   }
 }
 
@@ -317,24 +317,24 @@
 
   .title {
     min-height: 3.4em;
-    font-size: 18px;
+    font-size: 15.5px;
     line-height: 1.7;
   }
 
   .price {
-    font-size: 20px;
+    font-size: 17px;
   }
 
   .price small,
   .priceFrom {
-    font-size: 13px;
+    font-size: 11px;
   }
 
   .badge,
   .soldOutBadge {
     top: 7px;
     padding: 3px 8px;
-    font-size: 10px;
+    font-size: 8.5px;
   }
 
   .badge {
@@ -352,7 +352,7 @@
 
   .sizesText,
   .colorDots small {
-    font-size: 11px;
+    font-size: 9.5px;
   }
 
   .priceRow {

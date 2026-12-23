@@ -38,13 +38,13 @@
   border-radius: 16px;
   background: #f9ece7;
   color: #c96f6f;
-  font-size: 25px;
+  font-size: 21px;
 }
 
 .kicker {
   display: block;
   color: #8a817b;
-  font-size: 15px;
+  font-size: 12.5px;
   font-weight: 700;
   line-height: 1.6;
 }
@@ -52,7 +52,7 @@
 .wishlist h3 {
   margin: 2px 0 0;
   color: var(--text-color, #5a4a42);
-  font-size: 30px;
+  font-size: 25px;
   font-weight: 900;
   line-height: 1.5;
 }
@@ -63,7 +63,7 @@
   border-radius: 999px;
   background: #fcf8f4;
   color: #7d7069;
-  font-size: 16px;
+  font-size: 13.5px;
   font-weight: 700;
   line-height: 1.7;
 }
@@ -117,7 +117,7 @@
   border-radius: 14px;
   background: #f8f1e9;
   color: var(--primary-color, #b98972);
-  font-size: 38px;
+  font-size: 32px;
 }
 
 .itemImage img {
@@ -142,7 +142,7 @@
 .itemName {
   margin: 0;
   color: var(--text-color, #5a4a42);
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 800;
   line-height: 1.8;
   overflow-wrap: anywhere;
@@ -157,7 +157,7 @@
 
 .itemPrice {
   color: var(--green-color, #499c7f);
-  font-size: 19px;
+  font-size: 16px;
   font-weight: 900;
   line-height: 1.7;
 }
@@ -167,13 +167,13 @@
   align-items: center;
   gap: 5px;
   color: #a56f54;
-  font-size: 16px;
+  font-size: 13.5px;
   font-weight: 700;
   line-height: 1.7;
 }
 
 .viewDetails svg {
-  font-size: 17px;
+  font-size: 14.5px;
   transition: transform 0.2s ease;
 }
 
@@ -192,7 +192,7 @@
   border-radius: 12px;
   background: #fff5f5;
   color: #c94747;
-  font-size: 21px;
+  font-size: 17.5px;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease,
     border-color 0.2s ease;
@@ -225,13 +225,13 @@
   border-radius: 50%;
   background: #f9ece7;
   color: #c96f6f;
-  font-size: 42px;
+  font-size: 35.5px;
 }
 
 .emptyState h4 {
   margin: 0;
   color: #3f3935;
-  font-size: 24px;
+  font-size: 20.5px;
   font-weight: 900;
   line-height: 1.7;
 }
@@ -240,7 +240,7 @@
   max-width: 460px;
   margin: 10px 0 0;
   color: #8a817b;
-  font-size: 17px;
+  font-size: 14.5px;
   font-weight: 600;
   line-height: 2;
 }
@@ -257,7 +257,7 @@
   border-radius: 999px;
   background: #ffffff;
   color: #a56f54;
-  font-size: 17px;
+  font-size: 14.5px;
   font-weight: 800;
   line-height: 1.6;
   text-decoration: none;
@@ -281,11 +281,11 @@
     width: 46px;
     height: 46px;
     border-radius: 13px;
-    font-size: 22px;
+    font-size: 18.5px;
   }
 
   .wishlist h3 {
-    font-size: 25px;
+    font-size: 21px;
   }
 
   .wishlistItem {
@@ -300,25 +300,25 @@
   .itemImage {
     width: 82px;
     height: 82px;
-    font-size: 30px;
+    font-size: 25px;
   }
 
   .itemName {
-    font-size: 18px;
+    font-size: 15.5px;
   }
 
   .itemPrice {
-    font-size: 17px;
+    font-size: 14.5px;
   }
 
   .viewDetails {
-    font-size: 15px;
+    font-size: 12.5px;
   }
 
   .deleteButton {
     width: 40px;
     height: 40px;
-    font-size: 19px;
+    font-size: 16px;
   }
 
   .emptyState {
@@ -327,17 +327,17 @@
   }
 
   .emptyState h4 {
-    font-size: 21px;
+    font-size: 17.5px;
   }
 
   .emptyState p {
-    font-size: 16px;
+    font-size: 13.5px;
     line-height: 1.9;
   }
 
   .shopLink {
     min-height: 44px;
-    font-size: 16px;
+    font-size: 13.5px;
   }
 }
 
@@ -348,7 +348,7 @@
   }
 
   .wishlist h3 {
-    font-size: 22px;
+    font-size: 18.5px;
   }
 
   .itemLink {
@@ -362,7 +362,7 @@
   }
 
   .itemName {
-    font-size: 17px;
+    font-size: 14.5px;
   }
 
   .itemBottomRow {
@@ -370,7 +370,7 @@
   }
 
   .itemPrice {
-    font-size: 16px;
+    font-size: 13.5px;
   }
 
   .deleteButton {

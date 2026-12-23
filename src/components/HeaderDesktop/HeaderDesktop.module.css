@@ -74,7 +74,7 @@
   background: transparent;
   color: var(--text-color, #4f4039);
   font-family: inherit;
-  font-size: 19px;
+  font-size: 16px;
   font-weight: 700;
 }
 
@@ -93,7 +93,7 @@
   border-radius: 50%;
   background: linear-gradient(135deg, #3f987b, #1f5d4b);
   color: #ffffff;
-  font-size: 20px;
+  font-size: 17px;
   cursor: pointer;
   box-shadow: 0 5px 12px rgba(31, 93, 75, 0.22);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -141,7 +141,7 @@
 }
 
 .suggestionTitle {
-  font-size: 18px;
+  font-size: 15.5px;
   font-weight: 800;
   line-height: 1.7;
 }
@@ -149,7 +149,7 @@
 .suggestionMeta {
   flex-shrink: 0;
   color: #6b5d55;
-  font-size: 15px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 
@@ -173,7 +173,7 @@
   background-color: #ffffff;
   color: #365a4d;
   font-family: inherit;
-  font-size: 19px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.6;
   text-decoration: none;
@@ -194,7 +194,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
+  font-size: 18.5px;
   color: var(--green-color, #2f8b70);
 }
 
@@ -211,7 +211,7 @@
 }
 
 .loginAction svg {
-  font-size: 21px;
+  font-size: 17.5px;
 }
 
 .loginAction:hover {
@@ -249,7 +249,7 @@
   background: transparent;
   color: #4f4039;
   font-family: inherit;
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 800;
   line-height: 1.6;
   text-decoration: none;
@@ -260,7 +260,7 @@
 }
 
 .navLink svg {
-  font-size: 22px;
+  font-size: 18.5px;
 }
 
 .navLink:hover {
@@ -336,7 +336,7 @@
   padding: 12px 14px;
   border-radius: 10px;
   color: #4f4039;
-  font-size: 18px;
+  font-size: 15.5px;
   font-weight: 800;
   line-height: 1.7;
   text-decoration: none;
@@ -344,7 +344,7 @@
 }
 
 .dropdownLink svg {
-  font-size: 17px;
+  font-size: 14.5px;
   color: #9c8d84;
   transition: transform 0.2s ease, color 0.2s ease;
 }
@@ -381,6 +381,6 @@
 
   .navLink {
     padding: 12px 14px;
-    font-size: 19px;
+    font-size: 16px;
   }
 }

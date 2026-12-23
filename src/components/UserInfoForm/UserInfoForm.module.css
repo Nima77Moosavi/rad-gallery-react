@@ -37,13 +37,13 @@
   border-radius: 16px;
   background: #f8f1e9;
   color: var(--primary-color, #b98972);
-  font-size: 26px;
+  font-size: 22px;
 }
 
 .kicker {
   display: block;
   color: #8a817b;
-  font-size: 15px;
+  font-size: 12.5px;
   font-weight: 700;
   line-height: 1.6;
 }
@@ -51,7 +51,7 @@
 .title {
   margin: 2px 0 0;
   color: var(--text-color, #5a4a42);
-  font-size: 30px;
+  font-size: 25px;
   font-weight: 900;
   line-height: 1.5;
 }
@@ -59,7 +59,7 @@
 .headerDescription {
   margin: 0;
   color: #7d7069;
-  font-size: 17px;
+  font-size: 14.5px;
   font-weight: 600;
   line-height: 1.9;
 }
@@ -79,7 +79,7 @@
 
 .inputGroup label {
   color: var(--text-color);
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.7;
 }
@@ -94,7 +94,7 @@
   margin: 0 0 20px;
   padding: 13px 16px;
   border-radius: 10px;
-  font-size: 17px;
+  font-size: 14.5px;
   line-height: 1.9;
   text-align: center;
 }
@@ -123,7 +123,7 @@
   padding: 14px 16px;
   border: 1px solid #ddd2c9;
   border-radius: 10px;
-  font-size: 18px;
+  font-size: 15.5px;
   font-weight: 600;
   line-height: 1.7;
   min-height: 54px;
@@ -159,7 +159,7 @@
 
 .fieldHint {
   color: var(--light-text-color, #8a8a8a);
-  font-size: 15px;
+  font-size: 12.5px;
   line-height: 1.8;
 }
 
@@ -169,7 +169,7 @@
 
 .errorMessage {
   color: #ff4757;
-  font-size: 15px;
+  font-size: 12.5px;
   line-height: 1.8;
   margin-top: 2px;
 }
@@ -228,7 +228,7 @@
   padding: 12px 18px;
   border: 1px solid #ddd2c9;
   border-radius: 10px;
-  font-size: 18px;
+  font-size: 15.5px;
   line-height: 1.6;
   transition: all 0.2s ease;
   background-color: #fdfbf9;
@@ -246,7 +246,7 @@
 
 .genderIcon {
   color: var(--green-color);
-  font-size: 28px;
+  font-size: 24px;
 }
 
 .orderHint {
@@ -256,7 +256,7 @@
   border-radius: 10px;
   background-color: #f8f1e9;
   color: var(--text-color);
-  font-size: 17px;
+  font-size: 14.5px;
   line-height: 1.9;
   text-align: center;
 }
@@ -274,7 +274,7 @@
   border-radius: 10px;
   cursor: pointer;
   transition: all 0.3s;
-  font-size: 22px;
+  font-size: 18.5px;
   font-weight: 600;
   width: min(230px, 100%);
 }
@@ -306,7 +306,7 @@
     width: 46px;
     height: 46px;
     border-radius: 13px;
-    font-size: 23px;
+    font-size: 19.5px;
   }
 
   .formGrid {
@@ -320,15 +320,15 @@
   }
 
   .title {
-    font-size: 25px;
+    font-size: 21px;
   }
 
   .headerDescription {
-    font-size: 16px;
+    font-size: 13.5px;
   }
 
   .inputGroup label {
-    font-size: 19px;
+    font-size: 16px;
   }
 
   .submitButton {

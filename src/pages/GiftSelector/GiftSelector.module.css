@@ -11,7 +11,7 @@
 }
 
 .header {
-  font-size: 28px;
+  font-size: 24px;
   font-weight: bold;
   color: var(--text-color);
   margin-bottom: 30px;
@@ -34,7 +34,7 @@
   border: 2px solid var(--green-color);
   color: var(--text-color);
   border-radius: 8px;
-  font-size: 20px;
+  font-size: 17px;
   cursor: pointer;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -55,7 +55,7 @@
   color: #ffffff;
   border: none;
   padding: 12px 25px;
-  font-size: 20px;
+  font-size: 17px;
   border-radius: 8px;
   cursor: pointer;
   transition: background-color 0.3s ease;

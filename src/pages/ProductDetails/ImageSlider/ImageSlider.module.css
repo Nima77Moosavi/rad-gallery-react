@@ -32,7 +32,7 @@
   border-radius: 50%;
   background: var(--lightbox-control-bg);
   color: var(--lightbox-text-color);
-  font-size: 18px;
+  font-size: 15.5px;
   pointer-events: none;
   z-index: 2;
 }
@@ -47,7 +47,7 @@
   background-color: var(--green-color);
   color: var(--light-color);
   border: none;
-  font-size: 26px;
+  font-size: 22px;
   cursor: pointer;
   border-radius: 50%;
   z-index: 2;
@@ -162,7 +162,7 @@
   right: 18px;
   width: 42px;
   height: 42px;
-  font-size: 26px;
+  font-size: 22px;
 }
 
 .lightboxNav {
@@ -170,7 +170,7 @@
   transform: translateY(-50%);
   width: 46px;
   height: 46px;
-  font-size: 30px;
+  font-size: 25px;
 }
 
 .lightboxNav:hover {
@@ -210,7 +210,7 @@
   border-radius: 50%;
   background: transparent;
   color: var(--lightbox-text-color);
-  font-size: 20px;
+  font-size: 17px;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
@@ -268,7 +268,7 @@
   .nextButton {
     width: 32px;
     height: 32px;
-    font-size: 22px;
+    font-size: 18.5px;
   }
 
   .prevButton {
@@ -286,7 +286,7 @@
   .lightboxNav {
     width: 38px;
     height: 38px;
-    font-size: 24px;
+    font-size: 20.5px;
   }
 
   .lightboxPrev {
@@ -302,7 +302,7 @@
     right: 12px;
     width: 38px;
     height: 38px;
-    font-size: 22px;
+    font-size: 18.5px;
   }
 
   .lightboxToolbar {
@@ -314,7 +314,7 @@
   .lightboxToolbar button {
     width: 32px;
     height: 32px;
-    font-size: 18px;
+    font-size: 15.5px;
   }
 }
 
@@ -329,7 +329,7 @@
   .nextButton {
     width: 30px;
     height: 30px;
-    font-size: 20px;
+    font-size: 17px;
   }
 
   .prevButton {
@@ -356,7 +356,7 @@
     left: 10px;
     width: 30px;
     height: 30px;
-    font-size: 15px;
+    font-size: 12.5px;
   }
 
   .lightboxHint {
