@@ -13,7 +13,7 @@ import {
 import { notifyAuthChange } from "../../utils/auth";
 
 const toPersianDigits = (value) =>
-  String(value || "").replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[digit]);
+  String(value ?? "").replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[digit]);
 
 const Login = () => {
   const [phoneNumber, setPhoneNumber] = useState("");
@@ -85,7 +85,7 @@ const Login = () => {
       return;
     }
     if (verificationCode.length !== 6) {
-      setError("کد تأیید باید 6 رقمی باشد");
+      setError("کد تأیید باید ۶ رقمی باشد");
       return;
     }
     setIsLoading(true);
@@ -189,8 +189,8 @@ const Login = () => {
                   type="tel"
                   inputMode="tel"
                   autoComplete="tel"
-                  placeholder="مثال: 09123456789"
-                  value={phoneNumber}
+                  placeholder="مثال: ۰۹۱۲۳۴۵۶۷۸۹"
+                  value={toPersianDigits(phoneNumber)}
                   onChange={handlePhoneChange}
                   className={styles.input}
                   maxLength="11"
@@ -214,8 +214,8 @@ const Login = () => {
                   type="text"
                   inputMode="numeric"
                   autoComplete="one-time-code"
-                  placeholder="کد 6 رقمی"
-                  value={verificationCode}
+                  placeholder="کد ۶ رقمی"
+                  value={toPersianDigits(verificationCode)}
                   onChange={handleCodeChange}
                   className={styles.input}
                   maxLength="6"
@@ -229,7 +229,9 @@ const Login = () => {
                   {isLoading ? "در حال بررسی..." : "تایید و ورود"}
                 </button>
                 {timer > 0 ? (
-                  <p className={styles.timer}>ارسال مجدد کد: {timer} ثانیه</p>
+                  <p className={styles.timer}>
+                    ارسال مجدد کد: {toPersianDigits(timer)} ثانیه
+                  </p>
                 ) : (
                   <button
                     type="button"

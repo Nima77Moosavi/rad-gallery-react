@@ -16,7 +16,13 @@ const toPersianNumber = (num) => {
 };
 
 const Footer = () => {
-  const topArticles = localArticleSummaries.slice(0, 3);
+  const topArticles = [...localArticleSummaries]
+    .sort(
+      (a, b) =>
+        new Date(b.publishedAt || 0).getTime() -
+        new Date(a.publishedAt || 0).getTime()
+    )
+    .slice(0, 3);
 
   return (
     <footer className={styles.container}>

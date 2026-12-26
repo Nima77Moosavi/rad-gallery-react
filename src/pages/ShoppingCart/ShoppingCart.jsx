@@ -11,6 +11,11 @@ import {
   FiShoppingCart,
 } from "react-icons/fi";
 
+const formatNumber = (value) => {
+  const number = Number(value);
+  return Number.isFinite(number) ? number.toLocaleString("fa-IR") : "۰";
+};
+
 const ShoppingCart = () => {
   const [cartData, setCartData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -131,7 +136,7 @@ const ShoppingCart = () => {
             </div>
             {!loading && cartData?.items?.length > 0 && (
               <span className={styles.countBadge}>
-                {calculateTotalItems().toLocaleString("fa-IR")} کالا
+                {formatNumber(calculateTotalItems())} کالا
               </span>
             )}
           </header>
@@ -183,10 +188,7 @@ const ShoppingCart = () => {
                               "Product Name"}
                           </h3>
                           <p className={styles.itemPrice}>
-                            {item.product_variant?.price?.toLocaleString(
-                              "fa-IR"
-                            )}{" "}
-                            تومان
+                            {formatNumber(item.product_variant?.price)} تومان
                           </p>
                           <div className={styles.quantityControl}>
                             <div className={styles.quantityBox}>
@@ -202,7 +204,7 @@ const ShoppingCart = () => {
                               </button>
 
                               <span className={styles.quantityNumber}>
-                                {item.quantity}
+                                {formatNumber(item.quantity)}
                               </span>
 
                               <button
@@ -248,16 +250,12 @@ const ShoppingCart = () => {
                   
                   <div className={styles.summaryRow}>
                     <span>تعداد کالاها:</span>
-                    <span>
-                      {calculateTotalItems().toLocaleString("fa-IR")} عدد
-                    </span>
+                    <span>{formatNumber(calculateTotalItems())} عدد</span>
                   </div>
 
                   <div className={styles.summaryRow}>
                     <span>مبلغ کل:</span>
-                    <span>
-                      {calculateSubtotal().toLocaleString("fa-IR")} تومان
-                    </span>
+                    <span>{formatNumber(calculateSubtotal())} تومان</span>
                   </div>
 
                   <div className={styles.summaryRow}>
@@ -268,7 +266,7 @@ const ShoppingCart = () => {
                   <div className={`${styles.summaryRow} ${styles.totalRow}`}>
                     <span>مبلغ قابل پرداخت:</span>
                     <span className={styles.finalPrice}>
-                      {calculateTotal().toLocaleString("fa-IR")} تومان
+                      {formatNumber(calculateTotal())} تومان
                     </span>
                   </div>
 

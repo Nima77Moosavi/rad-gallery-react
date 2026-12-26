@@ -23,10 +23,13 @@ const getPostLink = (post) => post.id;
 const getPostImage = (post) => post.images?.[0]?.image || post.coverImage || null;
 
 const BLOG_DESCRIPTION =
-  "مقالات راد گالری درباره پوشش و حجاب، لباس نوجوان دختر، انتخاب لباس مناسب، مد و راهنمای خرید پوشاک برای نوجوانان، بزرگسالان و کودکان.";
+  "مقالات راد گالری درباره راهنمای انتخاب سایز لباس زنانه، جنس پارچه، مد و حجاب، لباس نوجوان دختر و انتخاب پوشاک مناسب برای بزرگسالان و کودکان.";
 
 const BLOG_KEYWORDS = [
   "مقالات پوشاک",
+  "راهنمای انتخاب سایز لباس زنانه",
+  "سایز مانتو",
+  "جنس پارچه",
   "لباس نوجوان دختر",
   "حجاب",
   "مد و پوشش",
@@ -63,8 +66,13 @@ const Blog = () => {
     };
   }, []);
 
-  const topPosts = posts.slice(0, 3);
-  const otherPosts = posts.slice(3);
+  const sortedPosts = [...posts].sort((a, b) => {
+    const dateA = new Date(a.publishedAt || a.created_at || 0).getTime();
+    const dateB = new Date(b.publishedAt || b.created_at || 0).getTime();
+    return dateB - dateA;
+  });
+  const topPosts = sortedPosts.slice(0, 3);
+  const otherPosts = sortedPosts.slice(3);
 
   useSeo({
     title: "مقالات",

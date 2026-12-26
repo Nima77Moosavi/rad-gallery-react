@@ -47,5 +47,21 @@ export const localArticleSummaries = [
         "image": "/images/articles/teen-girl-clothing-and-hijab.webp"
       }
     ]
+  },
+  {
+    "id": "women-clothing-size-guide",
+    "slug": "women-clothing-size-guide",
+    "title": "راهنمای انتخاب سایز لباس زنانه؛ مانتو، شومیز و عبای مجلسی",
+    "category": "راهنمای خرید",
+    "date": "۵ دی ۱۴۰۵",
+    "readingTime": "۹ دقیقه مطالعه",
+    "publishedAt": "2026-12-26",
+    "updatedAt": "2026-12-26",
+    "excerpt": "انتخاب سایز لباس زنانه مهم‌ترین قدم برای یک خرید اینترنتی مطمئن است. در این راهنما یاد می‌گیرید دور سینه، کمر و باسن را دقیق اندازه بگیرید، سایز مانتو، شومیز و عبای مجلسی را درست انتخاب کنید و با توجه به جنس پارچه و مدل لباس از اشتباه در سایز جلوگیری کنید.",
+    "images": [
+      {
+        "image": "/images/articles/fabric-crepe-abaya.webp"
+      }
+    ]
   }
 ];
