@@ -10,7 +10,6 @@ import axiosInstance from "../../utils/axiosInstance";
 import { API_URL } from "../../config";
 import ImageSlider from "./ImageSlider/ImageSlider";
 import ProductTabs from "./ProductTabs/ProductTabs";
-import ProductRating from "./ProductRating/ProductRating";
 import PriceBox from "./PriceBox/PriceBox";
 import IconsBox from "./IconsBox/IconsBox";
 import { getShippingOptionLabel } from "../../utils/shipping";
@@ -270,7 +269,6 @@ const ProductDetails = () => {
         </div>
 
         <Bestsellers />
-        <ProductRating rating={product.average_rating || 4} />
         <Footer />
       </div>
     </div>

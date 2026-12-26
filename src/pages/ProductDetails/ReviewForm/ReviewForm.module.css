@@ -1,6 +1,7 @@
 .reviewFormSection {
   margin-top: 0.5rem;
   padding-top: 1.15rem;
+  padding-bottom: 1.35rem;
   border-top: 1px dashed rgba(51, 51, 51, 0.16);
   direction: rtl;
   text-align: right;
@@ -207,6 +208,7 @@
 @media (max-width: 600px) {
   .reviewFormSection {
     padding-top: 1rem;
+    padding-bottom: 1.15rem;
   }
 
   .reviewFormTitle {
