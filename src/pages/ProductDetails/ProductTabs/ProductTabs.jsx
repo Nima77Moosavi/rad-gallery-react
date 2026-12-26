@@ -5,6 +5,7 @@ import { MdOutlineDescription } from "react-icons/md";
 import { RiRulerLine } from "react-icons/ri";
 import { BsQuestionSquare } from "react-icons/bs";
 import { LiaComments } from "react-icons/lia";
+import ReviewForm from "../ReviewForm/ReviewForm";
 import styles from "./ProductTabs.module.css";
 
 const ProductTabs = ({
@@ -181,6 +182,8 @@ const ProductTabs = ({
               نمایش کمتر
             </button>
           )}
+
+          <ReviewForm productId={product.id} />
         </div>
       </div>
     </div>

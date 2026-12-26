@@ -1,6 +1,7 @@
 import { useState } from "react";
-import styles from "./ReviewForm.module.css";
 import { FaStar } from "react-icons/fa";
+import { FiEdit3 } from "react-icons/fi";
+import styles from "./ReviewForm.module.css";
 
 const ReviewForm = ({ productId, onSubmit }) => {
   const [comment, setComment] = useState("");
@@ -12,12 +13,12 @@ const ReviewForm = ({ productId, onSubmit }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!rating) {
       setError("لطفا امتیاز دهید");
       return;
     }
-    
+
     if (!comment.trim()) {
       setError("لطفا نظر خود را بنویسید");
       return;
@@ -25,17 +26,18 @@ const ReviewForm = ({ productId, onSubmit }) => {
 
     setIsSubmitting(true);
     setError(null);
-    
+    setSuccess(false);
+
     try {
       if (onSubmit) {
         await onSubmit({ productId, rating, comment });
       }
-      
+
       setSuccess(true);
       setComment("");
       setRating(0);
       setTimeout(() => setSuccess(false), 3000);
-    } catch (err) {
+    } catch {
       setError("خطا در ارسال نظر");
     } finally {
       setIsSubmitting(false);
@@ -43,49 +45,93 @@ const ReviewForm = ({ productId, onSubmit }) => {
   };
 
   return (
-    <div className={styles.compactContainer}>
-      <h4 className={styles.compactTitle}>ثبت نظر</h4>
-      
-      <form onSubmit={handleSubmit} className={styles.compactForm}>
-        <div className={styles.compactRating}>
-          {[1, 2, 3, 4, 5].map((star) => (
-            <button
-              type="button"
-              key={star}
-              className={`${styles.compactStar} ${
-                star <= (hoverRating || rating) ? styles.compactFilled : ""
-              }`}
-              onClick={() => setRating(star)}
-              onMouseEnter={() => setHoverRating(star)}
-              onMouseLeave={() => setHoverRating(0)}
-            >
-              <FaStar className={styles.icon} />
-            </button>
-          ))}
+    <section
+      className={styles.reviewFormSection}
+      aria-labelledby="review-form-title"
+    >
+      <h3 id="review-form-title" className={styles.reviewFormTitle}>
+        <FiEdit3 className={styles.titleIcon} aria-hidden="true" />
+        ثبت دیدگاه
+      </h3>
+
+      <span className={styles.reviewFormHint}>
+        تجربه خود از این محصول را با دیگران به اشتراک بگذارید.
+      </span>
+
+      <form onSubmit={handleSubmit} className={styles.form} noValidate>
+        <div className={styles.ratingRow}>
+          <span className={styles.ratingLabel}>امتیاز شما:</span>
+          <div
+            className={styles.ratingStars}
+            role="radiogroup"
+            aria-label="امتیاز به محصول"
+          >
+            {[1, 2, 3, 4, 5].map((star) => (
+              <button
+                type="button"
+                key={star}
+                className={`${styles.starButton} ${
+                  star <= (hoverRating || rating) ? styles.starFilled : ""
+                }`}
+                onClick={() => {
+                  setRating(star);
+                  setError(null);
+                }}
+                onMouseEnter={() => setHoverRating(star)}
+                onMouseLeave={() => setHoverRating(0)}
+                aria-label={`${star.toLocaleString("fa-IR")} ستاره`}
+                aria-pressed={rating >= star}
+              >
+                <FaStar aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+          {rating > 0 && (
+            <span className={styles.ratingValue}>
+              {rating.toLocaleString("fa-IR")} از ۵
+            </span>
+          )}
         </div>
-        
+
+        <label htmlFor="review-comment" className={styles.srOnly}>
+          متن دیدگاه
+        </label>
         <textarea
+          id="review-comment"
           value={comment}
-          onChange={(e) => setComment(e.target.value)}
-          placeholder="نظر شما..."
-          className={styles.compactTextarea}
-          rows={3}
+          onChange={(e) => {
+            setComment(e.target.value);
+            setError(null);
+          }}
+          placeholder="تجربه خود را از این محصول بنویسید..."
+          className={styles.textarea}
+          rows={4}
         />
-        
-        <div className={styles.compactFooter}>
-          {error && <span className={styles.compactError}>{error}</span>}
-          {success && <span className={styles.compactSuccess}>✓</span>}
-          
+
+        <div className={styles.footer}>
           <button
             type="submit"
             disabled={isSubmitting}
-            className={styles.compactButton}
+            className={styles.submitButton}
           >
-            {isSubmitting ? "..." : "ارسال نظر"}
+            {isSubmitting ? "در حال ارسال..." : "ثبت دیدگاه"}
           </button>
+
+          <div className={styles.feedback} aria-live="polite">
+            {error && (
+              <span className={styles.error} role="alert">
+                {error}
+              </span>
+            )}
+            {success && (
+              <span className={styles.success}>
+                دیدگاه شما با موفقیت ثبت شد.
+              </span>
+            )}
+          </div>
         </div>
       </form>
-    </div>
+    </section>
   );
 };
 

@@ -13,7 +13,6 @@ import ProductTabs from "./ProductTabs/ProductTabs";
 import ProductRating from "./ProductRating/ProductRating";
 import PriceBox from "./PriceBox/PriceBox";
 import IconsBox from "./IconsBox/IconsBox";
-import ReviewForm from "./ReviewForm/ReviewForm";
 import { getShippingOptionLabel } from "../../utils/shipping";
 
 const SHORTENING_COST = 250000;
@@ -272,14 +271,6 @@ const ProductDetails = () => {
 
         <Bestsellers />
         <ProductRating rating={product.average_rating || 4} />
-
-            <ReviewForm
-              productId={id}
-              onSubmit={async (reviewData) => {
-                console.log("Review submitted:", reviewData);
-                // await axiosInstance.post(...);
-              }}
-            />
         <Footer />
       </div>
     </div>
