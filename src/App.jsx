@@ -62,6 +62,9 @@ const UserAddresses = lazy(() =>
 const CheckoutPage = lazy(() =>
   import("./pages/CheckoutPage/CheckoutPage.jsx")
 );
+const PaymentResult = lazy(() =>
+  import("./pages/PaymentResult/PaymentResult.jsx")
+);
 
 const routeFallback = (
   <div className="route-loading" role="status" aria-live="polite">
@@ -90,6 +93,7 @@ const App = () => {
           <Route path="/bestsellersPage" element={<BestsellersPage />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/gift-selector" element={<GiftSelector />} />
+          <Route path="/payment/result" element={<PaymentResult />} />
           <Route
             path="/collections/:collectionId"
             element={<CollectionProducts />}
