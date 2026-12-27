@@ -79,7 +79,6 @@ const Articles = () => {
                   className={styles.featureImage}
                   width="720"
                   height="450"
-                  rootMargin="120px 0px"
                 />
               )}
               <span className={styles.featureBadge}>
@@ -145,7 +144,6 @@ const Articles = () => {
                         alt={article.title}
                         width="500"
                         height="313"
-                        rootMargin="120px 0px"
                       />
                     )}
                   </Link>

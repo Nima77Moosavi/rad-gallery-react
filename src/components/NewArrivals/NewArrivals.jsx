@@ -179,7 +179,6 @@ const NewArrivals = () => {
                             className={styles.productImage}
                             width="400"
                             height="450"
-                            rootMargin="150px 0px"
                           />
                           <span className={styles.newBadge}>جدید</span>
                         </div>

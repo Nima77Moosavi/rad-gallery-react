@@ -208,7 +208,6 @@ const DailyOffers = () => {
                             className={styles.productImage}
                             width="400"
                             height="412"
-                            rootMargin="150px 0px"
                           />
                           <span className={styles.discountBadge}>
                             {new Intl.NumberFormat("fa-IR").format(discount)}٪

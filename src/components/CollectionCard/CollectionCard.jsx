@@ -25,8 +25,6 @@ const CollectionCard = ({ collection, priority = false }) => {
             width="400"
             height="470"
             priority={priority}
-            rootMargin="0px"
-            threshold={0.5}
           />
           {/* Overlay تیره برای خوانایی بهتر متن */}
           <div className={styles.darkOverlay}></div>
