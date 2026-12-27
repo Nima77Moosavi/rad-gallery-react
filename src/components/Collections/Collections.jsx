@@ -6,6 +6,18 @@ import CollectionCardSkeleton from "../CollectionCard/CollectionCard.Skeleton.js
 import { API_URL } from "../../config";
 import { fetchJson } from "../../utils/fetchJson";
 
+// نسخه‌های بهینه‌شده تصاویر فعلی دسته‌بندی‌ها؛ در صورت تغییر تصویر در سرور، نسخه اصلی نمایش داده می‌شود.
+const LOCAL_COLLECTION_IMAGES = {
+  "https://c316178.parspack.net/media/collections/photo27704557471.jpg":
+    "/images/collections/collection-3.webp",
+  "https://c316178.parspack.net/media/collections/photo26108460832.jpg":
+    "/images/collections/collection-1.webp",
+  "https://c316178.parspack.net/media/collections/Screenshot_20260802_171926_ChatGPT.jpg":
+    "/images/collections/collection-6.webp",
+  "https://c316178.parspack.net/media/collections/IMG_2650.png":
+    "/images/collections/collection-7.webp",
+};
+
 const Collections = () => {
   const [collections, setCollections] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -24,7 +36,13 @@ const Collections = () => {
               collection.id !== 4 &&
               collection.title?.trim() !== "کیف و کفش"
           );
-          setCollections(parentCollections);
+          setCollections(
+            parentCollections.map((collection) => ({
+              ...collection,
+              image:
+                LOCAL_COLLECTION_IMAGES[collection.image] || collection.image,
+            }))
+          );
         }
       } catch {
         if (isMounted) setError("مشکل در دریافت اطلاعات");

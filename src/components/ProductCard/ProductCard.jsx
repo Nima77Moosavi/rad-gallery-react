@@ -158,8 +158,8 @@ const ProductCard = ({ product, priority = false }) => {
             width="400"
             height="450"
             priority={priority}
-            rootMargin="0px"
-            threshold={0.2}
+            rootMargin="100px 0px"
+            threshold={0.01}
             itemProp="image"
             onError={() => setImageFailed(true)}
           />

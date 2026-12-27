@@ -187,12 +187,12 @@
 @media (max-width: 768px) {
   .cardLink,
   .skeletonCard {
-    width: min(74vw, 300px);
+    width: calc(50% - 6px);
   }
 
   .card,
   .skeletonCard {
-    height: 230px;
+    height: 220px;
     border-radius: 18px;
   }
 
@@ -216,12 +216,12 @@
 @media (max-width: 480px) {
   .cardLink,
   .skeletonCard {
-    width: min(74vw, 300px);
+    width: calc(50% - 5px);
   }
 
   .card,
   .skeletonCard {
-    height: 210px;
+    height: 200px;
     border-radius: 16px;
   }
 
