@@ -63,5 +63,21 @@ export const localArticleSummaries = [
         "image": "/images/articles/fabric-crepe-abaya.webp"
       }
     ]
+  },
+  {
+    "id": "manto-pants-styling-guide",
+    "slug": "manto-pants-styling-guide",
+    "title": "راهنمای ست کردن مانتو و شلوار زنانه؛ ایده‌های شیک پاییز و زمستان",
+    "category": "استایل و پوشش",
+    "date": "۸ دی ۱۴۰۵",
+    "readingTime": "۱۰ دقیقه مطالعه",
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "excerpt": "ست کردن مانتو و شلوار زنانه ساده‌ترین راه برای داشتن استایلی شیک، پوشیده و راحت است. در این راهنما اصول ترکیب رنگ، انتخاب مدل مانتو و شلوار مناسب اندام، ست کردن شال، کیف و کفش و ایده‌های استایل پاییز و زمستان را یاد می‌گیرید.",
+    "images": [
+      {
+        "image": "/images/articles/yalda-night-abaya-green.webp"
+      }
+    ]
   }
 ];
